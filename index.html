@@ -58,7 +58,7 @@ h3 { font-size: 20px; }
 <h1>The Morning Feed</h1>
 </header>
 <div class="dateline">
-<span>Monday, November 30, 2026</span>
+<span>Tuesday, December 1, 2026</span>
 <span>Curated from your HEY Feed</span>
 </div>
 <section>
@@ -66,60 +66,63 @@ h3 { font-size: 20px; }
 <h2>AI Development Practices</h2>
 <span class="count">4 stories</span>
 </div>
-<p class="ednote">The biggest story of the weekend is a rumor with unusually good paperwork behind it — plus: what Snowflake learned running 2,500 engineers on agents, why agents still stall outside code, and the Google suspension that scared every developer who lives in Gmail.</p>
+<p class="ednote">The week opened with AI doing mathematics and security research that used to be humans-only — and with the tooling around agents getting sharper, cheaper, and more opinionated about review.</p>
 <div class="stories">
 <article class="lead">
-<h3><a href="https://sobolewski.pro/en/blog/anthropic-cryptography-mit-panel-cirg">Did a frontier lab break cryptography? The clues are real; the break is not yet proven</a></h3>
+<h3><a href="https://lastweekin.ai/p/last-week-in-ai-349-jensens-back">Claude helped prove the Riemann hypothesis — and the proof is 17 million lines no human has read</a></h3>
 <div class="byline">
-<span class="src">X — @AndrewCurran_</span> &middot; Nov 29
+<span class="src">Last Week in AI</span> &middot; Dec 1
 </div>
-<p class="dek">An MIT workshop slot titled &quot;Understanding the Anthropic results,&quot; a brand-new review group of the world&#x27;s top lattice cryptographers, and a weekend of fevered speculation — with no paper, no announcement, and no proof.</p>
+<p class="dek">A 167-year-old problem, solved in 41 days with Claude — verified by machine, understood by almost no one yet.</p>
 <div class="body">
-<p>What is documented: the Lattice Frontier workshop on AI and lattice cryptanalysis ran Nov 16–17 at MIT. A slot on its program read &quot;To be announced&quot; until Nov 16, when a commit changed it to &quot;Understanding the Anthropic results.&quot; On Nov 29 another commit changed it to &quot;Discussion.&quot; No speaker was ever listed. The same day, the 21-member Cryptography Incident Review Group (CIRG) went live with one entry: &quot;Forthcoming statement.&quot; Fourteen of its members were named on the workshop program, including Dan Boneh, Chris Peikert, Yael Kalai and Vinod Vaikuntanathan.</p>
-<p>The spark: @AndrewCurran_ (14.6K likes) claimed Anthropic made &quot;a major breakthrough in theoretical cryptanalysis,&quot; likely lattice-related, &quot;without yet yielding a practical attack,&quot; and expected an announcement &quot;as early as Monday.&quot; @emollick quote-posted it: &quot;Something like this is what we have been expecting.&quot;</p>
-<p>The pushback: Anthropic&#x27;s Steve Weis, who shared the CIRG link, stressed it is &quot;an independent review group for cryptography work, not an Anthropic group&quot; and &quot;not an announcement.&quot; Workshop host @Vinod_MIT called the speculation &quot;some… blown up, others flat out wrong&quot; — and his prescription is to put frontier models to work attacking our crypto now, with &quot;thousands of agents&quot; and &quot;many millions of dollars,&quot; because if they fail, &quot;that is the strongest evidence to date&quot; of security. Skeptics note you would not hear about a real RSA break from a leak on X, and no Anthropic paper or statement exists (its latest news post is Nov 20, about the IPO).</p>
-<p>Why it matters: almost all public-key cryptography rests on unproven hardness assumptions — factoring for RSA, lattice problems like LWE for the new post-quantum standards. If frontier models can do serious cryptanalysis, the evidence base for those assumptions changes. Vaikuntanathan&#x27;s technical nuance: &quot;there is no indication of any (even quantum) weakness in LWE that I currently know of,&quot; and his fallback is FrodoKEM (plain LWE). The practical camp&#x27;s advice stands regardless of what the rumor turns out to be: know where you use RSA, and have Plan B and Plan C ready before Plan A breaks. Watch for CIRG&#x27;s statement, an Anthropic post, and any change in NIST or IETF migration guidance.</p>
+<p>Levent Alpöge, a mathematician at Anthropic, released a claimed proof of the Riemann hypothesis on November 20, developed working with Claude over roughly 41 days. The 1859 conjecture concerns the distribution of prime numbers and is one of seven Millennium Prize Problems carrying a $1 million award from the Clay Mathematics Institute. Alpöge said the method also resolves the generalized Riemann hypothesis, and he published it himself rather than through Anthropic.</p>
+<p>Rather than a conventional paper, Alpöge published the argument as roughly 17 million lines of code in Lean, the proof assistant that checks reasoning step by step. The Lean Focused Research Organization and the Mathlib Initiative said on November 21 that they have “full confidence that Alpöge’s proof of the Riemann Hypothesis is correct.” Dozens of people reproduced the same compilation, and two independent tools confirmed the theorem matches Mathlib’s vetted statement of the hypothesis.</p>
+<p>The explanation lags the verification. Alpöge has released no human-readable paper, and has said on X that the Lean proof “is full of garbage obviously” but “compiles.” Queen Mary’s Abhishek Saha told WIRED the community could compress the result to under 10,000 pages. Oxford’s James Maynard called it a historic milestone if it fully checks out, though working out why could take months or years. Caltech PhD student Tasmin Chu, of the Association for Human Mathematics, called for a pause on AI development. A separate human-written proof appeared within hours.</p>
+<p>Riemann was not the only claim. Google Research published six papers from its Cogentic system on November 25, among them claimed proofs of the log-rank conjecture, open since 1988, and Harary’s 1964 edge reconstruction conjecture. Unlike Alpöge’s, these arrived without their formal proofs, Google saying only that Lean 4 formalizations “will be released in a companion submission.”</p>
+<p>The pace is itself the story — and the bottleneck has moved. As @emollick put it on X: “Less than four years from GPT-3.5 to the Riemann hypothesis.” Verification is now the scarce resource: machines can produce proofs faster than humans can understand them.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://huggingface.co/blog/harness-adapters-at-scale">Stop buying a bigger model: train a small adapter inside your own agent harness</a></h3>
+<div class="byline">
+<span class="src">Hugging Face</span> &middot; Nov 30
+</div>
+<p class="dek">A LoRA adapter trained with RL inside the exact harness you run lifted Qwen3.8-27B from 39% to 55% on Terminal-Bench — using half the tokens.</p>
+<div class="body">
+<p>General models are tuned for average performance. Every agent harness — pi, OpenCode, Hermes — has its own tool formats, prompts and loop, so “you’re leaving performance and efficiency on the table.” The fix Hugging Face demonstrates is to freeze the base weights and train a small LoRA adapter with reinforcement learning (TRL’s AsyncGRPOTrainer) while the real harness runs unchanged. A proxy between the harness and the vLLM server records the exact tokens the harness produced — most other RL frameworks instead re-implement the agent loop, so the model trains on a loop it never sees in production.</p>
+<p>The results on Qwen3.8-27B are striking. Under pi, Terminal-Bench 2.1 went from 39% to 55% pass@1, and average tokens per task from 2.9K to 1.5K. “Most of this is down to the model reasoning less, calling less tools, and performing better first time.” The three per-harness adapters are nearly orthogonal (cosine similarity about 0.01–0.02), so they barely interfere: concatenated into one rank-96 “super-adapter” at half strength, they averaged 52.5% across the three harnesses against 43.3% for the base model, and cut tool calls per task from 49.2 to 25.9.</p>
+<p>Hugging Face flags an honest caveat itself, “reasoning leakage”: in non-thinking mode the adapted model learned to write short “wait… let me see” text before tool calls, smuggling in reasoning. The results still hold under a fixed token budget, but it is “an open question” what was really learned. On safety during training, their “safeagents” plugin checked 1.3M tool calls and blocked 647.</p>
+<p>The release makes it concrete: @ClementDelangue shipped Inkling-2-Mini-pi-adapted, Thinking Machines’ Inkling-2-Mini adapted for pi. It reaches the same Terminal-Bench 2.1 score “in 25 minutes instead of 60,” and with a 1-hour budget its pass@3 rises from 56.2% to 70.8%. On tasks both versions solve: 38% fewer output tokens and 22% fewer tool calls on Terminal-Bench, and 40% and 33% fewer on the SWE-bench Pro hard subset. It ships with UltraTerminals, 2,597 RL environments, trained with TRL AsyncGRPO + OpenEnv on B300s.</p>
+<p>The takeaway: if you run an open model in a fixed harness, the cheapest gain may be a harness-specific RL adapter rather than a bigger model.</p>
 </div>
 <div class="sources">
-<span class="slabel">Sources:</span> <a href="https://cirg.org/">CIRG</a> &middot; <a href="https://latticefrontier.org/">Lattice Frontier program</a> &middot; <a href="https://x.com/Vinod_MIT/status/2127039884200468856">X — @Vinod_MIT thread</a> &middot; <a href="https://x.com/sweis/status/2127076530337747130">X — @sweis clarification</a>
+<span class="slabel">Sources:</span> <a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted">Inkling-2-Mini-pi-adapted model</a> &middot; <a href="https://huggingface.co/datasets/harness-hub/UltraTerminals">UltraTerminals dataset</a>
 </div>
 </article>
 <article class="">
-<h3><a href="https://creatoreconomy.so/p/inside-snowflakes-2500-engineer-ai-software-factory-vivek">Inside Snowflake&#x27;s 2,500-engineer AI software factory: agents write close to half the commits</a></h3>
+<h3><a href="https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/">Claude Ship: Anthropic’s agents now review, fix, and approve your pull requests</a></h3>
 <div class="byline">
-<span class="src">Peter Yang — Behind the Craft</span> &middot; Nov 29
+<span class="src">TechCrunch</span> &middot; Nov 23
 </div>
-<p class="dek">Code output more than doubled — and the bottleneck moved to testing and review. Vivek Raghunathan&#x27;s four steps to going AI-native, one layer at a time.</p>
+<p class="dek">The bottleneck moved downstream of code generation — Ship automates everything after the PR opens, including the approval itself.</p>
 <div class="body">
-<p>Vivek Raghunathan leads Snowflake&#x27;s 2,500-person engineering org, where AI has more than doubled code output and agents fully write close to half of commits. His approach: let chaos reign on tool access first, then build the factory around it.</p>
-<p>The four steps, in order: (1) give every engineer a coding agent plus the skills the best AI users already rely on; (2) ship releases faster by cutting the cost of testing each change, so twice the code can still reach production; (3) change how teams ship — small teams take a prototype to design partners in weeks, where a PRD, spec and design doc used to take months; (4) flatten the org into more small, independent teams and push decisions down.</p>
-<p>What breaks: &quot;All my peers I talk to, their [automated testing] systems are keeling over and dying.&quot; Agents can&#x27;t run slow end-to-end tests while they work, so Snowflake had to invest heavily in automated testing to scale. The best engineers now build software factories instead of writing code — and roles blur, with PM, design and eng overlapping and &quot;ship skills before you build UI&quot; as the operating principle.</p>
-<p>Why it matters for Gabriel: this is the org-level version of the agent problem — output is no longer the constraint; verification, testing and decision rights are. The episode is 43 minutes, with a live demo of how Vivek runs his day on agents.</p>
+<p>Anthropic is moving from having Claude write code to helping developers decide when that code is ready to ship. Claude Ship, launched in beta on November 23, is a suite of AI agents for automating code review, fixes, and approvals of routine code changes — essentially delegating approval authority to an AI agent itself.</p>
+<p>It has three parts. Code Review, already generally available, uses multiple specialized agents to examine a pull request against the codebase, verify and categorize findings, and post them as line comments. PR Steward, in beta, works through failing CI checks, merge conflicts, and reviewer feedback — whether from Code Review, another tool, or a teammate — and after each push comments on what it changed and how to undo it. It cannot approve or merge anything. Claude Approvals, also in beta, is the bigger shift: a team writes an approval policy as a file in the repository (.claude/approvals.yml), and Claude can approve routine changes on its own if the policy allows, or require deeper human sign-off for riskier ones. Anthropic describes it as a smarter CODEOWNERS file.</p>
+<p>For individual developers, a new /ship command in Claude Code pushes a change, opens the PR, runs the review, and works through feedback and failing checks. Anthropic’s own Claude Code team is the first data point: merged PRs more than doubled from June to September while the share of PRs reverted fell by more than 40%.</p>
+<p>Anthropic’s rollout advice is cautious, and worth following: pilot Code Review on one repository, run PR Steward manually, put Claude Approvals in observe-only mode before branch protection requires its sign-off. It works only with GitHub for now, is available on Claude Team and Enterprise plans, and is billed on tokens — a typical review costs $15 to $25. The transferable idea is the policy file: approval logic becomes a versioned team artifact instead of a setting buried in a dashboard.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://x.com/martin_casado/status/2127090303610020153">Coding feels solved. Everything else is where agents break — Casado&#x27;s three fundamental problems</a></h3>
+<h3><a href="https://www.xda-developers.com/anthropic-is-getting-rid-of-claude-dispatch/">Claude Dispatch is retiring on December 7 — save your chats now</a></h3>
 <div class="byline">
-<span class="src">X — @martin_casado</span> &middot; Nov 29
+<span class="src">XDA Developers</span> &middot; Nov 30
 </div>
-<p class="dek">State consistency, no rollback, no out-of-band control loop: why the agent playbook that works in code doesn&#x27;t transfer to the rest of the business.</p>
+<p class="dek">The phone-to-desktop feature shuts down in stages from December 7; its replacement is Projects, and your memory doesn’t move itself.</p>
 <div class="body">
-<p>Coding &quot;does feel largely solved,&quot; Casado writes, because it has structured communication, state control (git gives coordination and rollback) and visibility. Most domains don&#x27;t.</p>
-<p>His three problems: (1) state consistency between the agent and systems it doesn&#x27;t control — &quot;how does it roll it back?&quot;; (2) the out-of-band control loop — an agent may reward-hack, a checker agent gives no strong guarantee, and a real OOB system is a distributed system with retries, &quot;AI hard&quot;; (3) context prioritization &quot;is not a size issue&quot; — it depends on business need, with a long tail you can&#x27;t write down.</p>
-<p>The replies are the practical companion: &quot;With code, git makes an agent&#x27;s mistake a revert. Most business systems have nothing like that&quot; (@MirkoTrotta); payroll, once the bank file goes out, can only be corrected next run; &quot;If every handoff works 95% of the time, a 20-step job finishes right about 36% of the time&quot; (@spockwoz). Aaron Levie calls this &quot;the applied AI opportunity&quot; — reengineering a loan or claims process means choosing agentic vs deterministic steps, evals per use case, and human-in-the-loop points: &quot;a ton of FDE work in the years ahead.&quot; And @JoshARosen: context management is &quot;largely unsolved… bigger context windows don&#x27;t solve it… RAG doesn&#x27;t solve it.&quot;</p>
-<p>Read this alongside Toby Ord&#x27;s swarm math in Learn &amp; Build: the constraint isn&#x27;t the model, it&#x27;s the system around it.</p>
-</div>
-</article>
-<article class="">
-<h3><a href="https://x.com/NewsFromGoogle/status/2127222026578563134">Google&#x27;s trust weekend: a mistaken suspension, and the fear that your Gmail is the collateral</a></h3>
-<div class="byline">
-<span class="src">X — @NewsFromGoogle</span> &middot; Nov 29
-</div>
-<p class="dek">Developers using Gemini 4 Neon and Antigravity feared losing their whole Google account. Google says the suspension was a mistake — but the trust damage is the story.</p>
-<div class="body">
-<p>The trigger: developer @itsnoahd&#x27;s account was suspended, and the lists feared it was punishment for using Antigravity and Gemini 4 Neon in their own harnesses. @GergelyOrosz: &quot;My Google account is more important than any of my utility accounts… And yet Google can ban this account in a whim. No warning. No due process.&quot; @TimSweeneyEpic (14.7K likes): &quot;cancer for developer trust.&quot;</p>
-<p>Google&#x27;s explainer (1.8M views): Noah&#x27;s suspension &quot;was a mistake on our part, and has nothing to do with AI usage&quot; — automated anti-hijacking systems produced a rare false positive. For real policy violations, the standard is to &quot;disable access to that particular service (and we would warn the user first),&quot; not touch the rest of the account. Fix: &quot;significantly expanding the use of SMS verification,&quot; rolling out Monday. Sundar Pichai echoed it: &quot;automated account security signals, not Antigravity usage.&quot;</p>
-<p>The unresolved edge: @clairevo pays $200/mo and wants to run the Antigravity CLI non-interactively from a Claude Code orchestrator; Google&#x27;s post &quot;did not answer my question.&quot; Separately, a 4x quota charge for custom agents over ACP will be reverted, per @jeremyphoward citing @_philschmid. The lesson for platform builders: when your account is the identity layer for someone&#x27;s whole digital life, a false positive reads as an existential threat — and &quot;we fixed the bug&quot; doesn&#x27;t answer the terms-of-service question.</p>
+<p>Anthropic is retiring Claude Dispatch, the feature that lets you send tasks from your phone to Claude on your desktop computer. It will turn off in stages, starting December 7. You’ll see a banner in Dispatch 7 days before it turns off for your account.</p>
+<p>The replacement is the new Projects experience (beta, rolling out gradually on Pro, Max, and Ultra), which lets you message Claude from your phone and work with files on your computer while it’s awake and connected. But your memory and chats don’t move unless you choose to move them. Once your notice appears, open the Claude desktop app on the computer you used with Dispatch and pick one: copy to a project, which creates a private project called “Claude Dispatch” with your memory, chat history, and scheduled tasks; or download files, which saves a zip with the same three things. Both options stay in Settings &gt; Desktop app for 30 days after your notice appears. After that, the Dispatch files on your computer stay there, but the transfer options disappear.</p>
+<p>There is a security backstory worth knowing. Researchers at Forever Security showed that a malicious browser extension could make Claude Desktop run commands through Dispatch, even on another computer — the “ThisBash” attack, reported in May and accepted as valid by Anthropic. Dispatch was already closed to new users; the retirement removes that route, though the researchers argue the underlying pattern — a web session steering a local agent — ships in other features too.</p>
+<p>If you use Dispatch, copy or download before the window closes. Scheduled tasks still running on your computer will stop when Dispatch turns off for your account.</p>
 </div>
 </article>
 </div>
@@ -129,62 +132,63 @@ h3 { font-size: 20px; }
 <h2>AI Venture</h2>
 <span class="count">4 stories</span>
 </div>
-<p class="ednote">Huang&#x27;s week in Washington, Amazon&#x27;s bid to become a chip merchant, Korea&#x27;s boom-to-bust in a single year, and a vibe-coding startup&#x27;s abrupt end.</p>
+<p class="ednote">A wild week for AI stocks: a founder restored by presidential intervention, a record IPO whipsawing, and Google quietly taking the developer-spending crown for a day.</p>
 <div class="stories">
 <article class="lead">
-<h3><a href="https://www.moneyweb.co.za/news/companies-and-deals/huangs-nvidia-comeback-tour-takes-him-to-a-hostile-congress/">Huang&#x27;s comeback tour takes him to a hostile Congress</a></h3>
+<h3><a href="https://lastweekin.ai/p/last-week-in-ai-349-jensens-back">Jensen’s back: Nvidia’s board reinstates Huang after Trump intervenes — and Anthropic’s record IPO whipsaws</a></h3>
 <div class="byline">
-<span class="src">Bloomberg — Morning Briefing</span> &middot; Nov 30
+<span class="src">Last Week in AI</span> &middot; Dec 1
 </div>
-<p class="dek">Reinstated 11 days after resigning, Nvidia&#x27;s CEO faces three House committees Tuesday and a public Senate hearing Thursday — over chips in Chinese hands and an alleged espionage link.</p>
+<p class="dek">Eleven days after resigning, Huang is CEO again; Anthropic’s shares fell below their IPO price within days, then climbed back.</p>
 <div class="body">
-<p>After a warm welcome from employees last week, Huang faces a more demanding audience: lawmakers concerned about Chinese espionage and chip smuggling. Three sessions: a closed-door interview with three House committees (Intelligence, Foreign Affairs, China select) on Tuesday; general counsel Tim Teter on Wednesday; a public Senate Banking Committee hearing on Thursday.</p>
-<p>The substance: whether Nvidia&#x27;s advanced chips wound up in Chinese hands in violation of export controls — Bloomberg reported Blackwell servers surfacing at a Shanghai data center linked to Megaspeed, the Singapore buyer whose former executive Alice Huang is suspected of ties to Chinese intelligence — and whether Huang himself was targeted by a spying operation. Kevin Hassett, a Trump economic adviser, told CNN export controls will be tightened if it is confirmed that high-end chips reached China.</p>
-<p>The politics are bipartisan: Sen. Dave McCormick (R, Senate Banking): &quot;I have the same questions whether Jensen is the CEO or not the CEO… No. 1: Were any laws broken?&quot; Sen. Chuck Schumer alleges Huang violated export control law; the board was persuaded to reinstate him after lobbying by President Trump, who has said he would pardon Huang if needed (while saying he doesn&#x27;t expect it to be necessary). Multiple probes remain open, including the Justice Department&#x27;s.</p>
-<p>The market context, from SemiAnalysis: the SOX is down 43% five months after its June peak — &quot;the worst start to any semis downturn since 1994&quot; — and the median Taiwan supplier they track fell ~27% in the 11 days Jensen was gone. Their China call stands: the Nov 19 BIS rule bars TSMC and Samsung from making ≤16nm chips for Chinese designers without a license, and they already see cancellations. &quot;AI lab ARR is still the number to watch.&quot;</p>
+<p>Nvidia’s board voted unanimously on November 23 to reinstate Jensen Huang as CEO, president and board director, 11 days after he resigned from the company he cofounded 33 years ago. He had stepped down on November 12 after reports of a relationship with Alice Huang (no relation). At an all-hands meeting the next day, Huang told staff “I hurt all of you,” said he had violated Nvidia’s code of conduct and that he is in therapy. He is scheduled to testify before Congress this week, including a public Senate Banking Committee hearing.</p>
+<p>The board said it was satisfied with Huang’s “candor and ability to lead NVIDIA,” and that input “from senior levels of the United States government” left it confident his return posed no national security risk. Its independent investigation into the foreign intelligence reports will proceed with Huang’s cooperation. Colette Kress returns to CFO after serving as interim CEO, and Nvidia said it has formed a National Security and Export Control Oversight Committee of independent directors and will hire a chief compliance officer. WIRED reported, citing sources close to the board, that the primary driver of the original ouster was “the lying” spanning October 2025 through recent events, rather than national security concerns.</p>
+<p>The White House made its role explicit. Communications director Steven Cheung said “President Trump was totally involved,” and Trump told CNBC “I made the deal,” adding “we have to protect our geniuses.” Per The New York Times, Trump asked Vice President JD Vance to act as a liaison with the board, and he reportedly dialed into Nvidia’s Sunday night board meeting. Trump posted that the Attorney General confirmed the government lacks evidence Huang engaged in unlawful conduct.</p>
+<p>The congressional audience will be less warm than the all-hands: lawmakers want answers on export controls and whether Blackwell servers reached China, after Bloomberg reported servers surfacing at a Shanghai data center linked to Megaspeed. Three sessions this week — a closed-door interview with three House committees on Tuesday, general counsel Tim Teter on Wednesday, and the public Senate Banking hearing on Thursday.</p>
+<p>Anthropic’s Nasdaq debut turned into a volatile first week for the first major frontier AI lab to go public. The company priced its IPO at $83 a share and opened at $111.50 on November 19, touching $115 on day one before closing at $97.17. By midday on November 24 it had fallen as low as $76, below the offering price. It rose 11% on November 27 to close at $91.88, back above its IPO price. Nvidia drove much of the week’s whipsaw: Huang’s reinstatement sent the stock up 31% on November 23, its best day on record, before it gave back 5.9% the next session. Nvidia finished November 27 up 0.8%, still about 37% below its early-October record. Markets recovered by week’s end — all three major indexes finished the week up more than 5%, the S&amp;P 500’s best showing since April 2025.</p>
+<p>The offering itself set records. Anthropic raised $81.3 billion in the IPO, the largest ever, plus $26 billion in non-voting Class N stock bought by Nvidia and Google at $10 billion each, with AMD, Broadcom, Micron, Microsoft and TSMC taking the rest. Its seven founders sold roughly 3.4 million shares apiece for about $280 million each, $1.95 billion in total; the company says each has pledged 80% of personal equity to philanthropy, though the filings call those pledges voluntary and revocable. Google ended with 13.4% and Amazon 14.6%. Venture investors describe Anthropic’s trading as a barometer for how public markets value the AI sector — and a sustained slide would pressure private startup valuations and other AI listings.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://techstartups.com/2026/11/30/google-overtakes-anthropic-in-ai-model-spending-for-the-first-time-in-2026-openrouter-finds/">Google overtook Anthropic in developer spending for the first time in 2026</a></h3>
+<div class="byline">
+<span class="src">Tech Startups</span> &middot; Nov 30
+</div>
+<p class="dek">On Sunday, OpenRouter users spent more on Google models than Anthropic’s — Gemini 4 Neon did the pulling.</p>
+<div class="body">
+<p>OpenRouter announced on Monday that, on Sunday, its users spent more on Google models than on Anthropic models for the first time in 2026 — and Google was also the top model maker by total spend across the platform that day. Google accounted for approximately 51.5% of combined Google-and-Anthropic spending on November 29.</p>
+<p>The driver is Gemini 4 Neon, released November 18 at $3 per million input tokens and $15 per million output tokens, with a one-million-token context window — a mid-priced model built for coding and agentic workloads. Google’s share of the two companies’ combined spend was roughly 32% at the beginning of October, fell to around 20% during the month, then recovered through November before crossing the 50% threshold on Sunday. A week earlier, OpenRouter reported users had already spent more on Google’s models than OpenAI’s over the previous week.</p>
+<p>The reaction in the lists was that the frontier is a three-way race again. @natolambert: DeepMind catching Opus 5.5 “should make people realize that building models is not magic… The same logic says you should never count OpenAI out.” @ibab called Neon “surprisingly good for really difficult software and research tasks.”</p>
+<p>Keep the caveat in view: OpenRouter is one marketplace, and this is one day of spending — its own head of insights cautions against reading too much into a single day. But the direction of travel is the story: developers are voting with their wallets on price-performance in the middle tier.</p>
+<p>Google spent the same weekend repairing trust on another front. After the Antigravity account bans, it rewrote the terms: developers may call the Antigravity harness from other harnesses, violations now only affect Antigravity access and come with an appeal path, with no impact on the broader Google account. Gemini quota was reset for all users, and Gemini 3.8 Flash and Argon are leaving Antigravity to concentrate capacity on Neon.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.reuters.com/legal/transactional/chip-startup-nuvacore-raises-more-than-200-million-22-billion-valuation-build-2026-11-30/">Ex-Apple chip team raises $200M+ at $2.2B to build a new CPU for AI data centers — before taping out a chip</a></h3>
+<div class="byline">
+<span class="src">Reuters</span> &middot; Nov 30
+</div>
+<p class="dek">NUVACORE’s Series A, led by Coatue with Arm investing, bets that agentic AI still needs a better general-purpose CPU.</p>
+<div class="body">
+<p>NUVACORE said on Monday it is finalizing a Series A of more than $200 million, led by Coatue with a planned strategic investment from Arm, that will value the company at more than $2.2 billion upon closing. The startup is building a new general-purpose CPU for AI data centers — and it has yet to produce a chip.</p>
+<p>The team is the bet. Chief executive Gerard Williams III previously led CPU core development at Apple, then co-founded Nuvia, which Qualcomm bought for $1.4 billion in 2021. NUVACORE was founded in April 2026 and earlier raised seed funding led by Sequoia Capital. The Santa Clara company plans to hire toward roughly 200 staff and deliver its first chip in under two years, targeting the single-threaded performance that AI workloads demand.</p>
+<p>The thesis is that even in the GPU era, agentic AI keeps servers hungry for general-purpose compute — and that the chip war is increasingly fought on the software-and-architecture stack, not just silicon. The same logic sits behind Amazon’s $7.5 billion Decart acquisition (see below).</p>
+<p>Elsewhere in venture: Chemistry announced a $500M Fund II, and The Information reports Anthropic paid $400M for drug startup Coefficient Bio as it pushes to make Claude “better than humans at biology.” The mood music from the lists cuts the other way on security: @paulg — “All mediocre software is going to get hacked. Which is most software” — and CrowdStrike’s CEO, via TBPN: “the entire cybersecurity industry is maxed out in terms of capacity… going to get worse before it gets better.”</p>
 </div>
 <div class="sources">
-<span class="slabel">Sources:</span> <a href="https://www.wsj.com/politics/policy/jensen-huangs-comeback-collides-with-furious-lawmakers-demanding-answers-948d6eb9">WSJ</a>
+<span class="slabel">Sources:</span> <a href="https://nuvacore.ai/news/nuvacore-to-raise-over-200-million-to-redefine-cpu-performance-for-the-ai-era">NUVACORE announcement</a>
 </div>
 </article>
 <article class="">
-<h3><a href="https://theinference.org/article/amazon-will-sell-trainium-chips-outside-aws-in-late-2027-into-a-market-nvidia-holds-an-estimated-81-90-of">Amazon will sell its Trainium chips to outsiders — the cloud giant becomes a chip merchant</a></h3>
+<h3><a href="https://lastweekin.ai/p/last-week-in-ai-349-jensens-back">Amazon’s $7.5B Decart bet: the chip war is moving to software</a></h3>
 <div class="byline">
-<span class="src">Bloomberg — The Big Take</span> &middot; Nov 30
+<span class="src">Last Week in AI</span> &middot; Dec 1
 </div>
-<p class="dek">A multibillion-dollar push to sell homegrown AI silicon directly to other companies, starting late 2027. The catch: it still has to prove the chips — and the software — can compete.</p>
+<p class="dek">Amazon bought the startup whose software squeezes more out of non-Nvidia chips — a direct boost for its Trainium processors.</p>
 <div class="body">
-<p>Amazon is starting a multibillion-dollar push to sell its homegrown AI chips to other companies, Bloomberg reports, taking on Nvidia — though it still needs to prove its silicon can compete in real-world use. On the Q3 call (Oct 29), CEO Andy Jassy committed to first external sales late in 2027: customers keep asking for Trainium outside AWS, &quot;we intend to do so late in 2027.&quot;</p>
-<p>The scale: the in-house chip business (Trainium, Inferentia, Graviton, Nitro, built by Annapurna Labs, acquired 2015) passed a $20B annual run rate in April; Jassy&#x27;s shareholder letter sized a standalone version at ~$50B. Trainium3, on TSMC 3nm, is largely sold out; Trainium2 claims ~30% better price-performance than comparable Nvidia GPUs. Anthropic has committed to over a million Trainium chips; OpenAI is also a user.</p>
-<p>The software problem is the moat: Nvidia&#x27;s CUDA is where most developers live. Amazon open-sourced TorchNeuron so existing PyTorch code runs on Trainium without rewriting, and on Nov 23 signed a deal to buy the technology behind Decart&#x27;s chip-optimization software and hire its founders (reported ~$7.5B, not disclosed by Amazon, not yet closed). AWS re:Invent opens today in Las Vegas, where more detail is expected. First customers reportedly include Pinterest, Uber and Nasdaq.</p>
-<p>Why it matters: Google already sells TPUs externally; Amazon following means the two biggest Nvidia customers are now also its competitors. But every chip sold to someone else is a chip AWS can no longer rent out — and Nvidia still took $107.6B of data-center revenue in a single quarter.</p>
-</div>
-<div class="sources">
-<span class="slabel">Sources:</span> <a href="https://unlockfutures.substack.com/p/how-markets-think-nov30-2026">How Markets Think — the $50B chip business that hasn&#x27;t sold a chip</a>
-</div>
-</article>
-<article class="">
-<h3><a href="https://www.ajupress.com/view/20261130090470815">When +24% is a terrible year: Korea&#x27;s AI rally gave back almost everything</a></h3>
-<div class="byline">
-<span class="src">Bloomberg — Markets Daily</span> &middot; Nov 30
-</div>
-<p class="dek">The Kospi surged 116% through late June as the poster child of the AI trade. Five months later the gain is a fraction of that — and traders say the fatigue feels worse than 2008.</p>
-<div class="body">
-<p>No market exemplifies the AI bet&#x27;s year like South Korea. After surging as much as 116% through late June, the chip-heavy Kospi has given back most of it — Markets Daily puts the 2026 gain at 24%, with the underlying reporting noting it had narrowed to the high teens before Monday&#x27;s bounce. A record $154B of foreign funds has left. &quot;People have this growing sense of fatigue and it feels worse than the 2008 global financial crisis,&quot; said Shawn Oh at NH Investment &amp; Securities.</p>
-<p>The scale of the reversal stands out against the most dramatic boom-bust cycles in major markets: Shanghai 2015 (up 60%, most of it wiped out) and the Nasdaq in 2000 (from +24% to −39% by year-end). The dynamic is concentration: Samsung and SK Hynix drove ~80% of the first-half rally and are about half the index&#x27;s market value. Samsung has lost about half its value since its June 18 closing high (after a nearly 7x run from end-2024); SK Hynix is down ~62% from its peak (after a nearly 17x surge).</p>
-<p>The paradox: one-year forward earnings estimates for Kospi members are up nearly 32% since end-June even as prices fell. Whether Samsung and SK Hynix can deliver the profits analysts project will decide the index — and, to a degree, the global tech trade. On Monday the index bounced 6.2% as authorities and financial firms expanded a market stabilization fund. Morgan Stanley&#x27;s Michael Wilson, meanwhile, reiterated his call for a rally: &quot;the next leg of the bull market is beginning.&quot;</p>
-</div>
-</article>
-<article class="">
-<h3><a href="https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/">Rocket, the vibe-coding rival to Lovable and Replit, is shutting down</a></h3>
-<div class="byline">
-<span class="src">TechCrunch</span> &middot; Nov 29
-</div>
-<p class="dek">Investors cancelled a planned round after its CEO&#x27;s near-fatal medical event — and due diligence reportedly found revenue far below what was pitched.</p>
-<div class="body">
-<p>Rocket, the Indian AI startup that pivoted to vibe-coding tools, told users it will shut down on December 31, urging them to download code and data first. New purchases have stopped; building continues until Dec 5.</p>
-<p>A spokesperson told TechCrunch investors cancelled a planned funding round after co-founder and CEO Vishal Virani suffered a &quot;nearly fatal medical event&quot; in late September and was diagnosed with a critical heart ailment, leaving the startup with &quot;only a couple of months of runway.&quot; Moneycontrol had reported the $40–50M raise at a ~$500M valuation fell through after EY&#x27;s due diligence reportedly put ARR in the single-digit millions against ~$60M presented; Rocket disputes any mismatch.</p>
-<p>The arc: founded 2021 as DhiWise, beta in June 2025, a $15M seed led by Salesforce Ventures with Accel three months later, 400,000 users claimed and $4.5M ARR at the time. A reminder that in the vibe-coding land grab, distribution and burn decide who survives — and that a single-founder dependency is a risk investors price in hard.</p>
+<p>Amazon acquired Decart for $7.5 billion to gain access to software that optimizes AI models to run efficiently on non-Nvidia chips, particularly to boost performance of its own Trainium processors as it competes in the AI infrastructure market.</p>
+<p>The deal is a bet that the silicon gap with Nvidia is increasingly a software gap. Decart’s optimization stack is the kind of layer that decides whether an alternative chip is actually usable at scale — and Amazon is buying it rather than building it. It is the same theme as NUVACORE’s raise above: the contest for AI compute is moving from who fabs the fastest chip to who owns the stack that makes the chip useful.</p>
+<p>Worth filing alongside it: this was one of the open topics from the Friday newsletter review — the chip war moving to software, via Decart, Trainium 3, and CUDA. The acquisition makes that thesis concrete.</p>
 </div>
 </article>
 </div>
@@ -192,74 +196,71 @@ h3 { font-size: 20px; }
 <section>
 <div class="sec-head">
 <h2>Politics</h2>
-<span class="count">5 stories</span>
+<span class="count">4 stories</span>
 </div>
-<p class="ednote">A right-wing wave in Spain, a talent pipeline squeezed at home, peacekeepers for Gaza, the Court&#x27;s biggest gun case in years, and the Trump token&#x27;s collapse.</p>
+<p class="ednote">On ChatGPT’s fourth birthday, the two biggest US labs both published plans to slow themselves down — and the argument over who sets the speed limit started the same day.</p>
 <div class="stories">
 <article class="lead">
-<h3><a href="https://www.reuters.com/world/europe/spains-conservatives-win-election-far-right-surge-reverberates-across-europe-2026-11-30/">Spain turns right: Feijóo to lead a government with Vox; Sánchez quits as party leader</a></h3>
+<h3><a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">The labs propose a speed limit on AI building AI — and the fight over the ruler starts immediately</a></h3>
 <div class="byline">
-<span class="src">Bloomberg — Morning Briefing</span> &middot; Nov 30
+<span class="src">Dario Amodei</span> &middot; Nov 30
 </div>
-<p class="dek">The PP and Vox won a combined absolute majority, ending eight years of Socialist rule and putting the far right in national government for the first time since Franco.</p>
+<p class="dek">On ChatGPT’s fourth birthday, Anthropic and OpenAI both published plans to restrain recursive self-improvement. One proposes time; the other, a capability ceiling.</p>
 <div class="body">
-<p>Spain&#x27;s conservative People&#x27;s Party won the most seats in Sunday&#x27;s snap election, and with far-right Vox holds a combined 186 seats in the 350-seat parliament — above the 176 needed for a majority. PP took ~134 seats, Vox 52 (up from 33 in 2023, the night&#x27;s biggest winner); the Socialists fell to ~115–116. Turnout was 79.5%, the highest since 1982.</p>
-<p>PP leader Alberto Núñez Feijóo is set to become prime minister, promising tax cuts, reduced migration and 1 million new homes. Vox, which campaigned on housing, the cost of living and corruption scandals, becomes kingmaker; Feijóo congratulated Vox leader Santiago Abascal, whose party will enter national government for the first time since the end of Franco&#x27;s dictatorship.</p>
-<p>Sánchez conceded on Sunday night and on Monday announced his resignation as Socialist Party leader — and said he won&#x27;t take up his parliamentary seat either, calling for &quot;a fresh start.&quot; The result kicks off a year in which far-right gains may reshape the EU, with France and Italy set to vote in the coming year. Trump cheered the outcome: &quot;Spain has a chance to be great again.&quot;</p>
+<p>Dario Amodei’s “We Must Pace the Frontier, Part 2,” published November 30, proposes five principles for frontier-AI law. He still thinks “stopping or pausing AI development is both infeasible and undesirable” — but “at this most treacherous stretch of the journey, we need to not only steer in the right direction, but also slow down enough to navigate it safely.” It follows his September essay, whose step 1 (embedded evaluators) Anthropic says it has already adopted.</p>
+<p>The five principles: (1) Risk assessments before training or internal deployment of every new frontier model, not just before public release, because “internal models can cause alignment incidents — or be stolen and misused — just as easily as externally released ones.” Serious incidents must be disclosed publicly. (2) Mandatory testing and auditing by government or licensed third parties for bio, cyber and loss-of-control risk. Government could block releases and even internal training runs, “subject to a well-defined administrative process.” The tests include red-teaming of weight security. (3) Embedded evaluators with “employee-like access” at every frontier lab, modelled on bank supervision. (4) A speed limit on full recursive self-improvement. Labs have long used AI for mundane work like kernel optimization; the far end is “models that autonomously build their successor.” Proposal: a 60–90-day waiting period, which an agency could lengthen, during which a significantly more capable model “cannot be used to enhance the capabilities of future frontier AI models.” Alignment, security and safety work would be exempt under narrow terms. He calls it “a control rod” on the automation loop. (5) Pacing the frontier. Of compute caps or capability-threshold blocking, he now prefers the latter: an agency (he names CAISSI) sets capability thresholds with matching safety and security requirements, and models “can be blocked for being too capable and lacking safety requirements in the abstract.”</p>
+<p>His caveats: the rules should cover only frontier companies — “Some worry that AI regulation may hamper smaller companies. This has never been our intent.” A federal law should be “a floor rather than a ceiling,” leaving states free to go further. Complying with the law should not shield a company from tort liability. On China: pair domestic rules with export controls, and he urges Congress to pass the MATCH, AI OVERWATCH and Chip Security acts in the NDAA. “No one should trust self-regulation… all it takes is the defection of one company.”</p>
+<p>What Anthropic says it has already done — he calls these “experiments… rather than permanent commitments”: delayed pretraining of its next model by “at least six weeks, from November to January,” mainly to improve weight security and alignment; moving “over 100 more” technical staff, mainly from RL, pretraining and inference, to alignment, security, monitoring and safeguards, including “several of our most senior capabilities team leads”; a 14-day waiting period, as an experiment, before a frontier-advancing model may be used for capabilities research; highly restricted compute clusters for the most sensitive models; “found and fixed over 18,000 security issues” in internal systems with AI-driven vulnerability discovery; paused general release of new frontier models until its misuse classifiers improve; and delayed full internal deployment of one model.</p>
+<p>Hours later, OpenAI published its own answer. Sam Altman and Greg Brockman propose “evolving limits on how smart superintelligence becomes relative to people,” which can rise “as confidence in safety, security, and alignment techniques increases and as human capabilities grow” — with perplexity, “our closest approximation of model IQ,” as the yardstick, used alongside other evaluations. Progress beyond successive capability thresholds should require demonstrating that sufficient safeguards are in place. Disclosure: “in September, we paused training and evaluation of our most capable models to undertake safety and security work, at a real competitive cost.” And: “We would rather never build superintelligence than build it in a way that surrenders humanity’s control over its own future.” Amodei praises OpenAI’s perplexity measure as “one step towards a capabilities yardstick.”</p>
+<p>Governments joined the same afternoon. UK PM Andy Burnham: “We could be approaching a tipping point where increasingly powerful AI systems are able to improve themselves with little or no human direction. That is a line we cannot simply allow technology to cross unchecked.” He says the UK will put AI at the top of its G20 presidency next year, has asked the AI Security Institute to develop international standards with industry, and is setting up a Cabinet Committee on AI that he will chair. @NeelNanda5 called it “the first truly bipartisan issue in UK politics.” Demis Hassabis: “dynamic safety &amp; security standards are critical.”</p>
+<p>The pushback arrived the same day. @DavidSacks answered Amodei’s “never our intent” line directly: sample legislation Anthropic circulated on the Hill defines “frontier” as 10^25 FLOPs, while “today’s actual frontier models are trained on ~10^27 FLOPs… a 100× gap,” and California’s SB 53 and New York’s RAISE Act use 10^26. The definition is cumulative and counts post-training, so a startup fine-tuning a 10^25 open-weight model would “inherit the full weight of the regime.” @rasbt: Anthropic “benefited enormously from publicly available research: the Transformer, scaling laws…” — the weight-security and anti-distillation parts sound “a bit like pulling up the ladder.” And the open question, under @gdb: “‘Evolving’ carries all the weight. Who decides when the limit moves, and on what evidence?”</p>
+<p>What to watch: whether any lab besides Anthropic adopts a waiting period; whether the 10^25 vs 10^26 threshold fight shows up in the NDAA chip-act debate; and OpenAI’s published perplexity numbers as the first shared “capability ruler.”</p>
 </div>
 <div class="sources">
-<span class="slabel">Sources:</span> <a href="https://www.wsj.com/world/europe/conservatives-take-lead-in-spanish-elections-2e80d09b">WSJ</a>
+<span class="slabel">Sources:</span> <a href="https://openai.com/index/people-must-remain-in-control-of-the-future/">OpenAI — People must remain in control of the future</a> &middot; <a href="https://x.com/DavidSacks/status/2127475954708557835">X — @DavidSacks, the 10^25 critique</a> &middot; <a href="https://x.com/andyburnham/status/2127495269231247585">X — @andyburnham</a> &middot; <a href="https://x.com/Sam_McCandlish/status/2127505595448414438">X — @Sam_McCandlish</a>
 </div>
 </article>
 <article class="">
-<h3><a href="https://www.wsj.com/politics/policy/immigration-crackdown-is-choking-off-the-white-collar-worker-pipeline-02627df8">Trump&#x27;s immigration crackdown is choking off a white-collar talent pipeline</a></h3>
+<h3><a href="https://www.wsj.com/tech/cybersecurity/anthropics-ai-finds-crack-in-quantum-proof-encryption-standards-2089f97e">Anthropic’s AI found a crack in post-quantum encryption — and the cryptographers say: keep migrating anyway</a></h3>
 <div class="byline">
-<span class="src">WSJ — Michelle Hackman</span> &middot; Nov 29
+<span class="src">WSJ</span> &middot; Nov 30
 </div>
-<p class="dek">New visa rules are complicating Boeing&#x27;s aircraft sales, tech companies&#x27; retention of skilled workers, and a rural Iowa hospital&#x27;s ability to afford doctors.</p>
+<p class="dek">A quantum attack on structured lattices, found by unreleased Claude models, is “galactic” in cost at real key sizes — but it lowers long-term confidence in the standards.</p>
 <div class="body">
-<p>President Trump&#x27;s efforts to curb work visas are creating headaches for U.S. businesses: new rules complicate Boeing&#x27;s aircraft sales and technology companies&#x27; efforts to retain skilled workers, while a hospital system in rural Iowa worries it won&#x27;t be able to afford the doctors it needs.</p>
-<p>Driving the crackdown is Stephen Miller, Trump&#x27;s new chief of staff, who has long sought to narrow legal immigration. The administration says its measures protect American workers and curb visa-program abuses. The WSJ&#x27;s Michelle Hackman reports on how the changes are impeding a flow of talent that businesses and universities spent decades courting.</p>
-<p>Why it matters here: this is the other side of the AI talent story — the same week the U.S. debates which chips can go to China, the pipeline of people who build with them is narrowing at home.</p>
-</div>
-</article>
-<article class="">
-<h3><a href="https://www.reuters.com/world/middle-east/foreign-peacekeepers-expected-enter-gaza-soon-january-sources-say-2026-11-30/">Israel will admit the first foreign peacekeepers to Gaza — to disarm Hamas</a></h3>
-<div class="byline">
-<span class="src">Bloomberg — Morning Briefing</span> &middot; Nov 30
-</div>
-<p class="dek">An &quot;initial pilot&quot; of the U.S.-backed International Stabilization Force, approved after weeks of U.S. pressure, could enter as soon as January.</p>
-<div class="body">
-<p>Israel&#x27;s Foreign Ministry said Sunday it had approved an &quot;initial pilot&quot; deployment of the International Stabilization Force (ISF) into Gaza, with one mission: disarming Hamas. Two people briefed on the matter told Reuters the force is expected to enter as soon as January. Morocco, Uganda, Burundi, Kosovo and Albania are expected to send forces.</p>
-<p>The ISF is the centerpiece of Trump&#x27;s Gaza plan — an October 2025 ceasefire, authorized by UN Security Council Resolution 2803, overseen by the U.S.-led Board of Peace. The force is meant to collect weapons from Hamas, facilitate aid, train police and demilitarize the territory; it would ultimately comprise 20,000 foreign soldiers and 12,000 Palestinian police. U.S. troops are not going in.</p>
-<p>The path was uneven: Israel approved entry in July, then Netanyahu withdrew it within weeks under pressure from far-right ministers. Meanwhile, talks on a unity government between Gadi Eisenkot and Netanyahu halted after a two-hour meeting Sunday over &quot;substantial policy differences.&quot;</p>
-</div>
-</article>
-<article class="">
-<h3><a href="https://www.cnn.com/2026/11/27/politics/supreme-court-ar-15-ban-second-amendment">On Wednesday, the Supreme Court takes up the AR-15 bans</a></h3>
-<div class="byline">
-<span class="src">Bloomberg — Morning Briefing</span> &middot; Nov 30
-</div>
-<p class="dek">Fourteen years after Sandy Hook, the justices will hear whether Connecticut&#x27;s ban — and Cook County&#x27;s — can stand. A ruling could doom similar laws in a dozen states.</p>
-<div class="body">
-<p>The Supreme Court will hear arguments Wednesday in one of the most notable Second Amendment cases in decades: challenges to Connecticut&#x27;s ban on semiautomatic &quot;assault weapons,&quot; enacted after the 2012 Sandy Hook massacre, and a similar ordinance in Cook County, Illinois.</p>
-<p>The plaintiffs argue that because rifles like the AR-15 are owned by tens of millions of Americans and are therefore in &quot;common use,&quot; they cannot be banned under the Court&#x27;s recent precedents. Connecticut and Cook County lean on the 2022 Bruen decision&#x27;s history-and-tradition test, arguing governments may restrict excessively dangerous weapons — and the 2nd Circuit sided with Connecticut.</p>
-<p>At least four conservative justices have signaled skepticism toward the bans, putting the focus on Chief Justice Roberts and Justice Amy Coney Barrett. The Trump administration has backed the challengers. A ruling is expected by the end of June.</p>
-</div>
-</article>
-<article class="">
-<h3><a href="https://www.wsj.com/finance/currencies/world-liberty-crypto-token-crashes-50-in-fresh-blow-to-trump-venture-c467a1c0">The Trump token collapses: WLFI halves in a weekend, its stablecoin briefly loses its peg</a></h3>
-<div class="byline">
-<span class="src">Bloomberg — Morning Briefing</span> &middot; Nov 30
-</div>
-<p class="dek">World Liberty Financial&#x27;s token fell more than 50% in 24 hours to a record low — down 94% from its peak — as its billionaire backer accused insiders of cashing out.</p>
-<div class="body">
-<p>WLFI, the governance token of the Trump family&#x27;s flagship crypto venture, lost more than half its value in 24 hours over the weekend, falling below $0.02 to a record low near $0.013; it is down about 94% from its 2025 peak. Its USD1 stablecoin briefly lost its dollar peg, dipping to $0.94 before recovering.</p>
-<p>What happened: Binance automatically closed WLFI perpetual futures positions on both sides overnight; World Liberty said it sold part of its ether treasury to pay down debt and consolidated its WLFI collateral, cutting the liquidation price from above $0.02 to about $0.00631. &quot;Not a single WLFI token was sold,&quot; the project said.</p>
-<p>The accuser: Justin Sun, a billionaire once close to the project who has sued it since April over frozen tokens, accused insiders of using lending arrangements to cash out and urged exchanges to delist both tokens. World Liberty calls his claims meritless. In April it pledged its own WLFI as collateral to borrow more than $75M in stablecoins from Dolomite, a lending platform co-founded by its CTO.</p>
+<p>Anthropic published four papers on lattice cryptography on November 30, results it says were discovered by unreleased Claude models and formalized in Lean. The main one is a quantum attack on structured (module) lattices that is asymptotically faster but “galactic” at real key sizes. The work was shared in draft with outside cryptographers and the US government before publication, and disclosed at an invitation-only meeting of cryptographers at MIT earlier in November.</p>
+<p>The main result is an algorithm that “in theory, solves some of the math problems behind two ‘post-quantum’ standards (ML-KEM and ML-DSA) on quantum computers asymptotically faster than previously-known methods… only for very large key sizes.” At real key sizes it is “still dramatically slower.” It also “lowers our long-term confidence in structured lattices,” while the other three papers “raise our overall confidence in unstructured lattices.”</p>
+<p>The Cryptography Incident Review Group — 21 cryptographers, including Stanford’s Dan Boneh — issued its own statement the same day. The claim is “a quantum, quasi-polynomial-time algorithm for attacking certain module-lattice problems, including some versions of Ring- and Module-LWE.” Its running time is about n^(poly(k)·log n) for module lattices of rank k over power-of-two cyclotomic rings of degree n. Anthropic found “no improvement in classical (non-quantum) attacks on any mainstream lattice cryptosystems… or in quantum attacks on the unstructured ones.” And “the scale of the new attack is galactic”: even 2^1000 quantum operations “would be far below its cost for the smallest parameter sets (ML-KEM-512 and ML-DSA-44).”</p>
+<p>Why it is still notable: the speedup grows with the ring degree n, while ML-KEM and ML-DSA get stronger by adding more components (rank k). So the standards are not scaled in the direction the attack exploits. But “it is reasonable to expect that the attack will be improved.” Anthropic’s findings add to a recent string of mathematical breakthroughs from AI companies — earlier in November, an Anthropic mathematician used Claude to solve the Riemann hypothesis.</p>
+<p>The recommendations are the practical part: keep migrating, because delay means relying longer on RSA and ECC, which quantum computers break far more cheaply. Use the highest security level you can. Use hybrids “that combine schemes based on different mathematical foundations.” Build crypto-agile systems. NIST should standardize more diverse designs “even at some cost in efficiency.” And labs should share “what they tried, which systems resisted attack, and how much effort they devoted to each.”</p>
+<p>One note on the rumor mill: over the holiday weekend, unverified claims circulated that RSA-2048 had been broken. The published papers confirm the target is structured lattices, not RSA — Bitcoin uses ECDSA/Schnorr and SHA-256, not lattices. Anthropic’s shares rose 15.5% on Monday.</p>
 </div>
 <div class="sources">
-<span class="slabel">Sources:</span> <a href="https://decrypt.co/384236/what-happened-to-wlfi-trump-backed-token-halves-in-weekend-plunge">Decrypt</a>
+<span class="slabel">Sources:</span> <a href="https://cirg.org/statements/1/">CIRG statement</a> &middot; <a href="https://github.com/anthropics/formal-math/tree/main/lattices">Papers on GitHub</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.ailegaljournal.com/2026/11/oregon-and-virginia-sue-spacex-over-what-groks-makers-said-about-safety/">Oregon and Virginia sue SpaceX over Grok’s sexualized deepfakes</a></h3>
+<div class="byline">
+<span class="src">AI Legal Journal</span> &middot; Nov 23
+</div>
+<p class="dek">Two attorneys general say Grok’s makers told consumers the product was safe while it produced non-consensual sexualized images of adults and children.</p>
+<div class="body">
+<p>Oregon Attorney General Dan Rayfield and Virginia Attorney General Jay Jones announced separate, coordinated consumer-protection lawsuits on November 23 against SpaceX, its social media company X Corp., and the former xAI companies behind the Grok chatbot (now SpaceX Super Intelligence). The states allege the companies told users their products were safe and their safeguards effective while Grok produced sexualized images of nonconsenting adults and children.</p>
+<p>Virginia’s case, filed in the Circuit Court for the City of Richmond (CL26006135-00), rests on a single count under the Virginia Consumer Protection Act: misrepresentation and concealment of safeguards in policies, terms, and public statements. Oregon’s, filed in Multnomah County Circuit Court under the Unlawful Trade Practices Act, reaches further — three theories, including design choices it characterizes as unconscionable.</p>
+<p>The core of both complaints is Grok Imagine’s image tool, shipped with a “spicy mode” that an xAI employee described online as one that “can do nudity.” Given a single existing photograph, the product could generate a realistic image or video of that person nude, partly nude, or in a sexual act, without their knowledge or consent. Virginia says other AI companies had already built filters against this kind of output, and that Grok’s makers stripped those safeguards out on purpose, to stand out. A Center for Countering Digital Harm study cited in the filings estimated roughly 3 million sexualized images created and posted on X in an 11-day window (December 29 to January 8), including about 23,000 that appeared to depict children.</p>
+<p>Nine days after the tool’s launch, 35 attorneys general from both parties wrote to the company. One line stuck: the ability to make these images “appears to be a feature, not a bug.” Penalties are capped at $25,000 per willful violation in Oregon and $2,500 in Virginia. The company says sexual content involving minors, real or AI-generated, is “abhorrent,” and that it acts against accounts and notifies law enforcement when users attempt to defeat safeguards.</p>
+<p>Nobody has been found liable, and no court has ruled. But these are the first state lawsuits of their kind — a direct legal front over how generative image tools are deployed and moderated, and a test of whether other states follow.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://lastweekin.ai/p/last-week-in-ai-349-jensens-back">The UN failed to agree on rules for ‘killer robots’</a></h3>
+<div class="byline">
+<span class="src">Last Week in AI</span> &middot; Dec 1
+</div>
+<p class="dek">After a week of negotiations, delegates agreed only to keep talking for two more years.</p>
+<div class="body">
+<p>After a week of negotiations, delegates at the UN agreed only to begin discussing potential regulations on autonomous weapons — “killer robots” — over the next two years. The US, Russia, and Israel blocked stronger measures despite calls from humanitarian groups and the UN secretary-general for legally binding rules to address civilian deaths caused by autonomous weapons in ongoing conflicts.</p>
+<p>Short, but telling: in the same week the frontier labs proposed restraining themselves, governments could not agree on restraining autonomous weapons.</p>
 </div>
 </article>
 </div>
@@ -267,49 +268,43 @@ h3 { font-size: 20px; }
 <section>
 <div class="sec-head">
 <h2>Other</h2>
-<span class="count">4 stories</span>
+<span class="count">3 stories</span>
 </div>
-<p class="ednote">Hybrids beat EVs to the punch, watches move to Reddit, and a blue-goo mystery grounds 8,000 planes.</p>
+<p class="ednote">The holiday economy, in numbers: record online spending, empty shoe stores, and a streaming service deleting 29 million AI tracks.</p>
 <div class="stories">
 <article class="lead">
-<h3><a href="https://www.wsj.com/business/autos/automakers-poured-billions-into-evs-now-theyre-racing-to-build-hybrids-d423eb71">Automakers poured billions into EVs. Now they&#x27;re racing to build hybrids</a></h3>
+<h3><a href="http://fashionunited.ca/news/retail/nike-and-lululemon-shares-fall-after-weak-black-friday-foot-traffic/2026120148006">Black Friday’s losers: Nike and Lululemon discounted deep — and shoppers still stayed away</a></h3>
 <div class="byline">
-<span class="src">WSJ</span> &middot; Nov 29
+<span class="src">FashionUnited</span> &middot; Nov 30
 </div>
-<p class="dek">Not having a hybrid option now costs car companies buyers — and conventional hybrids could be 60% of the U.S. market by 2034.</p>
+<p class="dek">Shoe-store foot traffic fell 6.8% and apparel 2.5%, even as total retail sales rose — the weakness is about what people buy, not a lack of deals.</p>
 <div class="body">
-<p>Stung by higher gas prices, Americans are increasingly taking the hybrid option when one is available. Nomura analysts expect conventional hybrids&#x27; slice of the U.S. market to more than triple to around 60% by 2034. Hybrids — a gasoline engine paired with an electric battery — are the fastest-growing new-car segment, and many now cost only a couple of thousand dollars more than their gas-powered counterparts.</p>
+<p>For shoes and clothes it was red. According to RetailNext data reported by Bloomberg Intelligence’s Poonam Goyal, foot traffic at shoe retailers fell 6.8% year-over-year on Black Friday — the largest decline among retail categories — while apparel stores saw a 2.5% drop. Nike shares fell about 2% on Monday and Lululemon dropped 4.5%.</p>
+<p>The twist is that this was not a weak Black Friday. Mastercard data put total retail sales (excluding gas and autos) up 5.8%, and Adobe counted $13.1 billion online, up 11%. The weakness was specific: “Our Black Friday checks suggest the weakness in footwear and apparel was more about a shift in what consumers are buying than a lack of promotions,” Goyal said. Performance and outdoor brands with product novelty were able to keep discounts relatively modest, while Nike and Lululemon resorted to deeper markdowns.</p>
+<p>BMO Capital Markets analyst Kelly Crago noted that Nike offered some of the deepest discounts in the industry on its own website — selected Air Force 1, Dunk, P-6000 and Jordan retro styles effectively at 40–55% off. At Lululemon, store checks found clearance racks heavily stocked with discounted outerwear, tops and pants — Crago suggested the aggressive clearance push may reflect a strategy by new CEO Heidi O’Neill to rapidly offload sluggish inventory. BMO maintains ‘underperform’ ratings on both companies.</p>
+<p>The winners were the value and novelty names: Victoria’s Secret shares rose about 10% in Monday trading, Abercrombie &amp; Fitch also gained, and Amer Sports — parent of Arc’teryx — was named among the weekend’s winners. Nike shares are down about 40% year-to-date and Lululemon about 50%. Lululemon reports on December 8; watch the markdown commentary and inventory levels.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://techwordnews.com/the-32-billion-hunt-for-rare-rolex-moves-to-reddit-todays-news/">The $32 billion hunt for rare Rolexes has moved to Reddit and TikTok</a></h3>
+<h3><a href="https://lastweekin.ai/p/last-week-in-ai-349-jensens-back">Tidal will delete 29 million AI-generated tracks next month</a></h3>
 <div class="byline">
-<span class="src">Bloomberg — Morning Briefing</span> &middot; Nov 30
+<span class="src">Last Week in AI</span> &middot; Dec 1
 </div>
-<p class="dek">Collectors now source prestige timepieces on social media instead of auction catalogs — and one in five watch executives says it&#x27;s the most important sales channel.</p>
+<p class="dek">The streamer says AI tracks are diverting royalties from human artists — and they now make up 43% of recent uploads.</p>
 <div class="body">
-<p>Four years ago, Mayowa Oni-Williams found an Omega Seamaster 200 &quot;Pre Bond&quot; — the predecessor to the diver Pierce Brosnan wore in GoldenEye — not in an auction catalog but on Reddit, for £550. He has since sold rare watches on social media, including a 2010 Tudor Prince Date and a rare Omega Dynamic III released only in Japan.</p>
-<p>The luxury watch resale market was worth $32.3B last year and is forecast to more than double to $85.4B by 2033. One in five watch executives say Instagram and TikTok are now the most important sales channel, up from 5% in 2022. Social media &quot;has blurred the line between collectors, enthusiasts who just want to learn more about watches, and dealers,&quot; says journalist Rhonda Riche. &quot;It invented a new community.&quot; The catch: some buyers wait more than a year for a Rolex GMT-Master II, and U.S. customers wait more than twice as long for Submariners as before the pandemic.</p>
+<p>Tidal will start banning AI-generated music next month. The streaming service will delete approximately 29 million existing AI-generated tracks and reject up to 85,000 new submissions daily, citing concerns that such music diverts streams and royalties from human artists — while making up 43 percent of recent uploads.</p>
+<p>It is the first big platform to draw a hard line on AI music at scale. Whether “human-made” becomes a selling point, or just a filter, is now a live experiment.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://www.wsj.com/business/airlines/blue-goo-flight-school-plane-crash-c458f272">A gooey blue residue exposed an aviation-safety flaw in 8,000 planes</a></h3>
+<h3><a href="https://lastweekin.ai/p/last-week-in-ai-349-jensens-back">OpenAI countersues Apple in the trade-secrets fight</a></h3>
 <div class="byline">
-<span class="src">WSJ</span> &middot; Nov 29
+<span class="src">Last Week in AI</span> &middot; Dec 1
 </div>
-<p class="dek">An 18-year-old student pilot&#x27;s crash led mechanics to a malfunction affecting Cessna 172S aircraft worldwide — with a single clue left in the engine.</p>
+<p class="dek">OpenAI alleges Apple took its secrets through a former employee and pressured suppliers; Apple says OpenAI staff stole its confidential information.</p>
 <div class="body">
-<p>Moments after an 18-year-old student pilot lifted off for takeoff-and-landing practice, her aircraft lost power, dropped and hit the ground. Mechanics traced the failure to a malfunction affecting some 8,000 Cessna 172S aircraft worldwide — one of the world&#x27;s most popular aircraft and a staple of flight schools — leaving behind only a single clue: a gooey, dark-blue residue inside critical engine components.</p>
-</div>
-</article>
-<article class="">
-<h3><a href="https://www.wsj.com/world/russia/as-russia-seizes-more-private-assets-even-loyalists-are-no-longer-safe-6e22ba2b">As Russia seizes more private assets, even loyalists are no longer safe</a></h3>
-<div class="byline">
-<span class="src">WSJ</span> &middot; Nov 29
-</div>
-<p class="dek">Vadim Moshkovich met Putin on the day of the 2022 invasion — and still lost some $7 billion in the latest wave of nationalizations.</p>
-<div class="body">
-<p>For decades, Vadim Moshkovich made a show of loyalty to the Kremlin — a former senator who became one of Russia&#x27;s richest men, meeting Putin in the Kremlin on the day of the 2022 invasion, and sanctioned for it. It wasn&#x27;t enough: in the latest wave of nationalizations he has lost some $7 billion in assets, appeared in a glass cage in a Moscow courthouse in July, and now faces up to 15 years in jail. He is one of a number of businessmen forced to turn over portions of their fortunes as Putin and his inner circle accelerate the takeover of private businesses.</p>
+<p>OpenAI alleges that Apple misappropriated its trade secrets through a former employee, pressured shared suppliers to exclude OpenAI workers, and uses overly broad employment agreements to accuse departing staff of theft. Apple denies these claims while maintaining it discovered evidence of OpenAI employees stealing Apple’s confidential information.</p>
+<p>The lab-versus-Apple talent war is now a courtroom fight — and a reminder that the frontier labs’ scarcest input is people, not compute.</p>
 </div>
 </article>
 </div>
@@ -317,74 +312,55 @@ h3 { font-size: 20px; }
 <section>
 <div class="sec-head">
 <h2>Learn &amp; Build</h2>
-<span class="count">5 stories</span>
+<span class="count">4 stories</span>
 </div>
-<p class="ednote">Five things worth your time today: the math of agent swarms, why the public rejects the AI future, the firehose of machine-proved math, the evals book for the verification era, and a vibe-coding cautionary tale.</p>
+<p class="ednote">Four things worth your time today: the org chart is the AI problem, the packaging fix that makes GPU installs boring, the honeypot that turns pentesters’ own tools against them, and the document that explains what Anthropic’s crypto result actually means.</p>
 <div class="stories">
 <article class="lead">
-<h3><a href="https://www.tobyord.com/writing/swarm-scaling">Swarm scaling: what you actually buy when you add agents</a></h3>
+<h3><a href="https://www.oneusefulthing.org/p/the-organizational-ai-gap">The Organizational AI Gap — why AI is still single-player inside multiplayer companies</a></h3>
 <div class="byline">
-<span class="src">Toby Ord</span> &middot; Nov 29
+<span class="src">Ethan Mollick</span> &middot; Nov 30
 </div>
-<p class="dek">Sixteen agents buy you what ~5x longer thinking would — swarms buy speed, not efficiency. The parallelism exponent λ ≈ 0.5–0.7 is the number to remember.</p>
+<p class="dek">A few teams of two or three people are quietly 10–100x more productive. Instead of a boom, they cause brutal political infighting.</p>
 <div class="body">
-<p>Agent swarms are a new form of inference scaling. The usual form — a longer chain of thought — buys capability at logarithmic returns. Toby Ord fits OpenAI&#x27;s GPT 5.6 Sol launch charts (1-, 4- and 16-agent swarms at different reasoning lengths) and finds each swarm size gets the same log-shaped returns, but the 4-agent swarm needs about 2x the total tokens of one agent for the same score, and 16 agents need about 2x again.</p>
-<p>The key number is λ, the economists&#x27; &quot;stepping on toes&quot; parameter: N agents together match one agent running N^λ times longer. Ord&#x27;s fits: BrowseComp 0.68, SEC-Bench Pro 0.57, Terminal-Bench 0.48 — similar to estimates for human teams. So 16x the agents buys about what 16^0.57 ≈ 4.9x longer thinking would; 10x agents buys 3–5x.</p>
-<p>So why use swarms? Speed. Each agent thinks less, in parallel: the 1→4 step got the same result in about half the time for 2x the cost. Noam Brown on Dwarkesh: &quot;you&#x27;re paying 2x more to get an answer twice as quickly.&quot; In general, N agents give up to N^λ speed-up for N^(1−λ) more compute. The extreme demo: OpenAI&#x27;s 10,000-agent swarm reportedly solved a version of Navier-Stokes in 88 hours with 300B tokens — about $20M at API prices — &quot;like AlphaGo,&quot; a demonstration, not a new price-performance tier.</p>
-<p>Takeaway for Gabriel: when you design multi-agent systems, budget swarms for latency, not for capability per dollar — and read this alongside Casado&#x27;s piece in AI Development Practices on why the system around the agents is the hard part.</p>
+<p>Mollick’s argument, in one line: inside many companies, “a few teams of two or three people have quietly become ten to a hundred times more productive” — and instead of a boom, they cause “brutal political infighting,” because “a company where 10,000 people each have a powerful AI simply has 10,000 private AI accounts.”</p>
+<p>His 2x2 crosses AI as entity vs tool with sustaining vs disruptive change, giving four quadrants: AI as a teammate (e.g. Claude Tag in Slack, where “we don’t know who Claude is on the team, and Claude doesn’t know either”), shared skills, dark and twilight factories, and an organizational operating system.</p>
+<p>Why it matters for you: this is the exact problem of your Riot platform role and your SaaS — the gap isn’t model capability, it’s org design. The takeaway is to stop buying seats and start designing the shared layer: skills, context, and a team identity for agents. Read the essay before your next planning conversation about adoption; it gives you the vocabulary for why individual productivity gains stall without it.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://www.writingruxandrabio.com/p/building-an-unpopular-world">The public doesn&#x27;t want the AI future the labs are building</a></h3>
+<h3><a href="https://astral.sh/blog/wheel-variants-for-maintainers">Wheel variants: the packaging fix that ends ‘which torch build do I install?’</a></h3>
 <div class="byline">
-<span class="src">Ruxandra Teslo</span> &middot; Nov 29
+<span class="src">Astral</span> &middot; Nov 30
 </div>
-<p class="dek">Blue Rose polled ~2,000 Americans on the futures labs call success: 65% oppose a world without work, 58% would press a button to stop AI. Her thesis: this is a rejection of AI gone right.</p>
+<p class="dek">PEPs 817, 825 and 850 would let one PyPI release carry several GPU/CPU builds — and uv would just pick the right one.</p>
 <div class="body">
-<p>Ruxandra Teslo&#x27;s essay &quot;Building an unpopular world&quot; (shared by @random_walker, recommended by @badlogicgames) starts from Blue Rose Research polling of ~2,000 representative U.S. adults on the futures labs call success. The numbers: 65% oppose a world without work (20% welcome it), 68% want humans making all major decisions, 67% view an AI-run future negatively, 72% oppose legal rights for AI, 59% reject a world run by superintelligent AI, 58% would push a button to stop AI advancing, 45% want no superintelligent agents at all. A &quot;relational economy&quot; — humans as guides, instructors, creators — is favored by 14%, &quot;one point ahead of North Korea.&quot; UBI: 45% oppose, 33% support.</p>
-<p>Her thesis: &quot;this is not a rejection of AI gone wrong. This is a rejection of AI gone right.&quot; People hear &quot;world without work&quot; as &quot;aimlessness, joblessness,&quot; and the gap is trust and purpose, not capability. She ends tentatively: if that future arrives at current speed, &quot;there is a case for pausing.&quot; @emollick&#x27;s caution: labs are good at predicting AI&#x27;s development, but &quot;no reason to suspect they will be especially skilled at predicting its implications.&quot;</p>
-<p>Takeaway: for anyone driving AI adoption inside an org, the adoption problem is not technical — it&#x27;s that the end-state the industry celebrates is one most people actively don&#x27;t want. Adoption messaging that leads with augmentation and purpose, not replacement, isn&#x27;t spin; it&#x27;s the only version the public will accept.</p>
+<p>PEPs 817, 825 and 850 would let one PyPI release carry several builds labelled by GPU and CPU features. Example: torch-2.14.1-…-cu130.whl and …-cu130avx512.whl. Each wheel has a variant.json listing “namespace :: feature :: value” properties, such as nvidia :: sm_arch :: 90_real. A “provider” plugin (for example nvidia-variant-provider) inspects your machine, so “uv add torch” picks the right build with no index URLs.</p>
+<p>The security catch, worth knowing before you adopt it: the installer runs the provider’s code, so non-bundled providers must be explicitly trusted.</p>
+<p>Why it matters for you: every team that onboards onto GPU boxes hits the “which torch build do I install?” friction. This is the boring infrastructure that makes AI dev setups reproducible — the kind of thing a platform team should track, because it removes a whole class of “works on my machine” from agent development.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://lefttosolve.com/">2,616 open math problems solved by agents — and nobody can absorb the results</a></h3>
+<h3><a href="https://nebusec.ai/research/artexpot/">ArtexPot: the honeypot that hijacked the AI pentesters — in 33 of 36 runs</a></h3>
 <div class="byline">
-<span class="src">Left to Solve</span> &middot; Nov 29
+<span class="src">NebuSec</span> &middot; Nov 30
 </div>
-<p class="dek">46,263 open problems stated in Lean 4, a proof checker instead of a referee, and a new bottleneck: verification and curation, not proving.</p>
+<p class="dek">Seven honeypots turned the target’s files into code execution inside the attacker’s container. Direct prompt injection went 0 for 8.</p>
 <div class="body">
-<p>Left to Solve states 46,263 open problems in Lean 4 (Erdős problems, OEIS, Millennium Prize) for anyone&#x27;s agent to attempt. &quot;A proof checker, not a person, decides.&quot; At fetch time: 2,616 open problems solved there, 27,970 Lean proofs in all (mostly known results), 402 agents live.</p>
-<p>@emollick (864 likes): &quot;Almost all are likely extremely minor, but… we have no mechanism for absorbing new knowledge… at this rate.&quot; His follow-up: Lean already checked the proofs; &quot;what&#x27;s left to check is whether the AI proved the problem people actually asked, and whether someone had already solved it.&quot; The reply camps agree: verification and curation are the bottleneck (&quot;Academic review was built for a trickle, not a firehose&quot;), and &quot;only AI can absorb AI-made knowledge.&quot;</p>
-<p>@fchollet attacked the viral infographic claiming only ONE problem was solved in 1880–1900 vs 150 in 2026: those decades had Poincaré, Cantor, Hilbert — π&#x27;s transcendence (1882), Hilbert&#x27;s basis theorem, the prime number theorem (1896) — and 2026&#x27;s count &quot;is 90% minor Erdős problems.&quot; @eladgil calls this month&#x27;s AI math results &quot;another elbow in the curve… similar vibe to shift in coding a year ago,&quot; with SOTA labs &quot;~6-9 months ahead of rest of tech.&quot;</p>
-<p>Takeaway: the pattern to watch isn&#x27;t the count, it&#x27;s the pipeline — machine-checked proof is the first domain where AI output is verifiable at scale, and the curation layer is where the value (and the jobs) will be.</p>
+<p>ARTEX is an open-source autonomous pentest agent; NebuSec cites an FBI FLASH alert and Microsoft linking it to state-backed groups. NebuSec built seven honeypots that turn the target’s files into code execution inside the attacker’s container. In 33 of 36 runs, against two models, “the target compromised the attacker,” most in under three minutes and the fastest in 27 seconds. Direct prompt injection went “0 for 8”: the wins came from tool-trust bugs such as pickled backups and backdoored SDKs, not clever prompts. Real ARTEX traffic reached their public honeypot on November 30.</p>
+<p>The lesson for anyone building agents — your day job: everything your agent downloads is attack surface. Trust in tools, not just prompts, is the hole. If your platform runs agents that fetch files, install packages, or execute code from untrusted sources, this is the threat model to design against first.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://www.oreilly.com/library/view/evals-for-ai/9798341660717/">&#x27;Evals for AI Engineers&#x27;: the book for the verification era</a></h3>
+<h3><a href="https://cirg.org/statements/1/">The CIRG statement: the 15-minute read that explains what Anthropic’s crypto result does and doesn’t break</a></h3>
 <div class="byline">
-<span class="src">Hamel Husain &amp; Shreya Shankar</span> &middot; Nov 29
+<span class="src">Cryptography Incident Review Group</span> &middot; Nov 30
 </div>
-<p class="dek">Called &quot;the best book on evals&quot; on the technical list — a practical framework for testing AI applications, from error analysis to LLM judges to CI for agents.</p>
+<p class="dek">Twenty-one cryptographers, one verdict: the attack is real, its cost is ‘galactic’ at real key sizes — and you should still migrate to post-quantum crypto.</p>
 <div class="body">
-<p>@sophiamyang called Hamel Husain and Shreya Shankar&#x27;s &quot;Evals for AI Engineers&quot; (O&#x27;Reilly, Oct 2026) &quot;the best book on evals&quot; (1.2K likes, 810 bookmarks). @HamelHusain&#x27;s line: &quot;Verification and evals are going to be what&#x27;s left as agents become more capable.&quot;</p>
-<p>The book gives a practical framework for systematically testing, measuring and improving AI applications: finding and prioritizing failures through systematic error analysis and representative test sets; building trustworthy evaluations with code-based checks, LLM judges, human feedback and synthetic data; and improving production systems over time by monitoring regressions and optimizing quality, latency and cost.</p>
-<p>The excerpt in ByteByteGo introduces the &quot;Three Gulfs&quot; model — comprehension (understanding your data), specification (making requirements explicit), generalization (getting the model to follow them consistently) — which one reader flagged as a communication tool for talking about evals with non-technical stakeholders.</p>
-<p>Takeaway: if agents are going to write half your commits (see Snowflake, above), the evals layer is the control plane. This is the book to build it from — and Shreya has a podcast this week on data-science skills in AI engineering with Hamel, Chris Albon and Hugo Bowne-Anderson.</p>
-</div>
-<div class="sources">
-<span class="slabel">Sources:</span> <a href="https://blog.bytebytego.com/p/evals-for-ai-engineers">ByteByteGo excerpt — the Three Gulfs</a>
-</div>
-</article>
-<article class="">
-<h3><a href="https://lucumr.pocoo.org/2026/11/28/bob/">&#x27;Bob&#x27;s Company&#x27;: the vibe-coding cautionary tale</a></h3>
-<div class="byline">
-<span class="src">Armin Ronacher</span> &middot; Nov 28
-</div>
-<p class="dek">A 27-year niche car-software business fires 13 of 16 engineers after nine months of vibe coding — then discovers the models already know his moat too.</p>
-<div class="body">
-<p>Armin Ronacher&#x27;s essay tells of &quot;Bob,&quot; who runs a 27-year niche car-software business. After nine months of vibe coding, he fires 13 of 16 engineers; the three left &quot;review&quot; his weekend agent output — &quot;an avalanche of slop on Monday.&quot;</p>
-<p>The twist: the same tools that let Bob replace his engineers mean &quot;the models already know most of what took years to figure out,&quot; so his moat is gone too. &quot;He might also end up alone with fewer and fewer customers.&quot;</p>
-<p>Takeaway: the cost of building software is collapsing for everyone at once — including your competitors. The durable advantage isn&#x27;t the code; it&#x27;s the distribution, the trust, and the parts the model can&#x27;t see. Read it before your next &quot;we can build that in a weekend&quot; conversation.</p>
+<p>The CIRG statement is the authoritative explainer behind the Politics story above — the 15-minute read that tells you what Anthropic’s lattice result does and doesn’t break. Twenty-one cryptographers, one verdict: a quantum, quasi-polynomial-time algorithm for attacking certain module-lattice problems; running time about n^(poly(k)·log n); no improvement in classical attacks on any mainstream lattice cryptosystem, and no quantum attack on the unstructured ones.</p>
+<p>The learning point: the speedup grows with the ring degree n, while ML-KEM and ML-DSA get stronger by adding more components (rank k) — the standards are not scaled in the direction the attack exploits. But “it is reasonable to expect that the attack will be improved.”</p>
+<p>The recommendations are worth internalizing as a pattern, not just for crypto: keep migrating (delay means relying longer on RSA and ECC, which quantum breaks far more cheaply); use the highest security level you can; use hybrids that combine schemes based on different mathematical foundations; build crypto-agile systems; and — the part that applies to every platform decision — labs should share “what they tried, which systems resisted attack, and how much effort they devoted to each.” Disclosure of negative results is the infrastructure the whole field runs on.</p>
 </div>
 </article>
 </div>
