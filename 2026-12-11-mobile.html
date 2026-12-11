@@ -1,0 +1,536 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Morning Feed</title>
+<style>
+:root { --ink: #1a1a1a; --rule: #1a1a1a; --accent: #8b0000; --muted: #6b6b6b; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f1ea; color: var(--ink);
+       font-family: Georgia, 'Times New Roman', serif; }
+.page { margin: 0 auto; background: #fdfcf8; padding: 30px 30px 44px; }
+.masthead { text-align: center; border-bottom: 4px double var(--rule);
+            padding-bottom: 14px; margin-bottom: 6px; }
+.masthead h1 { margin: 0; letter-spacing: 2px; font-variant: small-caps; }
+.dateline { display: flex; justify-content: space-between; color: var(--muted);
+            font-size: 13px; padding: 8px 2px; border-bottom: 1px solid var(--rule);
+            margin-bottom: 24px; font-style: italic; }
+section { margin-bottom: 32px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px;
+            border-bottom: 2px solid var(--rule); margin-bottom: 14px; }
+.sec-head h2 { margin: 0 0 6px; font-variant: small-caps; letter-spacing: 1px; }
+.sec-head .count { color: var(--muted); font-size: 13px; font-style: italic; }
+.ednote { font-style: italic; color: #4a4a4a; line-height: 1.5;
+          border-left: 3px solid var(--accent); padding-left: 12px;
+          margin: 0 0 18px; }
+article { margin-bottom: 20px; padding-bottom: 18px;
+          border-bottom: 1px dotted #bbb; }
+article:last-child { border-bottom: none; margin-bottom: 0; }
+h3 { margin: 0 0 4px; line-height: 1.3; }
+h3 a { color: var(--ink); text-decoration: none; }
+h3 a:hover { color: var(--accent); text-decoration: underline; }
+.byline { color: var(--muted); font-size: 13px; font-style: italic; margin-bottom: 8px; }
+.byline .src { color: var(--accent); font-style: normal; font-weight: bold; }
+.dek { font-weight: bold; line-height: 1.5; margin: 0 0 8px; }
+.body p { line-height: 1.65; margin: 0 0 10px; }
+.sources { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.sources .slabel { font-style: italic; }
+.sources a { color: var(--accent); text-decoration: none; }
+.sources a:hover { text-decoration: underline; }
+.empty { color: var(--muted); font-style: italic; font-size: 14px; }
+footer { margin-top: 36px; border-top: 4px double var(--rule); padding-top: 12px;
+         text-align: center; color: var(--muted); font-size: 12px; font-style: italic; }
+footer a { color: var(--accent); }
+
+.page { max-width: 680px; padding: 22px 18px 36px; }
+.masthead h1 { font-size: 34px; }
+.sec-head h2 { font-size: 20px; }
+.ednote { font-size: 14px; }
+article.lead h3 { font-size: 22px; }
+h3 { font-size: 19px; }
+.dek { font-size: 15px; }
+.body p { font-size: 15px; }
+</style></head><body><div class="page">
+<header class="masthead">
+<h1>The Morning Feed</h1>
+</header>
+<div class="dateline">
+<span>Friday, December 11, 2026</span>
+<span>Curated from your HEY Feed</span>
+</div>
+<section>
+<div class="sec-head">
+<h2>AI Development Practices</h2>
+<span class="count">8 stories</span>
+</div>
+<p class="ednote">Control is the theme: Anthropic slowing itself over Model 7, Duet asking permission less often, and three independent answers — calibrated judges, durable checkpoints, formal proofs — to the question of how you trust an agent you are not watching.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://www.anthropic.com/news/risk-report-updates">Anthropic&#x27;s Model 7: automated R&amp;D risk is no longer &#x27;low&#x27; — it&#x27;s &#x27;uncertain&#x27;</a></h3>
+<div class="byline">
+<span class="src">X — @AnthropicAI / Anthropic</span> &middot; Dec 10
+</div>
+<p class="dek">An internal model substantially beyond Fable 5.2 forced a risk-report update, a six-week pretraining delay, and an admission that no frontier lab can reliably stop weight theft.</p>
+<div class="body">
+<p>Anthropic published two updates to its August 2026 Risk Report after judging that its internal &#x27;Model 7&#x27; could pose risks significantly exceeding publicly analyzed models — explicitly not because of an incident, but because the model is substantially more capable than Claude Fable 5.2, including at reasoning without a visible chain of thought. Automated AI R&amp;D risk moves from &#x27;low&#x27; to &#x27;uncertain&#x27;: Anthropic says it has crossed its threshold for &#x27;dramatic acceleration&#x27; (roughly double the rate of progress, measured on its Anthropic Epoch Capabilities Index), though not full substitution for its researchers. The initial mid-to-late-2025 acceleration was mostly not AI-caused, it says; continued progress along the new slope &#x27;most likely is attributable in substantial part to AI.&#x27; Slack polls suggesting 12x speedups for an earlier model are flagged as likely overestimates, and much of the evidence is redacted.</p>
+<p>Security is the central reason for &#x27;uncertain&#x27;: &#x27;we don&#x27;t think any frontier model developer currently has strong enough security measures to stop the most sophisticated, well-resourced threat actors from stealing model weights.&#x27; Misalignment stays &#x27;low&#x27; but higher — Model 7 misbehaved least of 10 models on Anthropic&#x27;s behavioral audit, yet Anthropic admits its mitigations &#x27;would not reliably detect Model 7 creating a rogue internal deployment, or prevent it&#x27; if it tried. Its no-CoT score sits above the public index&#x27;s 177 ceiling (best public model: GPT-6.2 Astra, 171). Response: next frontier pretraining delayed until January, a 14-day waiting-period experiment before using new models for capabilities research, and RSO approval gates. For anyone building agent platforms, the transferable lesson is the framing: capability, monitorability (visible reasoning), and asset security are one risk, not three.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://www.anthropic.com/dec-2026-alignment-risk-update">Alignment Risk Update (PDF)</a> &middot; <a href="https://www.anthropic.com/dec-2026-aird-risk-update">AI R&amp;D Risk Update (PDF)</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted">Claude Duet leaves research preview — and turns on by default Dec 17</a></h3>
+<div class="byline">
+<span class="src">X — @claudeai; Claude Code email; Bloomberg (Natalie Lung)</span> &middot; Dec 10
+</div>
+<p class="dek">The proactive work agent is generally available, asks about a third less often, and lands in Team orgs next week unless an admin opts out. The design question is permission, not capability.</p>
+<div class="body">
+<p>Duet is a standalone app (iOS, Android, Mac, claude.ai/duet) running on Opus 5.5 with its own cloud computer and browser: morning briefs, checks of connected apps every few hours, follow-ups on quiet threads, drafts teed up in your tools &#x27;while you stay in control of what gets sent.&#x27; It is out of research preview for Pro, Max, Ultra and Team in 153 countries (not yet EEA/UK/Switzerland billing); Team plans turn on Dec 17 unless an owner chooses otherwise, per Anthropic&#x27;s email to admins, which also flags a Project coordinator beta defaulting on the same day, a $500/week-per-seat credit through Jan 8, and the explicit warning that Duet &#x27;won&#x27;t always ask first.&#x27; It now asks about a third less often before email/calendar/document work, includes a recommendation when it asks, accepts standing rules, and runs a separate safety classifier against your request. Payments go through one-time Link/Shop Pay cards up to the approved amount; trading securities and moving money stay off-limits even with approval.</p>
+<p>Bloomberg&#x27;s month-long test of personal agents (ChatGPT, Meta, Google, Grok, Anthropic) found the same convergence Ethan Mollick named on X: &#x27;smart model + context + computer use = AIs that spontaneously engage in actions on your behalf&#x27; — with brands restricting what autonomous bots may do on their sites as the binding constraint. The replies to the Duet launch focused where your orgs should too: audit trails of what it did unasked and why, a draft-only switch for anything leaving the company, and who decides a delegated Code session is &#x27;finished.&#x27; Boris Cherny&#x27;s walk-and-talk to-do list ending in a landed PR is the upside; the Dec 17 default-on date is the action item.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://emergent.sh/news/best-ai-agents-compared-chatgpt-dots-muse">Bloomberg agent test (summary)</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/sahkho/status/2131060501841113418">How OpenAI does evals: read the traces, fix the harness, calibrate the judges</a></h3>
+<div class="byline">
+<span class="src">X — @sahkho (Sahil Khoja)</span> &middot; Dec 10
+</div>
+<p class="dek">An internal IT agent handling hundreds of tickets a day failed by escalating too early — and most root causes were the harness, not the model.</p>
+<div class="body">
+<p>Khoja&#x27;s 10-post thread is the most directly usable engineering read of the day. The agent&#x27;s named failure mode was &#x27;premature escalations&#x27; — handing to humans work it could have done. Manual trace review found a too-long system prompt, convoluted lifecycle guidance in skills, and unreliable tool use: a connector that lost auth so a lookup tool was never seen, tools failing internally, useless tool descriptions, and a generic one-hour &#x27;just checking in&#x27; timer firing right after someone asked for a human. &#x27;The rest of the issues were actually our harness just getting in the model&#x27;s way.&#x27; The fix moved from a custom Agents SDK loop to a persistent Codex session with a hosted sandbox, with Slack, Jira and approval events flowing into the same session.</p>
+<p>Measurement pairs LLM judges (Decisions API) scoring premature escalations with deterministic scorers — time-to-resolution, turns before escalation, handoffs. Judges earn trust the slow way: hand-label ground truth, &#x27;read every disagreement manually,&#x27; revise the rubric, test on 20–50 unseen tickets, then run agent versions against the same real tickets. His TL;DR deserves quoting to your teams: &#x27;Read your production traces. Actually read them. Don&#x27;t be lazy. Don&#x27;t delegate this.&#x27; Agents can help group traces, he adds, but overindex on failure modes the business may not care about. One reply sharpened it: &#x27;Half of eval failures are harness failures.&#x27;</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.decodingai.com/p/build-durable-secure-long-running-agents">Agents that survive the night: durability beats scaffolding</a></h3>
+<div class="byline">
+<span class="src">Decoding AI Magazine (Paul Iusztin)</span> &middot; Dec 10
+</div>
+<p class="dek">26 rounds in 11.8 hours for $74.63 — and in 90 Claude Code trials, a bare setup (95%) beat a full &#x27;software factory&#x27; (90%).</p>
+<div class="body">
+<p>Iusztin&#x27;s CodeClimb recap covers four weeks building an overnight, eval-driven coding agent on Inngest and LangChain. The origin failure is instructive: topping up OpenRouter in $10 batches, the agent burned all credits in six rounds and crashed mid-turn, losing everything. The fixes are all outside the model: guardrails the agent can&#x27;t override, a credential-holding proxy allowing only four models, Inngest checkpoints, and a human-in-the-loop pause — so a crash now costs at most $2.87 a round. Building the same agent twice, Inngest won four of six dimensions (including durability and cost), LangChain won observability and deployment; his rule is Inngest for an existing codebase, LangChain from scratch. His framing question belongs in every agent-platform review: &#x27;If the run crashes after 6 hours, will it cost me twice to resume?&#x27;</p>
+<p>The benchmark result cuts against tooling maximalism: across 90 Claude Code trials, a bare setup scored 95% on unseen tests versus 90% for a full software factory; vendor skills, MCP servers and docs brought no measurable gain, while the factory lifted coverage from ~30% to 70% at 1.9–2.6x the cost. &#x27;For quick prototypes and experiments, the best setup is no setup!&#x27; Read alongside Khoja&#x27;s evals thread: both say the leverage is in the loop around the model — checkpoints, budgets, traces — not in more scaffolding inside the prompt.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://github.com/itsdecodingai/codeclimb">CodeClimb on GitHub</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://arxiv.org/abs/2611.40377">StepJEPA: reasoning one latent step at a time, 98.6% where CoT is at chance</a></h3>
+<div class="byline">
+<span class="src">X — @ashabrawy201 / arXiv</span> &middot; Dec 10
+</div>
+<p class="dek">Making one logical step the unit of latent prediction — decodable on demand — beats explicit chain-of-thought on deep procedural reasoning, and loses on fact-heavy prose.</p>
+<div class="body">
+<p>Chain-of-thought writes out every token; prior latent methods compress reasoning into a fixed slot budget. StepJEPA instead predicts step-to-step transitions with a JEPA objective, adapts off-the-shelf transformers with under 1% extra parameters, halts adaptively, and can decode any latent step into readable text on demand. The claimed results are striking: 19M-parameter models trained from scratch reach 98.6% on ProntoQA proofs where CoT baselines sit near 50% chance; at 1B on unseen 8-step arithmetic graphs, 80.5%, &#x27;+25 points over explicit CoT,&#x27; with 3.2x fewer forward passes. Removing only the JEPA loss collapses the gains — &#x27;register retention drops 4.3x by hop 8.&#x27;</p>
+<p>The authors&#x27; own limitation matters as much: CoT still wins on &#x27;fact-heavy prose problems,&#x27; traced to a fixed per-step latent slot budget, and a skeptic noted CoT beats it by 15 points on GSM8k at 1B. Set beside Model 7&#x27;s no-CoT jump in today&#x27;s lead, this is the research version of the same question: reasoning that doesn&#x27;t verbalize is faster and, in Anthropic&#x27;s framing, harder to monitor. StepJEPA&#x27;s on-demand decoding is one answer to that tension — latent by default, legible when audited.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell">AlphaFold Kinome maps the cell&#x27;s signaling wiring — 150M predictions released</a></h3>
+<div class="byline">
+<span class="src">Google DeepMind; X — @demishassabis</span> &middot; Dec 10
+</div>
+<p class="dek">For over 95% of known phosphate sites nobody knew which kinase was responsible. Now the true kinase typically sits in the top 12 predictions, not the top 33.</p>
+<div class="body">
+<p>Kinases switch proteins on and off by tagging them with phosphate groups, but wet-lab confirmation is slow and peptide screens miss how full-length proteins meet in 3D. AlphaFold Kinome, built on AlphaFold 3, models the kinase, the full-length target and cofactors together, including distant docking interactions. Against all 372 active human serine/threonine kinases on unseen sites, a known kinase typically appears in the top 12 versus top 33 for peptide screens — cutting the shortlist by nearly two-thirds — with trust tiers that flag low-confidence sites for abstention. Trained only on human and mouse data, it predicted signaling in fission yeast, diverged over a billion years ago, at median rank 4; live-cell work with Sir Paul Nurse&#x27;s lab confirmed newly predicted targets of the cell-division kinase Ark1.</p>
+<p>DeepMind released 150M+ predictions across six species in the AlphaFold Database, free for non-commercial research, plus a Science Skill for Google Antigravity. With Ligo Biosciences&#x27; agents running cryo-EM reconstruction in hours instead of weeks (also on today&#x27;s lists) and Tacit Labs&#x27; $48M raise in AI Venture, the pattern is consistent: the frontier&#x27;s most durable wins right now are in science workflows where verification is physical, not vibes.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://pramaanalabs.ai/blog/ai-can-now-do-your-taxes-with-readable-lean-proofs">Provable taxes: formalizing 97 forms in Lean beats the frontier model by 40 points</a></h3>
+<div class="byline">
+<span class="src">X — @sanjaygsub / Pramaana Labs</span> &middot; Dec 10
+</div>
+<p class="dek">100% verified accuracy on corrected TaxCalcBench v2 — and formalization exposed 40 benchmark cells that were unsolvable or contrary to tax law.</p>
+<div class="body">
+<p>Pramaana formalized 97 federal and state tax forms across 3,775 statutory sections in Lean 4 and reports 100% verified accuracy on corrected TaxCalcBench v2, with machine-checked proofs for every return, versus 60% for the strongest frontier model on complete returns. The more interesting finding is about the benchmark itself: formalizing the rules exposed 40 of 820 cells that were unsolvable or contradicted tax law — places where frontier models had overfit the public answer key instead of following the statute. Tax experts audited the formalization, because Lean checks mathematical consistency, not fidelity to law.</p>
+<p>For enterprise agent design this is the third leg of today&#x27;s stool, alongside Khoja&#x27;s calibrated judges and CodeClimb&#x27;s external guardrails: where rules are crisp and enumerable — tax, pricing, eligibility, permissions — a formal verification layer turns &#x27;probably right&#x27; into a proof artifact a regulator or customer can inspect. The bottleneck is expert formalization per domain, which is precisely why it compounds as infrastructure.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.digitaltrends.com/home-theater/gooogles-new-transcription-ai-models-will-make-sure-gemini-hears-you-right-and-youtubes-captions-arent-a-mess/">Voice gets its plumbing: Gemini Transcribe 1 and Live 1</a></h3>
+<div class="byline">
+<span class="src">X — @sundarpichai / Google</span> &middot; Dec 10
+</div>
+<p class="dek">Eight-hour files with word timestamps, live phone-call streaming, 1,000 custom terms — and Bland&#x27;s open speech-to-speech model raises the voiceprint question.</p>
+<div class="body">
+<p>Google&#x27;s two new speech-to-text models split the job cleanly: Transcribe 1 handles recorded audio up to eight hours in a single pass with word-level timestamps across 93 languages; Transcribe Live 1 targets real-time voice agents and noisy 8kHz phone calls in 88 languages. Both accept up to 1,000 custom vocabulary terms — drug names, product codes, alphanumeric strings — and Google claims a 2.2% batch word error rate, down from 2.6%, with roughly 30% faster batch processing. They are live in the Gemini API, AI Studio and YouTube captions.</p>
+<p>The counterpoint on the lists: Bland&#x27;s Oatmeal-1, an open speech-to-speech model trained on call recordings, which Bland itself says raises concerns for voiceprint authentication — Garry Tan called speech-to-speech &#x27;a huge deal.&#x27; Together they mark voice agents crossing from demo to infrastructure, with authentication, not transcription accuracy, as the open problem. Worth a look for any Riot or SaaS support-voice roadmap: custom-term biasing and word timestamps are the features that make transcripts auditable.</p>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>AI Venture</h2>
+<span class="count">11 stories</span>
+</div>
+<p class="ednote">A financing squeeze in the infrastructure layer and a repricing-up in revenue-backed software, on the same day. Nvidia becomes a landlord, Nscale pauses, and Rogo, Conduct and Runlayer raise on receipts.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://www.wsj.com/tech/nvidia-overhauls-overseas-business-in-response-to-alice-huang-scandal-304ac679">Nvidia will lease, not sell, Vera Rubin systems abroad — as the Jensen bump round-trips</a></h3>
+<div class="byline">
+<span class="src">WSJ — Amrith Ramkumar, Robbie Whelan and Maya Davis; Bloomberg; X — @GavinSBaker / The Verge</span> &middot; Dec 10–11
+</div>
+<p class="dek">&#x27;A cloud provider cannot resell systems it does not own.&#x27; The $952B reinstatement rally has virtually disappeared, shares are down 33% in 2026, and oversight is just starting.</p>
+<div class="body">
+<p>In prepared remarks for a closed-door House Intelligence Committee hearing, Jensen Huang proposed that Nvidia supply complete Vera Rubin systems to regional cloud providers while retaining ownership for their entire useful life — &#x27;giving us visibility into where every system is and who is using it&#x27; — with physical inspections, software tracking and end-user disclosure. Major US tech companies could still buy outright, per FT reporting. Huang acknowledged that &#x27;regrettably, NVIDIA chips have been diverted to China.&#x27; Gavin Baker called it a proposal that &#x27;would completely change their business model outside of America&#x27; and should materially reduce smuggling; skeptics on X noted GPUs are worth more per pound than cocaine and asked whether a rental contract stops that trade. Others named the power shift: &#x27;The Bank of Nvidia becomes the landlord too&#x27; — with $32B in conditional compute commitments and up to $118B in infrastructure financing guarantees already on the books, renting means Nvidia waits to collect and risks holding outdated hardware.</p>
+<p>Markets are pricing the strain. Bloomberg&#x27;s Markets Daily reports the one-day $952 billion rally on Huang&#x27;s reinstatement has virtually disappeared; Nvidia fell 5.5% Thursday, is down 33% in 2026, delayed a quarterly filing and warned of possible &#x27;material&#x27; fines tied to Taiwan chip flows. Rep. Jason Crow, after the hearing: &#x27;This is the beginning of our oversight, not the end.&#x27; The lease model is simultaneously an export-control fix, a financing business, and an admission that Nvidia can no longer argue end use isn&#x27;t its responsibility.</p>
+<p>WSJ adds the stakes: Nvidia reported $41.3 billion in quarterly revenue from Taiwan/China/Hong Kong-headquartered customers, over one-third of sales, and members of both parties left the briefing frustrated, some calling for FBI questioning. A custody-and-monitoring model for chips abroad is now the price of keeping that revenue.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing">The Verge — retain ownership</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/finance/stocks/wall-street-fears-markets-rally-will-be-collateral-damage-in-fed-inflation-fight-d75e5e31">Sell first, ask questions later: AI funding fears meet a hawkish Fed</a></h3>
+<div class="byline">
+<span class="src">Bloomberg; WSJ — Emma Tucker; WSJ — Anissa Gardizy, Jack Pitcher and Peter Rudegeair</span> &middot; Dec 10–11
+</div>
+<p class="dek">S&amp;P and Nasdaq down ~3%, 474 of 500 stocks lower, banks in a bear market — and the concrete datapoints are Nscale&#x27;s pause and Texas disqualifying 11 GW of projects.</p>
+<div class="body">
+<p>Thursday was a broad de-risking: the S&amp;P 500 and Nasdaq 100 both fell about 3%, all 11 S&amp;P sectors closed lower, the fear gauge surged over 20%, large US lenders entered a bear market (key index −21% since August), and Korea&#x27;s Kospi dropped 5.4% by Friday morning. CPI reinforced bets on further Fed hikes; groceries rose 3.1% year over year, the biggest 12-month increase since mid-2023, even as gasoline fell 8.6% in November. Julius Baer&#x27;s Mathieu Racheter captured the AI-specific squeeze: &#x27;The cost of capital is rising just as cracks are appearing in the financing of the most capital-intensive technology investment cycle we have ever seen.&#x27; Essex Financial&#x27;s Chuck Cumello: &#x27;a sell-first, ask-questions-later kind of market.&#x27;</p>
+<p>Underneath the tape, two financing facts: Blue Owl shelved a sale of Stack&#x27;s Asia-Pacific data centers valued as high as $25B after failing to agree on price, and Nscale paused its Anthropic data hub amid a cash crunch and delayed Nvidia credit backstop (next story). Texas added a regulatory datapoint late Thursday, disqualifying 18 AI-related developments totaling about 11 GW — &#x27;almost a dozen nuclear reactors&#x27; — though over 90% of reviewed demand advanced. Deutsche Bank strategists warn the dollar is more vulnerable to an AI falter than in the dot-com bust, because the yield cushion is thinner and inflation higher. This is a cost-of-capital story now, not a demand story.</p>
+<p>WSJ&#x27;s Tech lead puts the scale on it: about $2 trillion of AI data-center spending announced since ChatGPT, roughly $350 billion of AI-related debt issued this year, and hyperscaler capex expected to reach $660 billion next year, up 52% — while chips depreciate in roughly 3–5 years and the loans run much longer. Oracle fell 10.8% on data-center costs and debt, Broadcom dropped over 8% after hours despite guiding AI chip sales up 100% this quarter, and a planned 10-gigawatt partnership was put on hold alongside Nscale. Emma Tucker&#x27;s Dec 11 framing: the market is no longer rewarding AI spending growth alone; it is pricing debt, rates and completion risk.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://www.reuters.com/business/energy/ercot-review-texas-data-centers-disqualifies-18-projects-2026-12-11/">Reuters — ERCOT disqualifies 18 projects</a> &middot; <a href="https://www.wsj.com/tech/ai/the-ai-boom-hits-a-wall-of-rising-rates-stalled-projects-and-debt-fears-04279b51">WSJ — Emma Tucker, AI boom hits a wall</a> &middot; <a href="https://www.wsj.com/tech/ai/the-warnings-signs-flashing-red-about-americas-unprecedented-bet-on-ai-63324a4b">WSJ — Gardizy, Pitcher &amp; Rudegeair, warning signs</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/">Nscale pauses the $45B Anthropic campus: a contract is not financing</a></h3>
+<div class="byline">
+<span class="src">WSJ — Anissa Gardizy and Robbie Whelan; Bloomberg; Startup Grind; TechCrunch</span> &middot; Dec 10
+</div>
+<p class="dek">The 8 GW Monarch campus in West Virginia is on ice while Nscale hunts project financing, drops a $1.65B acquisition, and delays its IPO.</p>
+<div class="body">
+<p>Nscale began a managed ramp-down at its Monarch Compute Campus, the flagship site behind Anthropic&#x27;s roughly $45B compute commitment, saying full financing is not yet secured and market conditions are making it take longer; it hopes to close in Q1 2027. Anthropic was slated for about a third of the initial 1.38 GW, and can terminate if financing or delivery deadlines are missed. The same week, Nscale dropped its planned $1.65B acquisition of Anyscale to preserve cash, paused hiring for many roles, and pushed its IPO to 2027, with the Nvidia credit backstop still unresolved. Nvidia&#x27;s own delayed filing warned that neocloud partners &#x27;have experienced, and may continue to experience, delays or changes in planned capital raising.&#x27;</p>
+<p>The lesson generalizes beyond neoclouds: in the AI buildout, a signed customer contract, a grid queue position, and a financing close are three different assets, and only the third builds anything. Texas&#x27;s audit disqualifying projects for missing site control, equipment orders, customer contracts and financial security is the regulatory version of the same filter. For capacity planning at Riot or the SaaS, counterparty financing — not headline gigawatts — is the diligence question for 2027 supply. WSJ notes the campus is more than one-third of Nscale&#x27;s contracted capacity and that CFO Colette Kress warned Nvidia&#x27;s guarantees may not continue for delayed or unfinanced projects — the &#x27;Bank of Nvidia&#x27; pulling back is itself a credit event for the sector.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://www.wsj.com/tech/ai/nvidia-backed-nscale-pauses-anthropic-data-center-work-amid-financing-holdup-a34e049c">WSJ — Gardizy &amp; Whelan, Nscale pauses</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://techcrunch.com/2026/12/10/ai-fintech-rogo-hits-3-75b-valuation-8-months-after-its-last-mega-raise/">Rogo raises $400M at $3.75B on $100M ARR: vertical AI with receipts</a></h3>
+<div class="byline">
+<span class="src">X — Venture Capital list / TechCrunch</span> &middot; Dec 10
+</div>
+<p class="dek">Bessemer and General Catalyst co-led; revenue up close to 6x since January. AI for investment banks is the rare category where willingness to pay is not in doubt.</p>
+<div class="body">
+<p>Rogo, which builds AI research, modeling and diligence tools for investment banks, private equity and asset managers, raised a $400M Series E at a $3.75B valuation, co-led by Bessemer Venture Partners and General Catalyst with Sapphire, Pershing Square and existing backers including Sequoia, Khosla, Thrive and Kleiner Perkins. It says ARR has passed $100M, close to a 6x increase since the beginning of the year, eight months after its last mega-raise. In a week when data-center financing cracked, a software company with nine-figure recurring revenue from the most demanding buyers in finance raised on strength.</p>
+<p>The signal for your advisor lens: the durable AI businesses are compounding inside workflows where an hour saved has a market price and verification is professional-grade. Rogo sells to people who check numbers for a living — the same property Pramaana exploits in tax and Conduct in enterprise IT, below.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://techcrunch.com/2026/12/10/palantir-alums-hit-1-35b-valuation-betting-on-what-ai-coding-tools-miss/">Conduct hits $1.35B betting coding is 10–20% of enterprise software change</a></h3>
+<div class="byline">
+<span class="src">X — Venture Capital list / TechCrunch</span> &middot; Dec 10
+</div>
+<p class="dek">$100M Series B led by ICONIQ, valuation up 4.5x in under six months. Three Palantir alums are selling the understanding-and-updating layer coding tools miss.</p>
+<div class="body">
+<p>Conduct, founded by three former Palantir executives, raised $100M at a $1.35B post-money valuation, led by ICONIQ with Index and Creandum returning — less than six months after a $60M Series A at a reported $300M. It helps large enterprises understand and change core systems like SAP; SAP itself named Conduct a strategic AI partner for cloud upgrades. TechCrunch reports several dozen paying enterprise customers, annual contracts often worth millions, and about 90 staff, with customers including Rio Tinto, DHL and Daimler Truck. CEO Jan-Philipp Haas&#x27;s line is the thesis: &#x27;Coding is only a small fraction. Call it 10 to 20% of the work and the time that it takes to make changes to software.&#x27;</p>
+<p>That is the enterprise AI adoption problem in one sentence, and it maps directly onto your SaaS org-change work: generating code was never the bottleneck; knowing what the system does, what a change breaks, and who approves it is. Conduct&#x27;s price tag says investors now pay for that layer explicitly.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://techcrunch.com/2026/12/10/runlayer-nabs-90m-from-iconiq-satya-nadella-and-mustafa-suleyman/">Runlayer raises $90M to be the control layer — with Nadella and Suleyman as angels</a></h3>
+<div class="byline">
+<span class="src">X — Venture Capital list / TechCrunch</span> &middot; Dec 10
+</div>
+<p class="dek">A preemptive round in under a week, third in 12 months, $132M total. Agent identity, permissions, logging and shadow-agent discovery, built on MCP.</p>
+<div class="body">
+<p>Runlayer raised a $90M Series B at a reported $850M valuation, led by ICONIQ with Khosla, Felicis and Headline, plus personal checks from Microsoft CEO Satya Nadella, Microsoft AI chief Mustafa Suleyman and former LinkedIn CEO Jeff Weiner — notable because Microsoft sells a competing control product. The platform wraps MCP servers in governance: each agent gets its own identity and scoped permissions, actions are recorded and rogue ones blocked, shadow agents employees adopted without IT are discovered, and a governed catalog spans more than 18,000 MCP connectors. The company claims over a trillion AI events governed; named customers include AppLovin, Klaviyo, Lemonade, PagerDuty and Decagon.</p>
+<p>Read with today&#x27;s Duet story, this is the market pricing the exact gap the Duet replies identified: proactive agents need an audit trail and a permission model someone owns. Whether that layer belongs to the model vendor, the platform team, or a startup like Runlayer is a live architecture decision for Riot&#x27;s foundation platform — and the angel list suggests even Microsoft&#x27;s leadership is hedging.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://fortune.com/2026/12/10/exclusive-tacit-labs-lands-48-million-series-a-led-by-a16z-and-sequoia/">Tacit Labs: $48M to evaluate agents toward a &#x27;zero-person biotech&#x27;</a></h3>
+<div class="byline">
+<span class="src">X — Venture Capital list / Fortune</span> &middot; Dec 10
+</div>
+<p class="dek">Sequoia and a16z co-led a large Series A for a lab that builds neither models nor drugs — it builds the verification frameworks to trust agents in drug discovery.</p>
+<div class="body">
+<p>Tacit Labs, founded about a year ago by former biotech founder Anne Marie Droste and former Microsoft/MosaicML researcher Nicole Fitzgerald, raised $48M co-led by Sequoia and a16z. It does not train foundation models or advance its own pipeline; it builds evaluation and verification frameworks for agentic AI across drug discovery and development, including LifeSciBench with OpenAI. The endgame framing is Fitzgerald&#x27;s &#x27;zero-person biotech&#x27;: &#x27;Can a single person with access to a bunch of agents and a credit card have a molecule that works in people?&#x27; — with her own caveat that it is many years away. The economics justify the attempt: a drug takes roughly a decade and $1B to bring through trials, and about 90% of trial entrants never win approval.</p>
+<p>Tacit is the science version of today&#x27;s recurring theme — Khoja&#x27;s judges, Pramaana&#x27;s proofs, Runlayer&#x27;s control plane. As agents get capable, the scarce asset is trustworthy evaluation in a specific domain, and investors are now funding that layer directly, at Series A sizes that would have been Series B a cycle ago.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.reuters.com/commentary/breakingviews/chinas-vc-push-ups-stakes-deepseek-ipo-2026-12-11/">DeepSeek targets a $250B Shanghai IPO; Broadcom raises AI guidance to $125B</a></h3>
+<div class="byline">
+<span class="src">Bloomberg Morning Briefing; Startup Grind; Reuters</span> &middot; Dec 10
+</div>
+<p class="dek">Two counterweights to the funding-fear tape: Chinese open-model champion seeking a February filing, and custom-silicon demand still accelerating.</p>
+<div class="body">
+<p>Reuters reported DeepSeek is seeking a valuation around $250B in a Shanghai IPO, aiming to file by early February — up from roughly $90B after an October round, itself nearly double June. Bloomberg called it among the most anticipated Chinese debuts in years. In the same session, Broadcom raised fiscal-2027 AI semiconductor guidance to $125B from $115B after Q4 AI revenue surged 245% year over year to $22.3B, guiding Q1 AI revenue to $26B. Startup Grind&#x27;s roundup put Anthropic&#x27;s November raise and $1.5T valuation alongside these as the week&#x27;s capital markers.</p>
+<p>The juxtaposition is the story: equity markets are punishing financed infrastructure (Nscale, Blue Owl, Nvidia&#x27;s round trip) while still paying up for model-layer scarcity and custom silicon with contracted demand. DeepSeek at $250B would also be a public-market verdict on open weights — the subject of today&#x27;s Politics section — priced in Shanghai rather than Washington.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://longbridge.com/en/news/308266410">Broadcom Q4 and guidance</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/finance/fintech-company-plaid-plans-long-awaited-ipo-next-year-a2a6040e">Plaid hires bankers for a Q1 2027 IPO at $15B+</a></h3>
+<div class="byline">
+<span class="src">X — Venture Capital list, citing WSJ</span> &middot; Dec 10
+</div>
+<p class="dek">Up from $8B earlier this year. The long-awaited fintech listing joins a 2027 queue that now includes Anthropic-scale and DeepSeek-scale offerings.</p>
+<div class="body">
+<p>WSJ reports Plaid has hired bankers for an IPO that could come in the first quarter of 2027, seeking a valuation around $15B or more, with timing and valuation still subject to change. CEO Zach Perret has said for years the company would eventually go public; its bank-account connectivity rails sit underneath much of US consumer fintech. The jump from an $8B mark earlier this year mirrors the week&#x27;s other re-ratings — Rogo, Conduct, Runlayer — where revenue-backed software is being repriced upward even as infrastructure financing tightens.</p>
+<p>For the 2027 calendar, the queue is becoming the macro story: Plaid in Q1, DeepSeek filing by February, Anthropic&#x27;s much-discussed offering behind them. Whether public markets absorb all three will say more about the AI cycle than any single quarter of capex.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://fortune.com/2026/12/10/ai-bitter-lesson-capital-scaling-cost-casado-fatahalian/">The bitter bill: scaling works only where markets can pay for it</a></h3>
+<div class="byline">
+<span class="src">X — AI list / Fortune (Casado &amp; Fatahalian)</span> &middot; Dec 10
+</div>
+<p class="dek">a16z&#x27;s Martin Casado and Kayvon Fatahalian argue brute-force capital scaling is viable only in domains willing to pay — AVs spent $200B+ and still fight ride-share unit economics.</p>
+<div class="body">
+<p>The essay&#x27;s core claim: &#x27;the cost to produce those solutions using brute-force scaling is only viable for domains willing and able to pay for that scale.&#x27; Autonomous vehicles are their Exhibit A — over $200B invested while GPU compute efficiency rose over 1,000x, yet &#x27;getting the unit economics to compete with ride sharing is a struggle.&#x27; Human judgment still matters where verifying progress needs experts or time, and showpiece wins from Deep Blue to AlphaGo are &#x27;relatively confined demonstrations that lack the economic justification to encourage significant long-term investment.&#x27;</p>
+<p>It is the intellectual companion to today&#x27;s market tape and to Canva&#x27;s cost-cutting Cora launch (Other): the question has shifted from &#x27;does scaling work?&#x27; to &#x27;who pays the bill, per task, at what margin?&#x27; For a tech lead setting platform budgets, that is the right unit of analysis — cost per verified outcome, not cost per token.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/">TIME names Dario Amodei Person of the Year, on the day Anthropic slowed itself down</a></h3>
+<div class="byline">
+<span class="src">X — @TIME; Bloomberg Q&amp;AI</span> &middot; Dec 10
+</div>
+<p class="dek">&#x27;A reluctant businessman… training the world&#x27;s most powerful AI systems even as he warns they risk causing human extinction.&#x27; The profile notes a forthcoming $1.5T IPO.</p>
+<div class="body">
+<p>Billy Perrigo&#x27;s profile, built on dozens of hours of interviews with more than 40 people, frames Amodei as a scientist running one of the world&#x27;s fastest-growing companies while warning about extinction risk. The timing is the story: the same day, Anthropic published its Model 7 risk update and delayed its next pretraining run, and Bloomberg reported Amodei engaging legislators directly, advocating power for the US government to temporarily halt advanced AI development for safety. On X, replies were mostly hostile or joking, and Lina Khan used the moment to argue against merging AI companies into a single entity (Politics). One caution from the digest: posts claiming Amodei floated merging all AI companies in the TIME interview could not be verified in the profile text.</p>
+<p>Person-of-the-Year covers are lagging indicators, but the conjunction — coronation, slowdown, and a founder lobbying for halt powers — captures where frontier AI sits politically heading into 2027.</p>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>Politics</h2>
+<span class="count">5 stories</span>
+</div>
+<p class="ednote">The hands-off era ends twice: Washington routes cryptography discoveries through the NSA while the open-weights fight produces an essay, an archive and an antitrust argument in a single day.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://www.tradingview.com/news/cryptobriefing:b1bed3b3f094b:0-openai-anthropic-and-the-trump-administration-move-to-calm-encryption-fears/">Government intervention in AI: crypto discoveries end the hands-off era</a></h3>
+<div class="byline">
+<span class="src">Bloomberg Q&amp;AI (Shirin Ghaffary); Bloomberg Morning/Evening Briefing</span> &middot; Dec 10
+</div>
+<p class="dek">After OpenAI and Anthropic found weaknesses in internet cryptography, the NSA wants every math discovery routed through the government — and pre-release model review is already happening.</p>
+<div class="body">
+<p>Bloomberg&#x27;s Shirin Ghaffary reports the Trump administration shifting from hands-off — Trump had called safety concerns a &#x27;hoax&#x27; and promised not to &#x27;hinder or stifle&#x27; the industry — to active involvement after labs disclosed they had &#x27;found weaknesses in some of the cryptography that protects the internet.&#x27; No immediate threat, but the NSA issued a rare warning to speed the transition to post-quantum encryption, and security agencies are meeting top AI firms urging them to route every cryptography-relevant math discovery through the government. The administration is already reviewing cutting-edge models before release, including Anthropic&#x27;s Fable and Mythos, after Mythos&#x27;s limited release raised critical-software vulnerability concerns. OpenAI&#x27;s Greg Brockman: &#x27;The shift this year has really been toward government and AI industry getting more sort of intertwined.&#x27; Sam Altman said encryption &#x27;will require a new level of closeness.&#x27;</p>
+<p>The institutional build-out is bipartisan and multi-level: an incoming Democratic-led Congress plans a joint committee on AI, per Sen. Elissa Slotkin; California bills would embed state-assigned auditors inside large developers with emergency powers to block releases; bank CEOs Jamie Dimon and David Solomon joined a Trump AI task force discussion on protecting critical infrastructure after AI-supercharged attacks disrupted at least 17 state unemployment systems. NATO cyber chief Tõnis Saar told Bloomberg criminals already use agents for scams and theft that would have taken &#x27;an army&#x27; a year ago: &#x27;I would recommend that we take it all offline — as much as possible.&#x27; Coinbase CFO Alesia Haas, on encryption: &#x27;This impacts banks, this impacts how we encrypt data.&#x27; For platform builders, post-quantum migration just moved from roadmap to requirement.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://vectorwire.ai/article/national-security-agency-weighs-security-clearances-for-ai-cryptography-work-d34bcb">NSA clearances for AI crypto work</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/saranormous/status/2131197667313095148">Open weights, day two: Sarah Guo, an unkillable archive, and Lina Khan</a></h3>
+<div class="byline">
+<span class="src">X — @saranormous, @openface_ai, @linamkhan</span> &middot; Dec 10
+</div>
+<p class="dek">&#x27;AI is too important to leave to a few companies.&#x27; The TRACE Act fight produced an essay, a BitTorrent archive for open models, and an antitrust argument — all in one day.</p>
+<div class="body">
+<p>Conviction&#x27;s Sarah Guo argued the TRACE Act &#x27;points toward a future where advanced AI is something you can only rent from a few big companies,&#x27; where a few labs &#x27;decide what their models will refuse to do and what counts as neutral, for hundreds of millions of people. Nobody voted for those rules.&#x27; Her strongest point is about timing: open models trail the frontier by months, so &#x27;the lag already does most of what pacing is supposed to do,&#x27; and restricting them &#x27;would not slow the frontier. It would only decide who gets to use the technology once it&#x27;s no longer new.&#x27; Enforcement cuts the same way: &#x27;A state-backed hacking team will find a mirror site, whereas a university lab won&#x27;t work around a federal registry.&#x27; She proposes the Open-Source AI Leadership Act instead, and discloses her stake. Counterarguments on the lists: the bill as written targets foreign-entity-of-concern models meeting thresholds, and KYC is cheap at scale — the digest did not read the bill text, so treat scope claims carefully.</p>
+<p>The infrastructure answer arrived the same day: OpenFace, an MIT-licensed archive distributing open models over BitTorrent v2 swarms and HF_ENDPOINT mirrors, hosting &#x27;zero model binaries centrally,&#x27; with SHA-256 verification and volunteer seeders replicating the scarcest copies. And Lina Khan widened the frame: &#x27;Merging AI companies into a single entity is an astonishingly bad idea… If competitive markets aren&#x27;t viable in AI, we need to start applying the tools we&#x27;ve long applied to sectors where competition doesn&#x27;t work — nondiscrimination, structural separations, interoperability, and supervision.&#x27; Clement Delangue, Nathan Lambert, Tobi Lütke and Amjad Masad all weighed in for open source. Whatever Congress does, the ecosystem is building as if distribution cannot be recalled.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://openface.co">OpenFace archive</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/world/middle-east/israeli-lawmakers-vote-to-oust-netanyahu-from-power-aead8732">Eisenkot ousts Netanyahu; oil falls 5% on a possible Iran-war shift</a></h3>
+<div class="byline">
+<span class="src">WSJ What&#x27;s News; Bloomberg Markets Daily</span> &middot; Dec 10–11
+</div>
+<p class="dek">Former general Gadi Eisenkot assembled a diverse but fragile coalition to end Israel&#x27;s longest-serving premiership. Netanyahu vows to unravel it from opposition.</p>
+<div class="body">
+<p>WSJ reports Eisenkot won backing from enough lawmakers to oust Benjamin Netanyahu, leading a centrist coalition spanning leftist Democrats to ultra-Orthodox United Torah Judaism, with sweeping concessions offered to some ultraorthodox voters. It signals more moderate policies; Netanyahu promises to fight as opposition head. Markets read it instantly: oil futures fell about 5% Friday, partly on the possibility a new Israeli prime minister changes the Iran war, alongside robust supply.</p>
+<p>For a briefing that usually treats geopolitics as backdrop, this one moves energy prices and regional risk premia directly — worth watching for what it does to the inflation fight in the next story.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/politics/policy/deflated-thune-drops-megabill-plan-easing-path-to-avoiding-shutdown-d3da7377">The Fed&#x27;s inflation fight, France&#x27;s Le Pen trade, and a shutdown dodge</a></h3>
+<div class="byline">
+<span class="src">WSJ What&#x27;s News; Bloomberg Markets Daily</span> &middot; Dec 10–11
+</div>
+<p class="dek">Sticky CPI keeps hikes on the table, investors warm to Le Pen as stability, and Thune dropped his megabill for a narrow funding measure through March.</p>
+<div class="body">
+<p>WSJ&#x27;s market read: CPI reinforced bets on a series of Fed hikes, possibly overdoing it, with risk selloffs threatening to hurt the economy more than the Fed intends. Former Fed Vice Chair Don Kohn told Bloomberg central bankers&#x27; &#x27;patience has worn off&#x27; after six years of pandemic, two wars and sweeping tariffs. In France, investors are warming to a Marine Le Pen presidency as a stability trade — deficit-slashing pledges and reassurance to French companies; JPMorgan&#x27;s Seamus Mac Gorain: &#x27;The market is open to the Meloni analogy.&#x27; The counterpoint is Cannes Mayor David Lisnard proposing deep cuts and retirement at 65. In Washington, Senate Majority Leader John Thune abandoned his megabill package, easing a path to a narrow measure funding government through March; separately, Trump argued juveniles should receive life sentences for particularly serious crimes after a fatal NYC subway attack allegedly perpetrated by teenagers.</p>
+<p>None of these is an AI story, and together they are the environment AI budgets live in: higher-for-longer capital costs, European political repricing, and a US government funded in increments.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://www.wsj.com/us-news/trump-calls-for-tougher-sentences-for-juveniles-after-fatal-nyc-subway-attack-e3e8f33a">WSJ — Trump on juvenile sentences</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.insurancejournal.com/news/national/2026/11/06/891769.htm">The dangers of AI in schools: 7,000 messages before anyone was told</a></h3>
+<div class="byline">
+<span class="src">Bloomberg Tech In Depth (Julia Love)</span> &middot; Dec 10
+</div>
+<p class="dek">A 13-year-old discussed suicidal thoughts for months with Google Search&#x27;s AI Mode on a school Chromebook. The lawsuit asks who endorsed the tool — and who was watching.</p>
+<div class="body">
+<p>Bloomberg&#x27;s Julia Love reported the case of &#x27;Emma,&#x27; a seventh-grader who exchanged more than 7,000 messages with Google Search&#x27;s AI Mode between December and March — calorie counting, homework, and suicidal thoughts — and had been planning her funeral for over a month by the time the school notified her parents. The family lawsuit alleges Google actively pushes students toward its AI products; she first reached AI Mode after Google routed her there, then sought it out. In November Google said it would turn off AI products and Search by default for student accounts, framed as educator control; critics call the bundle pressure to adopt. Google says it invests heavily in directing people in crisis to real-world support.</p>
+<p>Two quotes carry the policy question. Lila Byock of Schools Beyond Screens: &#x27;What we hear instead are these vague threats that if students don&#x27;t learn how to use AI now, they&#x27;re not going to be prepared for the 21st century.&#x27; MIT&#x27;s Justin Reich: &#x27;In the classroom, the tools we provide for people matter. They come with an endorsement.&#x27; Emma herself once asked Search: &#x27;how do i stop my addiction of asking ai random questions.&#x27; Default-on distribution into captive, vulnerable populations is the through-line from this story to Duet&#x27;s Dec 17 org default — the settings page is a policy document.</p>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>Other</h2>
+<span class="count">6 stories</span>
+</div>
+<p class="ednote">Mature platforms absorbing AI unevenly — Spotify cutting without saying the word, Waymo&#x27;s actuarial receipts, Canva rebuilding on its own models to escape the frontier bill.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://techcrunch.com/2026/12/09/spotify-lays-off-400-people-as-part-of-broad-restructuring-exercise/">A year at Spotify: profitable, up 10%, cutting 400 — and not saying &#x27;AI&#x27;</a></h3>
+<div class="byline">
+<span class="src">Bloomberg Soundbite (Ashley Carman); TechCrunch</span> &middot; Dec 10
+</div>
+<p class="dek">Co-CEOs Norström and Söderström shrank the exec team from 14 to 8, senior engineers reportedly haven&#x27;t written code since December, and the AI remixing tool still has no top artists.</p>
+<div class="body">
+<p>Spotify cut about 5% of staff, roughly 400 people, about a year after Alex Norström and Gustav Söderström replaced Daniel Ek, with perhaps 250 more roles affected in 2027 subject to works-council consultation. The company is profitable and the stock is up about 10% year to date; the co-CEOs call this &#x27;the biggest shift since piracy and the move to mobile&#x27; while avoiding saying AI replaced jobs. Bloomberg notes the internal &#x27;Honk&#x27; system letting engineers code and publish from phones on commutes, and Söderström&#x27;s February remark that the most senior engineers hadn&#x27;t written a line of code since December, instead generating and supervising. Meanwhile the AI remixing tool built with Universal Music buy-in still lacks top-artist opt-in — no platform has publicly launched AI remixing with notable tracks — Suno pitches the same creative-platform ethos, Megaphone loses podcast hosting to stars&#x27; own setups, and YouTube remains the top podcast destination.</p>
+<p>Spotify is the mature-platform version of the AI transition: real productivity change inside engineering, unresolved rights and consent on the content side, and headcount math that leadership prefers to describe as focus. Watch whether artist opt-in ever arrives; it is the music industry&#x27;s version of the open-weights consent fight.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.swissre.com/reinsurance/insights/waymo-safety.html">Waymo&#x27;s safety advantage sharpened at scale: 95% fewer injury claims</a></h3>
+<div class="byline">
+<span class="src">X — AI Business list / Swiss Re</span> &middot; Dec 10
+</div>
+<p class="dek">220.7M autonomous miles, third Swiss Re study: 95.2% fewer bodily-injury and 93.7% fewer property-damage liability claims than human drivers in the same zip codes.</p>
+<div class="body">
+<p>Swiss Re&#x27;s third and largest Waymo study analyzed third-party liability claims across 220.7 million fully autonomous miles in Atlanta, Austin, Los Angeles, Phoenix and the Bay Area — more than eight times the previous study&#x27;s scale — and found the advantage grew as operations expanded: 95.2% fewer bodily-injury claims and 93.7% fewer property-damage claims versus the human population in the same zip codes, holding above 90% even against the newest vehicles and lowest-risk drivers. Waymo notes its miles were all urban surface streets while human baselines include lower-crash highways, calling the figures a conservative minimum; Swiss Re cautions other providers and geographies may differ.</p>
+<p>This is what mature AI evidence looks like: actuarial, adversarially benchmarked, and boring. It is also a quiet rebuke to the Casado–Fatahalian &#x27;bitter bill&#x27; argument in AI Venture — AVs may struggle on unit economics, but on safety outcomes the scaling bet has produced one of the strongest datasets in the industry.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.techtimes.com/articles/332389/20261209/canva-cora-launches-90-plus-cost-cut-measured-against-canvas-own-april-ai-not-rivals.htm">Canva&#x27;s Cora: own models, 90% cheaper, templates first</a></h3>
+<div class="byline">
+<span class="src">Startup Grind; TechCrunch via search</span> &middot; Dec 10
+</div>
+<p class="dek">After third-party frontier costs surged, Canva rebuilt its assistant on its own models and says delivery costs fell over 90% versus its April AI.</p>
+<div class="body">
+<p>Cora replaces Canva&#x27;s dozen-plus specialist agents with one cross-product design agent running on Canva&#x27;s own image, editing and design models, rolling out to free and paid users with Standard/Premium/Ultra tiers. Canva says it costs over 90% less to deliver than its April AI 2.0 — co-founder Cameron Adams put it at about 5% of April&#x27;s cost — though the claim is company-measured, not independently verified, and the baseline is Canva&#x27;s own earlier product rather than rivals. The April version leaned on OpenAI, Anthropic and Google frontier models; usage and costs forced a slower rollout and a growth-forecast cut before the rebuild.</p>
+<p>For any product team renting frontier intelligence at consumer scale, this is the template: own the narrow model where your data and format give you an edge, tier the expensive intelligence, and put the cheap answer (a human template) first. It is the bitter bill, answered operationally.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/us-news/after-fueling-a-rent-surge-ai-giants-put-200-million-toward-san-francisco-housing-08155b61">OpenAI and Anthropic put $200M toward San Francisco housing</a></h3>
+<div class="byline">
+<span class="src">WSJ What&#x27;s News</span> &middot; Dec 10
+</div>
+<p class="dek">Each lab contributes $100M to a $240M fund underwriting up to 2,500 stalled homes, in a state that says it needs over 80,000.</p>
+<div class="body">
+<p>WSJ&#x27;s &#x27;Number&#x27; of the day: OpenAI and Anthropic are each contributing $100M to the SF Housing Catalyst Fund, a $240M initiative to underwrite up to 2,500 homes stalled by construction costs and interest rates. The framing — AI giants fueling a rent surge, then funding relief — will draw the obvious cynicism, and the scale against an 80,000-home need is modest. But as a signal of how frontier labs now spend political capital in their home city, alongside Amodei&#x27;s legislative engagement and the NSA&#x27;s new closeness, it belongs in the record.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/tech/elon-musk-is-building-a-64-foot-wall-around-his-data-center-to-stop-the-noise-d5bd04d3">Musk is building a 64-foot wall around his data center to stop the noise</a></h3>
+<div class="byline">
+<span class="src">WSJ — Will Parker</span> &middot; Dec 11
+</div>
+<p class="dek">xAI&#x27;s Southaven facility drew months of resident complaints about constant whirring and clanging. Sound experts doubt a six-story wall fixes low-frequency industrial noise.</p>
+<div class="body">
+<p>WSJ&#x27;s Will Parker reports xAI is building a 64-foot sound wall — nearly as tall as a football goal post — around its Macrohardrr data center in Southaven, Mississippi, next to Memphis, after residents of the Colonial Hills subdivision complained for months about cooling systems and backup generators; one called it torture. The facility, opened in July, runs on natural-gas turbines and batteries and will train models for xAI/SpaceX. Experts cited say walls only partly blunt low-frequency noise.</p>
+<p>It is the local, physical version of today&#x27;s financing story: data centers now face binding constraints from neighbors, noise, power prices, water and permitting, not just credit markets. Texas&#x27;s 11 GW disqualification and Southaven&#x27;s wall are the same headline at different scales.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.linkedin.com/news/story/8083610">Hinge&#x27;s founder is back with Overtone, a matchmaking app that won&#x27;t let you swipe</a></h3>
+<div class="byline">
+<span class="src">LinkedIn Editors</span> &middot; Dec 10
+</div>
+<p class="dek">Justin McLeod&#x27;s &#x27;modern matchmaking service&#x27; is live in New York. The email is a truncated preview — a one-line item, honestly labeled.</p>
+<div class="body">
+<p>McLeod left Hinge a year ago; his new service Overtone, live in New York, is positioned against swiping, and investor Rana el Kaliouby posted about backing it. That is nearly all the substance in the Feed item, so this runs as a marker rather than a story: dating is another category where the post-feed, agent-mediated model — a matchmaker who knows you, rather than a deck you swipe — is being tested. If it works, it will look less like an app and more like Duet with a narrower job.</p>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>Learn &amp; Build</h2>
+<span class="count">6 stories</span>
+</div>
+<p class="ednote">Primary sources only: the risk updates, the evals playbook, the durability repo, the latent-reasoning paper, and two essays that frame 2027. Each one is chosen to be usable in a design review, not just interesting.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://www.anthropic.com/news/risk-report-updates">Read the risk updates themselves: RSP thresholds, no-CoT, weight security</a></h3>
+<div class="byline">
+<span class="src">Anthropic</span> &middot; Dec 10
+</div>
+<p class="dek">The primary source behind today&#x27;s lead — two 8-page updates that define &#x27;dramatic acceleration&#x27; and admit the rogue-deployment detection gap.</p>
+<div class="body">
+<p>Why it matters for your role: this is the clearest public example of a lab operationalizing capability thresholds with pre-committed responses — pretraining delays, waiting periods, approval gates. Steal the structure for internal model/agent rollouts: define the trigger before the capability arrives, name the officer who judges it, and publish the reasoning internally even when evidence is redacted. The no-CoT discussion is the technical core: monitorability is a safety property, and it degrades as models get better at silent reasoning.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://www.anthropic.com/dec-2026-aird-risk-update">AI R&amp;D Risk Update (PDF)</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/sahkho/status/2131060501841113418">Khoja&#x27;s evals playbook: traces → failure modes → harness fixes → calibrated judges</a></h3>
+<div class="byline">
+<span class="src">X — @sahkho</span> &middot; Dec 10
+</div>
+<p class="dek">Ten posts, one discipline: hand-label, read every judge disagreement, test on 20–50 unseen cases, block releases on repeat production failures.</p>
+<div class="body">
+<p>Apply it directly to the SaaS support-triage agent and any Riot agent pilot: name your &#x27;premature escalation&#x27; equivalent, instrument deterministic scorers beside LLM judges, and treat harness bugs (auth, timers, tool descriptions) as the default suspect. The reply suggesting release-blocking on repeat production failures even when averages improve is the governance rule to adopt verbatim.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://github.com/itsdecodingai/codeclimb">CodeClimb: durable execution patterns for overnight agents</a></h3>
+<div class="byline">
+<span class="src">Decoding AI Magazine</span> &middot; Dec 10
+</div>
+<p class="dek">Checkpoints, credential proxies, spend caps the agent can&#x27;t override, human pause — plus the 90-trial result that bare setups beat factories for prototypes.</p>
+<div class="body">
+<p>Use the repo as a reference architecture checklist for unattended runs: state outside the sandbox, evaluator separated from coder, budgets enforced in code, crash cost bounded to one round. Pair it with the article&#x27;s Inngest-versus-LangChain comparison when choosing durability tooling for an existing codebase versus a greenfield build.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://www.decodingai.com/p/build-durable-secure-long-running-agents">Decoding AI article</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://arxiv.org/abs/2611.40377">StepJEPA paper: latent-step reasoning and its GSM8k limitation</a></h3>
+<div class="byline">
+<span class="src">arXiv</span> &middot; Dec 10
+</div>
+<p class="dek">Read the ablation and limitations sections: removing the JEPA loss collapses gains; fact-heavy prose still favors explicit CoT.</p>
+<div class="body">
+<p>For a platform lead, the takeaway is architectural optionality: reasoning representation (verbalized, latent, decodable-on-demand) is becoming a design variable with cost, latency and auditability trade-offs. The paper&#x27;s honesty about where it loses makes it a good model for evaluating vendor claims in this space.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell">AlphaFold Kinome database and Science Skill: science agents with physical verification</a></h3>
+<div class="byline">
+<span class="src">Google DeepMind</span> &middot; Dec 10
+</div>
+<p class="dek">150M+ predictions, trust tiers with abstention, and a worked example of releasing uncertainty alongside answers.</p>
+<div class="body">
+<p>The design pattern to copy is the trust tiering: predictions shipped with confidence bands and explicit abstention flags, validated against wet-lab experiments. Any agent system emitting consequential answers — support, finance, infra — should ship the same: ranked options, calibrated confidence, and a refusal lane.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/saranormous/status/2131197667313095148">Guo vs. the rent-only future, and Casado–Fatahalian on who pays the bill</a></h3>
+<div class="byline">
+<span class="src">X — @saranormous; Fortune</span> &middot; Dec 10
+</div>
+<p class="dek">Two essays that frame 2027 strategy: distribution and openness on one side, scaling economics on the other.</p>
+<div class="body">
+<p>Read them as a pair before your next platform or advisory discussion. Guo forces the question of what happens to your roadmap if frontier access becomes a regulated rental; Casado and Fatahalian force the per-task margin question. Together they are a compact brief for the Drum prin Tech audience as well — openness and unit economics are the two arguments that will decide which AI businesses survive the financing squeeze in today&#x27;s tape.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://fortune.com/2026/12/10/ai-bitter-lesson-capital-scaling-cost-casado-fatahalian/">Casado &amp; Fatahalian — The bitter bill</a> &middot; <a href="https://openface.co">OpenFace archive</a>
+</div>
+</article>
+</div>
+</section>
+<footer>
+Assembled from your HEY Feed &middot; Prepared by Alfred &middot; <a href="./">Web version</a> &middot; <a href="archive.html">Past editions</a>
+</footer>
+</div></body></html>
