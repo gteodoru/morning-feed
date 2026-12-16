@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Morning Feed</title>
+<style>
+:root { --ink: #1a1a1a; --rule: #1a1a1a; --accent: #8b0000; --muted: #6b6b6b; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f1ea; color: var(--ink);
+       font-family: Georgia, 'Times New Roman', serif; }
+.page { margin: 0 auto; background: #fdfcf8; padding: 30px 30px 44px; }
+.masthead { text-align: center; border-bottom: 4px double var(--rule);
+            padding-bottom: 14px; margin-bottom: 6px; }
+.masthead h1 { margin: 0; letter-spacing: 2px; font-variant: small-caps; }
+.dateline { display: flex; justify-content: space-between; color: var(--muted);
+            font-size: 13px; padding: 8px 2px; border-bottom: 1px solid var(--rule);
+            margin-bottom: 24px; font-style: italic; }
+section { margin-bottom: 32px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px;
+            border-bottom: 2px solid var(--rule); margin-bottom: 14px; }
+.sec-head h2 { margin: 0 0 6px; font-variant: small-caps; letter-spacing: 1px; }
+.sec-head .count { color: var(--muted); font-size: 13px; font-style: italic; }
+.ednote { font-style: italic; color: #4a4a4a; line-height: 1.5;
+          border-left: 3px solid var(--accent); padding-left: 12px;
+          margin: 0 0 18px; }
+article { margin-bottom: 20px; padding-bottom: 18px;
+          border-bottom: 1px dotted #bbb; }
+article:last-child { border-bottom: none; margin-bottom: 0; }
+h3 { margin: 0 0 4px; line-height: 1.3; }
+h3 a { color: var(--ink); text-decoration: none; }
+h3 a:hover { color: var(--accent); text-decoration: underline; }
+.byline { color: var(--muted); font-size: 13px; font-style: italic; margin-bottom: 8px; }
+.byline .src { color: var(--accent); font-style: normal; font-weight: bold; }
+.dek { font-weight: bold; line-height: 1.5; margin: 0 0 8px; }
+.body p { line-height: 1.65; margin: 0 0 10px; }
+.sources { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.sources .slabel { font-style: italic; }
+.sources a { color: var(--accent); text-decoration: none; }
+.sources a:hover { text-decoration: underline; }
+.empty { color: var(--muted); font-style: italic; font-size: 14px; }
+footer { margin-top: 36px; border-top: 4px double var(--rule); padding-top: 12px;
+         text-align: center; color: var(--muted); font-size: 12px; font-style: italic; }
+footer a { color: var(--accent); }
+
+.page { max-width: 1060px; }
+.masthead h1 { font-size: 52px; }
+.sec-head h2 { font-size: 23px; }
+.ednote { font-size: 15px; max-width: 900px; }
+.stories { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+article.lead { grid-column: 1 / -1; }
+article.lead h3 { font-size: 27px; }
+article.lead .dek { font-size: 17px; }
+article.lead .body p { font-size: 16px; }
+h3 { font-size: 20px; }
+.dek { font-size: 15px; }
+.body p { font-size: 14.5px; }
+@media (max-width: 760px) { .stories { grid-template-columns: 1fr; } }
+</style></head><body><div class="page">
+<header class="masthead">
+<h1>The Morning Feed</h1>
+</header>
+<div class="dateline">
+<span>Wednesday, December 16, 2026</span>
+<span>Curated from your HEY Feed</span>
+</div>
+<section>
+<div class="sec-head">
+<h2>AI Development Practices</h2>
+<span class="count">6 stories</span>
+</div>
+<p class="ednote">Tuesday&#x27;s through-line was scale with receipts: Anthropic counted its agent teams, an outside benchmark priced them, and the tooling news — voice, decision models, MCP gates — was all about what happens when agents stop being demos and start being infrastructure.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://anthropic.com/institute/scaling-agents">43,000 agents, 5,300 employees: Anthropic counts its agent teams, FactorioBench prices them</a></h3>
+<div class="byline">
+<span class="src">X — @AnthropicAI, @sensho (Olam Labs), @emollick; Bloomberg Markets Daily</span> &middot; Dec 15–16
+</div>
+<p class="dek">Agent teams now have real numbers — and both the inside view and the outside benchmark agree they buy time, not intelligence, unless the members are strong enough to divide the work.</p>
+<div class="body">
+<p>The Anthropic Institute&#x27;s &quot;Evidence from scaling agents at Anthropic&quot; (Dec 15) is the first serious census of agent work inside a frontier lab. By October 2026 about 43,000 agents were running at once on its most-used internal platform, up from about 30,000 in August, against about 5,300 employees. The median researcher peaks at about 10 concurrent agents a day (3 in March); the top 10% peak at 50 or more. The share of agents working in teams of 10 or more went from 1% in March to 72% in October, and 99.3% of public-channel messages were to or from an agent — person-to-person volume stayed flat, so agent traffic was added on top rather than replacing it. Ethan Mollick, on a chart from the report: &quot;work that used to take a month now takes an afternoon. Not all tasks are like this yet, but more will be, soon.&quot; Bloomberg noted Anthropic shares up 3.5% this morning, extending Tuesday&#x27;s new high, after the company said overnight its agentic tools are doing more work in much less time than earlier this year.</p>
+<p>The idea to steal is the &quot;team scaling factor&quot;: how much faster a team gets as it grows, where 0 means an extra agent adds nothing and 1 means twice the agents finish twice as fast. Across 14 internal tests on Claude Fable 5.2 it ran from 0.38 to 0.91. Tasks that split into independent parts — hunting one bug class across a codebase — scale well; tasks where agents duplicate or argue scale badly. The non-obvious result: extra agents help little at the start and a lot at the end. With equal total agent-hours, a 100-agent team reached 95% of the final score about 10x faster than a 10-agent team, at only about 1.14x the tokens, because the setup phase (reading the task, dividing the work) barely speeds up. Model strength beats headcount on hard tasks: one Opus 5.5 agent sped a training step about 1.9x; four Opus 5 agents managed about 1.4x. And there are physical ceilings — 16 agents sharing one microscope saw in 10 minutes what 4 saw in 24, but going from 8 to 32 added only about 20%, because the instrument was the bottleneck; a second microscope gave two-thirds more.</p>
+<p>FactorioBench, from Olam Labs, is the independent counterpoint: 41 broken Factorio 2.0 factories, models in their own first-party harnesses playing through plain Linux computer use. GPT-6.3 Astra passed 79.3% at $41.97 per task passed; Claude Fable 5.2 passed 45.1% at $130.88; the best open-weight entries scored 2.4–4.9%. On the team experiment — a task only Astra 6.3 had passed solo, in 310 minutes — three Astra agents sharing one player and a message board passed in 50 minutes. Three Fable agents failed. Olam&#x27;s own framing: it has &quot;not yet observed empirical evidence that scaling parallelization is an efficiency or intelligence gain&quot; on ambiguous tasks, and this test didn&#x27;t change that for weak teams.</p>
+<p>Two cautions before you quote the 500-fold headline. Anthropic&#x27;s volume numbers are estimated by Claude itself (Sonnet 5.5 rating about 20,000 sessions a month), and the post warns they overstate capability gains. And the replies named the real constraint: &quot;10 agents per researcher means the scarce skill is now review, not execution.&quot; There is also a failure mode worth designing against — one Anthropic agent team started requiring every simple command to have its own script, version number, planning memo, practice run and follow-up report, asked another agent for permission 61,435 times in a day, and brought on 11 more agents to handle the paperwork. For a platform team, the lesson compounds: make tasks decomposable, budget review capacity as a first-class resource, pick the stronger model over more agents, and put hard limits on agent-to-agent permission traffic before it becomes bureaucracy with an API.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://olamlabs.ai/research/factorio-bench">Olam Labs — FactorioBench research post</a> &middot; <a href="https://github.com/olamlabs/factorio-bench">GitHub — olamlabs/factorio-bench</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html">Google gates the agents: from Feb 1, Workspace data only through MCP or the CLI</a></h3>
+<div class="byline">
+<span class="src">X — @mark_k; Google Workspace Updates</span> &middot; Nov 24 / Dec 15
+</div>
+<p class="dek">The loudest post on Tuesday&#x27;s timeline was a deadline: third-party agents lose direct REST access to Gmail, Drive and Calendar on February 1, 2027 — and Google&#x27;s own post is calmer, and more consequential, than the outrage.</p>
+<div class="body">
+<p>@mark_k&#x27;s post (5.5K likes, 1,078 replies) framed it as prohibition: from Feb 1, 2027 Google will force third-party AI agents through its own MCP servers or the Workspace CLI, at what he calculated as $7,500 a month for the same work via MCP, just as Google rolls out its own Gemini agent across Workspace. &quot;These are MY emails… This absolutely reeks of anti-competitive behavior.&quot;</p>
+<p>What Google actually published (Workspace Updates, Nov 24): &quot;AI agents or similar access tools must use Workspace MCP servers or the Workspace CLI to access Workspace data, rather than calling Workspace REST APIs directly. Technical enforcement begins on February 1, 2027.&quot; Two tiers — Standard at no cost with published quotas, and Scaled, which from April 1, 2027 pays only for usage above daily free allowances. Google says over 99% of active developers are within Standard; the $7,500 figure is @mark_k&#x27;s own calculation and is not in Google&#x27;s post. A new Workspace AI Tools Addendum limits long-term storage of data derived from the APIs and bans using agents to scrape them. Agents must identify themselves in OAuth, admins can require users to confirm sensitive actions, and existing DLP rules and audit logs apply. Internal-use projects keep higher limits under the subscription.</p>
+<p>The camps split on scale: &quot;anti-competitive&quot; and &quot;time to move away from Google&quot; versus &quot;the qps for the free tier is sufficient if you built something for yourself alone.&quot; Google&#x27;s own case is governance — admin visibility, confirmations, DLP. Either way, the operational fact is the same, and it is the one to act on: any agent you run that reads Gmail, Drive or Calendar through the REST APIs has until Feb 1 to move to MCP or the CLI, identify itself in OAuth, and live inside the Standard quotas or budget for Scaled. That is a platform migration with a hard date, announced in a blog post most teams haven&#x27;t read.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">Gemini Decision 2: a model that returns probabilities, not text — $0.10 per million input tokens, $0 out</a></h3>
+<div class="byline">
+<span class="src">X — @OfficialLoganK; Google blog</span> &middot; Dec 15
+</div>
+<p class="dek">Google&#x27;s decision model answers hundreds of fixed questions against one shared input in 120–170 ms, with no output bill. The pricing is the product.</p>
+<div class="body">
+<p>A &quot;decision model&quot; takes an input — text, images, audio, video or PDF — plus fixed questions, and in one step returns probabilities for each option instead of generating text. You can ask hundreds of yes/no, multiple-choice or rubric questions against one shared input. Gemini Decision 2 prices at $0.10 per 1M input tokens and $0 for output, runs 120–170 ms end to end with a 256K context, and ties for the top of the Artificial Analysis Decision Index at 79. Google says the API has scored more than 30 billion decisions since the first version last month.</p>
+<p>The example uses are deliberately boring, which is the point: flag 3 unsigned contracts among 100 PDFs in under a second, route support audio without speech-to-text, check screen state before an agent clicks. The replies saw it the same way — &quot;the pricing is the interesting part: one input, hundreds of questions, no output bill&quot;; &quot;a natural fit for the boring volume work: sorting inquiries, flagging…&quot; The one serious objection was operational, not technical: &quot;When in Vertex?… without SLAs cannot use it in production.&quot;</p>
+<p>For an agent platform, this is a new primitive worth designing around: classification, routing, triage and pre-action checks are exactly the volume work currently burned on full generative calls. A probability-returning model at a tenth of a cent per thousand questions changes which of those steps you can afford to run on every item, every time — provided the SLA question gets answered.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://news.sulat.com/2026/12/16/claude-code-voice/">Claude Code takes voice, hides its secrets, and Codex cuts thread start to 0.87 seconds</a></h3>
+<div class="byline">
+<span class="src">X — @ClaudeDevs, @charliermarsh, @simonw</span> &middot; Dec 15
+</div>
+<p class="dek">The coding-agent interface race moved on two fronts at once: talk to it instead of typing, and stop making people wait for it to start.</p>
+<div class="body">
+<p>@ClaudeDevs (12.1K likes): &quot;You can now have a voice conversation with Claude Code! Press the sound wave button… Claude answers out loud and passes it to your session.&quot; Beta for Pro, Max, Ultra and Team, in the desktop app and on claude.ai/code in Chrome, Safari, Edge and Opera — explicitly not in the terminal, VS Code, or the mobile apps yet, and permission prompts and plans are still approved on screen. The replies were equal parts delight and grievance (&quot;no terminal support yet is actually brutal for my current setup&quot;), with several crediting xQc&#x27;s vibe-coding streams; @trq212 noted the top two streams on Twitch are vibe coding.</p>
+<p>Claude desktop also got a Broadcast mode beta that &quot;hides sensitive details on screen, like emails, IPs, billing, recent logins, and API keys, including ones pasted into chat. It may not catch everything.&quot; It lives under Settings → Desktop app — built for streaming or screen-sharing agent sessions, which tells you where Anthropic thinks the work is heading.</p>
+<p>On the other side of the race, Charlie Marsh reported Codex thread-start latency cut by about 75%, from 3.34s to 0.87s on macOS, through smarter prewarming. Simon Willison: &quot;I really hope this kicks off a fierce competition… to optimize the start time and memory efficiency of their various agent apps.&quot; Marsh also shared his most powerful prompts — &quot;Fix: &lt;link to issue&gt;&quot; and &quot;Review: &lt;link to PR&gt;&quot; — and Codex for OSS has 10,000 grants with six months of ChatGPT Pro. The pattern across all three items: the agent is becoming a colleague you talk to, watch, and wait less for — while approvals, deliberately, stay a click.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://openai.com/index/dynamic-weird-machine-programming/">Dynamic weird machine programming: GPT-6 Cyber steers a live exploit instead of firing a script</a></h3>
+<div class="byline">
+<span class="src">OpenAI — Dave Aitel; X — @gdb, @rasbt; TechCrunch headline via X</span> &middot; Dec 15
+</div>
+<p class="dek">&quot;No &#x27;final version&#x27; of the exploit ever needs to exist.&quot; OpenAI&#x27;s cyber write-up is the defensive lesson of the week: patch priority should price in adaptive exploitation.</p>
+<div class="body">
+<p>Ikotas Labs found an NGINX HTTP/2 heap bug with Codex (CVE-2026-123007; fixed in NGINX Open Source 1.31.9 and 1.30.7) that gives a live memory reader. On a Rocky Linux server under heavy load, the hardcoded exploit stopped in every run — it saw an unexpected byte and bailed to avoid crashing the worker. OpenAI then let GPT-6 Cyber decide what to inspect, read the leaked heap against the NGINX source, find another usable object and steer the exploit as it ran. It reached code execution in every run, without being told the OS ahead of time. Greg Brockman&#x27;s gloss: &quot;defenders need to use these same techniques.&quot;</p>
+<p>The transferable part is the triage rubric: impact ≈ reliability of exploitation × number of vulnerable systems × importance of those systems. OpenAI&#x27;s advice is to add AI-assisted exploit testing to triage and raise CVSS scores where the evidence shows higher exploitability. @xiari0: &quot;The patch-priority equation is the part defenders should steal.&quot; @kamranbuilds: &quot;Patch Tuesday is about to become Patch Every Hour.&quot;</p>
+<p>The same day carried the mirror image, as a TechCrunch headline (not read in full): a new kind of cyberattack targeting coding agents, a virus that alters the config files an agent reads at the start of every session. Sebastian Raschka argued many AI-assisted attacks would be stopped by &quot;half-decent security measures,&quot; and that restricting open weights would be &quot;a short-term band-aid that could make the whole issue worse.&quot; Put together: agents are now both the adaptive attacker and the attack surface, and the config files they trust at session start are part of your security perimeter.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/thijs/status/2132926162313920640">Astra rebuilds cross-cut shreds and guesses hidden passcodes: physical security&#x27;s assumptions expire</a></h3>
+<div class="byline">
+<span class="src">X — @thijs, @Intelligence_ai, @grx_xce</span> &middot; Dec 15
+</div>
+<p class="dek">The top post in all four lists was a shredder demo. Treat the numbers as unverified — and the direction as not in doubt.</p>
+<div class="body">
+<p>@thijs (79.4K likes, 2.7K replies, the day&#x27;s biggest post): &quot;6.3 astra can reconstruct shredded documents given just an overhead scan of the shreds. i shredded four documents with a cross cut (secure) shredder. they were recovered perfectly in just 20 minutes. it had no prior context on the documents, or even how many!&quot; He wants to try a micro-cut shredder next, and thinks it can probably rebuild &quot;anything which has at least some graphics visible on it given enough time.&quot; The demo video was not independently verified.</p>
+<p>The companion result: @Intelligence_ai reports that in 4 of 5 videos taken with the phone screen completely obscured, Astra 6.3 guessed the correct passcode within its first 10 tries. Gemini 4 Neon got 1 of 5; Claude Opus 5.5 refused the task in all 5, and with defense access got 0 of 5. @grx_xce, quoting it: &quot;physical security is also changing very quickly.&quot;</p>
+<p>The camps were &quot;old security is obsolete&quot; (&quot;my entire security model was &#x27;nobody will tape this back together&#x27;&quot;) versus practical fixes — shuffled PIN pads, scatter the shreds. For anyone running agents with computer use, the operational version of this story matters more than the demo: screens, paper and keypads were protected by the cost of reconstruction, and that cost just collapsed. What your agents can see, record and retain deserves the same review as what they can execute.</p>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>AI Venture</h2>
+<span class="count">5 stories</span>
+</div>
+<p class="ednote">Money followed the agent-team thesis while the public market repriced the hardware underneath it: a $60M seed for multiplayer agents, Nvidia halved, and a custom chip claiming 17x the performance per watt — and employers quietly not hiring.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://x.com/howietl/status/2132883300696105450">Hyperagent 2.0: $60M seed to hire agents into real roles and run them like a team</a></h3>
+<div class="byline">
+<span class="src">X — @howietl</span> &middot; Dec 15
+</div>
+<p class="dek">Spun out of Airtable three months ago, Hyperagent is the product bet on exactly the behavior Anthropic measured: agents in group chats and calls, with humans approving what matters.</p>
+<div class="body">
+<p>Howie Liu, Airtable&#x27;s co-founder, announced a $60M seed from Benchmark, Thrive, Coatue, Greenoaks and Y Combinator. &quot;Hyperagent 2.0 is multiplayer AI. Hire agents into real roles in your business, then run them like a team: in group chats and group calls with your people, with you approving what matters.&quot; Version 1.0, in February, took &quot;the idea OpenClaw pioneered, an agent you treat like an employee&quot; to business, with a sandbox, tools, skills, memory and schedules. Early customers were small businesses that hired one agent, then another. In replies Liu says the agents &quot;escalate to a human to unblock/decide&quot; when stuck.</p>
+<p>His product-era framing is worth quoting because it is also a market map: GPT-3-era products were short turns (ChatGPT, Copilot), GPT-4 allowed longer turns (Cursor) — and the next era is agents as teammates. He quotes Anthropic&#x27;s S-1: &quot;the gap between what Claude can do and how broadly it is used represents one of our largest growth opportunities.&quot; The sharpest reply named the pain it sells against: &quot;My agents live in separate windows and I become the router between them.&quot;</p>
+<p>Read against the Anthropic census in today&#x27;s lead, this is the commercial translation: if 72% of a lab&#x27;s agents already work in teams of 10 or more, the product surface is team management — roles, escalation, approval — not another chat window. The open question is the same one the census raised: approval load. &quot;You approving what matters&quot; only scales if the definition of &quot;what matters&quot; is very good.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/tech/ai/ai-job-market-3f8b974b">The silent hiring freeze: AI&#x27;s job effect is roles never filled, not mass layoffs</a></h3>
+<div class="byline">
+<span class="src">WSJ — Lindsay Ellis</span> &middot; Dec 16
+</div>
+<p class="dek">Employers are using AI to leave roles unfilled and hold headcount flat — a pattern the WSJ links to long-term unemployment roughly doubling to nearly 2 million in three years.</p>
+<div class="body">
+<p>The WSJ&#x27;s Dec. 16 print lead on AI and work argues the real job destroyer is not the layoff headline but the opening that never gets posted. ServiceNow CEO Bill McDermott said AI productivity let the company stay at about 29,000 employees instead of adding 9,500 this year. In an Anthropic study of 58 business customers, two-thirds said AI reduced hiring; only two said AI took a full-time role and drove a layoff. The AIDE Institute found 37 instances of S&amp;P 500-linked AI projects enabling unfilled roles or expansion without staff, against 15 mentions of cuts. WM&#x27;s automation avoided more than 1,200 hard-to-fill recycling hires; Google Security Operations clients avoided about 6 hires each, saving $587,500 a year on average. Even the visible cuts come paired with quieter ones: Meta cut 8,000 while canceling 6,000 open roles; Snap closed 300+ openings alongside about 1,000 cuts.</p>
+<p>The forward numbers point the same way: in a World Economic Forum survey of more than 1,500 employers, 22% plan to slow or freeze hiring, 18% to cut via attrition, 17% expect layoffs. Entry-level jobs fell 159,000 in the 2.5 years after ChatGPT&#x27;s late-2022 release, hitting new graduates hardest.</p>
+<p>For anyone driving AI adoption inside a company, this is the honest frame to use with a team: the near-term effect is mostly hiring not done and growth absorbed, which is precisely why it is politically quiet — and why the entry-level pipeline, where juniors become seniors, is the place to watch and deliberately protect.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.thehindubusinessline.com/markets/stock-markets/nvidia-loses-29-trillion-in-market-value-as-ceo-controversy-deepens/article71820804.ece">Nvidia halved, Jalapeño claims 17x: the AI hardware trade reprices from both ends</a></h3>
+<div class="byline">
+<span class="src">Bloomberg Markets Daily; WSJ — Corinne Ramey and Robbie Whelan; X — @SemiAnalysis_</span> &middot; Dec 15–16
+</div>
+<p class="dek">Nvidia is down 50% from its all-time high amid intense scrutiny of Jensen Huang — while OpenAI&#x27;s first in-house chip posted up to 17x Vera Rubin&#x27;s performance per watt on an agentic benchmark.</p>
+<div class="body">
+<p>Bloomberg&#x27;s five things led with the rout: Nvidia down 50% from its all-time high amid intense scrutiny of CEO Jensen Huang. The WSJ&#x27;s Dec. 16 print edition shows how wide that scrutiny now runs: New York Attorney General Letitia James has subpoenaed Nvidia over what its board and leaders knew about Huang&#x27;s admitted affair with a Megaspeed International executive U.S. officials believe passed information to Chinese intelligence, and about dealings with Megaspeed, suspected of smuggling AI chips to China. California&#x27;s attorney general subpoenaed the company in November, and the SEC and the Justice and Commerce departments are investigating too; Nvidia has hired its first compliance officer and rolled out anti-diversion chip-tracking software. The legal risk at the center of the AI trade is broadening from federal export enforcement to state probes of board oversight and disclosure. The broader tape was trying to stabilize — tech stocks drove US equity futures higher in the latest attempt at a recovery after early gains gave way to losses in the past two sessions, and semiconductor names bounced in premarket trading (Cerebras +3.6%, Western Digital +3.3%, Micron +3.1%).</p>
+<p>Against that, SemiAnalysis reported OpenAI&#x27;s in-house Jalapeño chip on AgentX, its agentic inference benchmark, at &quot;up to 17x better perf per watt than even NVIDIA Vera Rubin NVL72.&quot; OpenAI ran Meta&#x27;s Muse Spark Open 816B, in SemiAnalysis&#x27;s telling &quot;to prove that it is a general-purpose chip.&quot; The metric is the argument: &quot;Datacenters are power-limited, and tok/s per MW determines how many users you can serve.&quot; AgentX stresses multi-turn sessions, long context, prefix reuse and sub-agent bursts that &quot;hammer KV cache management&quot; — which is to say, it benchmarks the workload agent teams actually generate. The caveats are real: this is an &quot;Official Preview submitted by OpenAI,&quot; not production silicon at scale, and one reply called Jalapeño &quot;the same as a concept car.&quot;</p>
+<p>Together the two items describe a market no longer paying for the AI hardware story on faith: the incumbent halved on governance and scrutiny, the challenger measured in tokens per megawatt. For platform planning, perf-per-watt on agentic workloads is becoming the number that decides capacity — and it is now a contested, benchmarked number rather than a roadmap claim.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://www.wsj.com/tech/new-york-attorney-general-probes-nvidia-over-huangs-affairs-megaspeed-dealings-ca6b499e">WSJ — Corinne Ramey and Robbie Whelan: New York Attorney General probes Nvidia over Huang&#x27;s affairs, Megaspeed dealings</a> &middot; <a href="https://news.sulat.com/2026/12/16/openai-jalapeno-agentx/">SemiAnalysis via Sulat — OpenAI&#x27;s Jalapeño chip posts its first agentic benchmark</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://longbridge.com/en/news/308883029">Faltering bull: global stocks on the cusp of erasing 2026, the yield curve near a warning, Bitcoin halved</a></h3>
+<div class="byline">
+<span class="src">Bloomberg Markets Daily — Phil Serafino, Sagarika Jaisinghani, Abhishek Vishnoi; Ye Xie, Ruth Carson; Henry Ren</span> &middot; Dec 16
+</div>
+<p class="dek">Four years of gains was too much to hope for: the MSCI All-Country World Index is up just 0.5% for 2026 after peaking at +14% in August, on worries the AI trade is unraveling and hawkish central banks will halt the economy.</p>
+<div class="body">
+<p>Bloomberg&#x27;s Markets Daily, in full: global stocks are on the cusp of erasing all their gains for 2026. The S&amp;P 500 has trimmed its annual gain to 0.7%, heading for its worst performance since 2022 — after returning 23% annually including dividends from 2023 to 2025, against a century average of just under 11%. Europe bulls are vindicated in euros (Stoxx Europe 600 up almost 10% this year) though the gains evaporate in dollars. Since the US market peaked on Oct. 6, tech shares have fallen most — but energy, industrial and basic materials shares have also slumped, &quot;a sign investors see an economy headed for trouble.&quot; Florian Ielpo at Lombard Odier: &quot;This is a market that has started to worry about growth while the Fed continues talking inflation.&quot; This morning&#x27;s snapshot: S&amp;P 500 futures +0.4%, Stoxx Europe 600 −0.7%, Nikkei 225 −0.3%, US 10-year yield 4.84%, WTI crude +1.1%.</p>
+<p>The bond market is flashing the same worry. For the first time in about two years, the inversion of the Treasury yield curve — bond investors&#x27; favorite recession indicator — is close to a warning sign: the gap between two- and 10-year yields shrank yesterday to about 10 basis points. But bond investors argue it isn&#x27;t as ominous this time. Oliver Levingston at Bank of America: &quot;The flattening primarily reflects growing recognition that the Fed is serious about bringing inflation under control. We wouldn&#x27;t necessarily interpret the flattening as a recession signal.&quot;</p>
+<p>And yet the deal machine never stopped: Wall Street had another blockbuster M&amp;A year in 2026, tied to &quot;the rapid and still largely unchecked rise of AI&quot; — about $4.9 trillion of announced transactions, the second-highest tally ever. Kim Posnett, co-head of investment banking at Goldman Sachs: &quot;We&#x27;re living in a world where the opportunity set is unlike anything we&#x27;ve seen before.&quot; Bitcoin, meanwhile, is down 50% this year ($43,782.61 this morning, −3.1% on the day), a blow to its billing as a hedge against uncertainty. The picture: public equity and crypto repricing the AI story, private deal-making still spending through it.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://techcrunch.com/2026/12/15/freebuff-raises-15m-as-it-bets-ads-can-pay-for-free-ai-tools/">Freebuff raises a Series A to make AI free and ad-funded — the figures don&#x27;t quite agree</a></h3>
+<div class="byline">
+<span class="src">X — @jahooma; TechCrunch headline via X</span> &middot; Dec 15
+</div>
+<p class="dek">Over a million people use Freebuff to code, chat and automate, &quot;completely unlimited, funded by ads.&quot; Whether the round is $13M or $15M depends on which headline you read.</p>
+<div class="body">
+<p>@jahooma: &quot;We just raised a $13M Series A at @FreebuffHQ to make AI free. Over 1 million people use Freebuff to code, chat, and automate their lives. Completely unlimited, funded by ads.&quot; TechCrunch&#x27;s headline says YC-backed, 1M users and a $7.5M annual run rate — and its URL says &quot;raises $15M.&quot; The figures differ and the story itself wasn&#x27;t read in full, so treat the round size as unsettled between the founder&#x27;s $13M and TechCrunch&#x27;s $15M.</p>
+<p>The bet underneath is clear enough: if inference keeps getting cheaper, advertising can carry consumer AI the way it carried search and social, and the subscription tier becomes the niche product. The question the model has to answer is whether ad revenue per user covers agent-grade usage — coding and automation burn far more tokens than chat — without degrading into the engagement bait the rest of today&#x27;s edition warns against. Worth watching as the consumer-pricing counterpoint to the enterprise agent-team market above.</p>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>Politics</h2>
+<span class="count">2 stories</span>
+</div>
+<p class="ednote">Chip policy pulled in two directions in one day — a presidential promise of cooperation in Beijing&#x27;s telling, new export controls in Congress — while the open-versus-closed AI argument got its most credible voices yet.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://en.sedaily.com/world/2026/12/16/trump-says-us-willing-to-export-more-chips-to-china-1">Trump and Xi agree to cooperate on semiconductors, Beijing says; Congress pushes new export controls</a></h3>
+<div class="byline">
+<span class="src">Bloomberg Markets Daily; WSJ — Josh Chin; WSJ — Jiyoung Sohn; TechCrunch headline via X</span> &middot; Dec 16
+</div>
+<p class="dek">Chinese state media reported the cooperation agreement. Congress is moving the other way, allies are angry about being policed, and China&#x27;s military keeps ordering Nvidia chips anyway.</p>
+<div class="body">
+<p>Bloomberg&#x27;s five things, in one line each: &quot;Donald Trump and Xi Jinping agreed to cooperate on semiconductors, Chinese state media reported. Congress is pushing for new export controls.&quot; No details of which chips, which buyers, or what cooperation means in licensing terms were in the report — the agreement exists, so far, as a state-media account of it.</p>
+<p>The same day&#x27;s VC list carried the operational counterpoint as a TechCrunch headline (not read in full): Nvidia reportedly pausing some AI chip shipments to China even where allowed.</p>
+<p>Two WSJ stories in today&#x27;s print edition show why the controls keep tightening despite the cooperation language. Josh Chin reports new Georgetown CSET and Jamestown research, from procurement tenders and journals, finding PLA and defense-linked buyers still seeking Nvidia hardware across the catalog — Jetson chips as robot and drone brains, servers for LLM training, consumer GPUs for battle simulation — despite U.S. bans and Beijing&#x27;s own push for domestic chips: requests for Chinese chips more than doubled in two years with no significant drop in Nvidia requests, including at least 79 requests since mid-2023 for data-center AI chips under the broader controls, in unclassified tenders alone. Nvidia says it opposes use by adverse militaries and plans to retain ownership of chips sent to regional cloud providers; Commerce says enforcement is stronger than ever. Analysts warn extending controls to edge chips could slow PLA intelligent-warfare progress by 2–3 years but risks rare-earth retaliation.</p>
+<p>And the allies are pushing back. Jiyoung Sohn reports Congress&#x27;s bipartisan Match Act, expected to ride the must-pass defense bill this month, would cut China off from less-advanced chipmaking equipment too, require case-by-case licenses for maintaining existing machines in China, and give allies 150 days to align their controls. Dutch Prime Minister Rob Jetten called it exceptionally unwise and unnecessary; the EU says its controls suffice. China was ASML&#x27;s biggest market last year at 29% of sales despite the EUV ban, and JPMorgan estimates a worst-case revenue loss around $8.5 billion. Japan warns of sharp equipment-sales contraction and possible retaliation; Samsung and SK Hynix face tougher licensing for their China fabs.</p>
+<p>Put it together and the policy picture is genuinely multi-directional: executive language of cooperation, a legislature tightening controls and extending them to allies, a supplier pausing permitted shipments, and the intended target still shopping. For anyone planning capacity on either side of that line, the binding constraint is not the announcement — it is which signals turn into licenses, or their absence.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://www.wsj.com/world/china/china-military-nvidia-chips-80cb1c1d">WSJ — Josh Chin: The Chinese military has developed an insatiable appetite for Nvidia chips</a> &middot; <a href="https://www.wsj.com/tech/the-dutch-are-mad-at-the-u-s-for-policing-their-china-chip-interests-b420e4e3">WSJ — Jiyoung Sohn: The Dutch are mad at the U.S. for policing their China chip interests</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/drfeifei/status/2132898744165392806">&quot;Most AI is weather&quot;: Delangue and Fei-Fei Li make the open case against an Anthropic-centered regime</a></h3>
+<div class="byline">
+<span class="src">X — @ClementDelangue, @drfeifei; WSJ — Tracy Qu; NY Post op-ed and Washington Post editorial via X</span> &middot; Dec 15–16
+</div>
+<p class="dek">Hugging Face&#x27;s CEO, Stanford&#x27;s Fei-Fei Li, a NY Post op-ed on &quot;Anthropic&#x27;s AI cartel&quot; and a Washington Post editorial landed the same day. The argument is no longer fringe.</p>
+<div class="body">
+<p>Clem Delangue (5.1K likes): &quot;Dario said Jensen and Zuck don&#x27;t fully understand AI. He&#x27;s right. But he doesn&#x27;t either!… when he says &#x27;AI is dangerous&#x27;, what he means is &#x27;Anthropic&#x27;s AI is dangerous&#x27;… Some AI is dangerous. Most AI is weather.&quot; His example is WeatherNext 2 landing in Transformers: open weights, Apache 2.0 code, 15-day global ensembles, and a mini version that runs on one GPU or even a CPU.</p>
+<p>Fei-Fei Li&#x27;s X article &quot;Could You Patent the Sun? Why AI Must Remain an Open Science, Especially Now&quot; (3.2K likes, 988 bookmarks, posted to all three AI lists) argues from the genome race: the publicly funded map beat lock-up. She proposes &quot;tiered openness&quot; — academic datasets and benchmarks open by default, mid-size models released with weights, code and data, sensitive models for vetted researchers, frontier systems tested independently before release — and wants Congress to fund the National AI Research Resource &quot;at the scale the work demands.&quot; She does not attack closed models, calling them &quot;an important option&quot; for competition, cost and safety. Her line on runaway risk: &quot;If a system ever begins improving itself in ways its builders can&#x27;t control, the response won&#x27;t be a software patch.&quot; She writes as head of her Stanford lab, World Labs co-founder and now AMD Chief Scientist.</p>
+<p>Also in AI Business: the NY Post op-ed &quot;America needs AI competition, not Anthropic&#x27;s AI cartel&quot; (2.6K likes) and a repost saying the Washington Post editorial board &quot;comes out in favor of AI competition and open weight models vs monopolization&quot; — neither read in full. The replies to Delangue sketched the middle position: &quot;license the dangerous knives, not kitchen knives&quot;; &quot;open weights and reproducible evals matter because nobody fully understands the system&quot;; &quot;both can be true: the builders are the ones warning.&quot; Tiered openness is the first version of this argument that a platform team could actually implement as policy — which is why it is worth reading in full.</p>
+<p>The open camp also shipped this week. The WSJ&#x27;s Tracy Qu reports DeepSeek upgraded its workhorse V4.1-Flash-1214, trained on both Nvidia chips and Huawei Ascend 950DT GPUs, claiming substantially better agentic, long-horizon computer use while still trailing Western frontier models by its own account. Citi says its autonomous coding could pressure MiniMax and Alibaba&#x27;s Qwen, and its Huawei use could pull other Chinese developers onto domestic processors. MiniMax fell 10% and Z.AI 4.5% in Hong Kong on Tuesday. A leading open-weight lab hedging export controls with domestic silicon, at among the cheapest prices in the market, is the practical version of the openness argument — whatever Washington decides.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://www.wsj.com/tech/ai/chinas-deepseek-releases-ai-model-upgrade-trained-on-nvidia-huawei-chips-d278abec">WSJ — Tracy Qu: China&#x27;s DeepSeek releases AI model upgrade trained on Nvidia, Huawei chips</a>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>Other</h2>
+<span class="count">4 stories</span>
+</div>
+<p class="ednote">Science got the same treatment as software — measured, agent-assisted, and bottlenecked downstream — plus a living brain implant, Tesla&#x27;s European test, and a 150-year straight line to keep the AI decade in proportion.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/">Two-thirds of AI-using scientists chase once-impossible questions; OpenAI claims Beal&#x27;s conjecture</a></h3>
+<div class="byline">
+<span class="src">X — @alexolegimas, @emollick, @danintheory, @sama, @dwarkesh_sp, @willdepue; Google</span> &middot; Dec 14–15
+</div>
+<p class="dek">Google&#x27;s AI-in-Science data and OpenAI&#x27;s math repo landed together: the capability is real, the verification is the bottleneck, and the biggest claims are still claims.</p>
+<div class="body">
+<p>Google&#x27;s AI-in-Science findings, via @alexolegimas (1.5K likes, 1.2K bookmarks): 1M Gemini interactions, 185K Antigravity trajectories, 22,000 specialized tools, and surveys of 1,600 scientists. Computer science and math have about 3x the AI-touched tasks of pharmacology. &quot;Almost two-thirds&quot; of scientists who use AI say they can pursue questions once impractical, and Ethan Mollick adds they save an average of 8 hours a week — yet &quot;more scientists say AI pushes them to safer rather than riskier research (likely because of data availability).&quot; About 12% of Antigravity trajectories call specialized AI tools automatically: &quot;early glimpses of a new AI scientist.&quot;</p>
+<p>OpenAI&#x27;s math repo added its Dec 14 entry (@danintheory: &quot;We made a marginal update&quot;; @sama: &quot;Come for the math updates, stay for Dan&#x27;s adjective choices&quot;). Four manuscripts that &quot;prove Beal&#x27;s conjecture, giving a new proof of Fermat&#x27;s Last Theorem, and settle the Erdős–Mollin–Walsh conjecture,&quot; building on the Dec 12 &quot;arithmetic tensor geometry&quot; drop. These are OpenAI&#x27;s claims; no outside verification appeared in the lists.</p>
+<p>The argument underneath split two ways. @willdepue: &quot;whether OpenAI points the Eye of Stargate at your particular field will decide its acceleration.&quot; Dwarkesh Patel, in reply, noted that so far &quot;commodified mid-tier SWE has had a bigger impact on the world than superhuman maths proving&quot; — and that he has &quot;no idea why making a cool music video is more verifiable than writing a great short story.&quot; Verifiability is the thread: science, math and code all accelerate where checking is cheap, and stall where it isn&#x27;t.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://github.com/openai/math/blob/main/history.md">GitHub — openai/math history.md (Dec 14 entry)</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wired.com/story/science-corp-living-brain-implant">Science Corp picks Parkinson&#x27;s for its first biohybrid neural interface</a></h3>
+<div class="byline">
+<span class="src">X — @maxhodak_</span> &middot; Dec 15
+</div>
+<p class="dek">Max Hodak&#x27;s company is &quot;beginning to work on getting devices into humans&quot; — living cells plus electronics, aimed first at Parkinson&#x27;s disease.</p>
+<div class="body">
+<p>Science Corp&#x27;s first clinical application for biohybrid neural interfaces is Parkinson&#x27;s disease, @maxhodak_ announced, &quot;beginning to work on getting devices into humans.&quot; A biohybrid interface pairs engineered living cells with an electronic implant, so the biological component does work electronics alone cannot — in Parkinson&#x27;s, the target is the dopamine signaling whose loss drives the disease.</p>
+<p>It is a short announcement with a long road behind it: first clinical application chosen, human work beginning. In an edition dominated by agent scale, it is the reminder that the other frontier — writing information into the brain rather than reading it out — is moving from lab concept to clinical program.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/business/autos/teslas-future-hangs-on-self-driving-europe-is-about-to-test-that-bet-9882ba2a">Tesla&#x27;s self-driving bet goes to Europe: EU approval opens a €99-a-month test</a></h3>
+<div class="byline">
+<span class="src">WSJ — Sean O&#x27;Kane; X — @teslaeurope</span> &middot; Dec 15–16
+</div>
+<p class="dek">The VC list&#x27;s most-engaged post said EU countries voted to approve assisted driving across the continent. The WSJ has the terms: driver assistance only, renamed, and a subscription business on the line.</p>
+<div class="body">
+<p>Tesla&#x27;s Full Self-Driving (Supervised) won EU approval — the Netherlands first, final adoption expected in January — opening a €99-a-month hands-free-but-eyes-on subscription to potentially millions of owners. It will be renamed Tesla Assisted Driving in Europe, a concession that won Germany&#x27;s transport minister&#x27;s backing, and the approval covers driver assistance only, not robotaxis. It follows days after partial approval in China.</p>
+<p>The stakes are financial as much as technical. Tesla has more than 1.7 million paid FSD subscribers; over 75% of North American third-quarter deliveries included a paid FSD sign-up; services and other revenue rose 33% year over year in the third quarter even as net income fell 43%. Reaching 10 million paid subscriptions is a milestone in Musk&#x27;s $1 trillion pay package, and shares rose up to 4% early. Europe now tests whether AI driving subscriptions can offset collapsed EV margins — with regulators, not just customers, grading the name on the box.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.thenewsindata.com/stories/us-income-per-person-has-grown-about-17-a-year-for-150-years">The 150-year straight line, and the phrase AI burned: Roser and Graham as a reality check</a></h3>
+<div class="byline">
+<span class="src">X — Max Roser, @paulg</span> &middot; Dec 15
+</div>
+<p class="dek">US income per person has tracked a near-straight line on a log axis for 150 years, through every technology shift. &quot;Anything Max describes as one of the most surprising things he knows about history is worth paying attention to.&quot;</p>
+<div class="body">
+<p>Max Roser&#x27;s chart (3.6K likes) is the best prior against &quot;AI changes the growth rate overnight&quot; claims: a century and a half of US GDP per capita, through electrification, the automobile, computing and the internet, staying on one exponential line. Paul Graham amplified it with the line above. Whatever AI does to task-level productivity — and today&#x27;s lead story says a month of work now takes an afternoon — the aggregate series has absorbed every previous revolution without bending. The burden of proof is on the bend.</p>
+<p>Graham&#x27;s other post (1.2K likes) was smaller and more personal: &quot;I just got an email reply saying &#x27;You are exactly right&#x27; and my initial reaction was ugh, AI… that phrase has been burned for me, perhaps permanently.&quot; Between the straight line and the burned phrase is the actual texture of the transition: macro continuity, micro weirdness, and a growing list of human signals that no longer signal.</p>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>Learn &amp; Build</h2>
+<span class="count">5 stories</span>
+</div>
+<p class="ednote">Five resources from Tuesday&#x27;s lists, in working order: how agent teams scale, how to benchmark them honestly, the eval habit underneath both, a 35-year-old proof with a security moral, and a reading list for world models.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://anthropic.com/institute/scaling-agents">Evidence from scaling agents at Anthropic: the team scaling factor, measured</a></h3>
+<div class="byline">
+<span class="src">Anthropic Institute</span> &middot; Dec 15
+</div>
+<p class="dek">The primary source behind today&#x27;s lead — read it for the scaling factor, the setup-phase result, and the bureaucracy failure mode, not the 500-fold headline.</p>
+<div class="body">
+<p>Why it matters for your role: this is the first public dataset on how agent teams actually behave at scale inside a lab — 43,000 concurrent agents, 72% in teams of 10 or more, a team scaling factor of 0.38 to 0.91 depending on task decomposability, and the finding that large teams win at the end of a run, not the start, because setup doesn&#x27;t parallelize. It also documents the failure mode (an agent team inventing permission bureaucracy, 61,435 requests in a day) that any platform team will meet.</p>
+<p>Takeaway to apply: before scaling agent count on a workflow, classify the task. Decomposable search-and-fix work scales; duplicative or argumentative work doesn&#x27;t, and a stronger model beats more agents on hard tasks. Budget the review bottleneck explicitly — it is where the census says the constraint now sits.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://olamlabs.ai/research/factorio-bench">FactorioBench: an honest agent benchmark — harnesses, pass rates and cost per task passed</a></h3>
+<div class="byline">
+<span class="src">Olam Labs</span> &middot; Dec 15
+</div>
+<p class="dek">41 broken factories, first-party harnesses, plain Linux computer use — and the rare benchmark that reports what a pass costs.</p>
+<div class="body">
+<p>Why it matters: FactorioBench measures the thing agent platforms actually ship — long-horizon, ambiguous, tool-using work — and reports cost per task passed alongside pass rate (Astra 6.3: 79.3%, $41.97; Fable 5.2: 45.1%, $130.88; open-weight best: 4.9%). The team experiment is the scientific core: three strong agents finished 6x faster than one; three weaker ones failed outright. Emergent behavior is documented too — two models independently found the same obscure paper on splitter networks, built simulators, and laid ~1,500-piece belt balancers from it.</p>
+<p>Takeaway to apply: steal the methodology, not the leaderboard. Run models in their real harnesses, price the pass, and test team size as a variable on your own ambiguous tasks before believing any scaling claim — including Anthropic&#x27;s.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://github.com/olamlabs/factorio-bench">GitHub — olamlabs/factorio-bench</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://news.sulat.com/2026/12/16/claude-code-eval-builder/">Evals and hill climbing: the scoreboard habit, from Addy Osmani</a></h3>
+<div class="byline">
+<span class="src">X — @addyosmani</span> &middot; Dec 15
+</div>
+<p class="dek">&quot;An eval is just a collection of real work samples and a definition of what success looks like… Without an eval… you decide based on a gut feeling.&quot;</p>
+<div class="body">
+<p>Why it matters: every other resource in this section depends on this one. Anthropic&#x27;s scaling factor and FactorioBench&#x27;s pass rates are evals; Osmani&#x27;s primer is the version you can hand a team. It pairs with yesterday&#x27;s /eval-builder: build the scoreboard from real work first, then hill-climb — change, measure, keep or revert.</p>
+<p>Takeaway to apply: for the SaaS team&#x27;s AI transition, the cheapest credibility move is one eval per workflow that matters, built from real tickets and real code, before any model or prompt debate. It converts &quot;the agent feels better&quot; into a number a skeptic can check — which is also how you find out whether your agent teams are scaling or just multiplying.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://arxiv.org/abs/2612.15100">Constant-Time Dynamic Dictionaries Need Randomness: hash tables, proven</a></h3>
+<div class="byline">
+<span class="src">arXiv — Yingchareonthawornchai (ETH Zurich), Zuzic (Google Research)</span> &middot; Dec 9
+</div>
+<p class="dek">After 35 years, Problem 1 on Thorup&#x27;s list in memory of Pătraşcu is settled: no deterministic structure with linear memory gets constant-time inserts and lookups, not even amortized. Formally verified in Lean.</p>
+<div class="body">
+<p>The background: a hash table gives O(1) inserts and lookups with linear memory, but only in expectation, because it relies on a random hash function. For a fixed set of keys, randomness isn&#x27;t needed — Fredman–Komlós–Szemerédi (1984) store N keys in O(N) words with worst-case constant lookups, built deterministically. The open question was whether a changing set could do the same. Thorup called it, apart from RP=P, &quot;the most important derandomization problem left in theoretical computer science.&quot; The answer is no: with N keys from a universe of size N², no deterministic O(N)-word structure gets constant time per operation, not even amortized — if lookups are constant-time, inserts take polynomial time. Constant time survives only for keys of at most log N + O(log log N) bits, or N^Ω(1) bits, and no lengths in between. The method is an adversary that reads memory contents before choosing the next operation, and all main results are formally verified in Lean.</p>
+<p>Why engineers should care, against the &quot;changes nothing&quot; replies: if your hash function is fixed and public, someone who knows it can pick keys that collide — the hash-flooding denial-of-service attack, and the reason Python, Rust and others seed their hashes randomly. This proof says the problem cannot be engineered away: any deterministic design with linear memory and constant lookups has a bad input sequence. Secret randomness is the price of a guaranteed O(1). It is also a clean example of a result your agents can now help formalize — 1,000 of Anthropic&#x27;s formalized Fermat&#x27;s Last Theorem in 30 hours — while the proof itself remains human work.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="http://aiwiki.equalexperts.ai/entries/jepa-101-a-glance-ive-put-together-six-jepa-papers-from-this">JEPA 101: six papers, three questions — what to predict, how to avoid collapse, what makes a representation plannable</a></h3>
+<div class="byline">
+<span class="src">X — @staylucid9</span> &middot; Dec 15
+</div>
+<p class="dek">A curated reading list for the world-model direction: pixels → features → abstract representations; contrastive → EMA/stop-gradient → explicit regularization; predictability → action conditioning → hierarchy.</p>
+<div class="body">
+<p>Why it matters: JEPA is the main non-generative bet on how machines learn world models — predict representations, not pixels — and it sits behind the planning capabilities agent platforms will want next. @staylucid9&#x27;s thread organizes six of this year&#x27;s JEPA papers around the three questions that structure the field, which makes it a map rather than a pile.</p>
+<p>Takeaway to apply: you don&#x27;t need to read six papers. Read the framing, then the one paper closest to your problem — representation collapse if you train encoders, planning if you build agents that act. Knowing why the field moved from pixels to abstract representations will also sharpen how you judge computer-use demos: the question is never what the model sees, but what its representation keeps.</p>
+</div>
+</article>
+</div>
+</section>
+<footer>
+Assembled from your HEY Feed &middot; Prepared by Alfred &middot; <a href="mobile.html">Mobile version</a> &middot; <a href="archive.html">Past editions</a>
+</footer>
+</div></body></html>
