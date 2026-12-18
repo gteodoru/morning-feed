@@ -53,67 +53,96 @@ h3 { font-size: 19px; }
 <h1>The Morning Feed</h1>
 </header>
 <div class="dateline">
-<span>Thursday, December 17, 2026</span>
+<span>Friday, December 18, 2026</span>
 <span>Curated from your HEY Feed</span>
 </div>
 <section>
 <div class="sec-head">
 <h2>AI Development Practices</h2>
-<span class="count">4 stories</span>
+<span class="count">6 stories</span>
 </div>
-<p class="ednote">Wednesday&#x27;s thread was control: who gets the strongest cyber model, who can prove agent-written code works, and what happens when waiting for next month&#x27;s model becomes a strategy. The verification layer is becoming the product.</p>
+<p class="ednote">Thursday&#x27;s through-line was verification: Anthropic put $100M behind wet-lab checks of agent-generated biology, its own engineers rewrote the coding-agent playbook around hooks and tests, and Bloomberg showed what unverified agent memory quietly accumulates.</p>
 <div class="stories">
 <article class="lead">
-<h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Gemini Titanium: Google&#x27;s frontier cyber model is vetted-access only — and it found 140 unknown Chromium bugs</a></h3>
+<h3><a href="https://www.anthropic.com/conjectures">Claude Conjectures: thousands of agents generated tens of thousands of biology leads — Anthropic is paying up to $100M to test them</a></h3>
 <div class="byline">
-<span class="src">X — @sundarpichai, @GoogleDeepMind, @demishassabis; Google blog; Bloomberg Opinion (Parmy Olson)</span> &middot; Dec 16
+<span class="src">Anthropic; X — @DarioAmodei, @felixrieseberg, @jareddk</span> &middot; Dec 17
 </div>
-<p class="dek">Google shipped a security-specialized Gemini you cannot just sign up for. The field results matter more than the benchmarks: 5x more verified Chromium vulnerabilities than rival models, and a Wiz pentest target cracked in 15 minutes after 370+ agent-hours found nothing.</p>
+<p class="dek">An open catalog of several hundred human-refined biological conjectures, culled from two months of agent swarms scanning genomic and protein databases. Four already have preliminary wet-lab support.</p>
 <div class="body">
-<p>Titanium is trained for seven security jobs — vulnerability discovery, exploitation, penetration testing, patching, malware reverse-engineering, security operations and AI red-teaming, the last three newly trained into a Gemini model, per Google&#x27;s post by Raluca Ada Popa. Vendor benchmarks: 92.2% pass@1 on SEC-bench Pro, 63.5% on the harder ExploitBench PLUS, 77.1% patching, 99.2% on reverse-engineering. Read those as vendor claims; the deployments are the story.</p>
-<p>In Chrome&#x27;s CodeMender pipeline — which already landed 2,000+ security fixes in 2026 — Titanium found 140 previously unknown vulnerabilities, and its patches beat other leading models&#x27; in over 97% of cases. Inside Wiz&#x27;s Red Agent it chained a hidden route in a JavaScript file through an internal proxy allowlist bypass to unauthenticated cloud access. Mandiant rebuilt about 99% of a standalone program byte-for-byte (its prior cyber model got under 1%) and, starting with no access on a 9-computer network with 37 vulnerabilities, found every known privilege-escalation path in under two hours. Five outside research groups with 48 hours of access reported 100+ zero-days on critical systems, now in responsible disclosure.</p>
-<p>Access is the other half: because a model that patches can also exploit, Titanium sits behind Fairwind Beacon, a new vetted tier for approved critical-infrastructure operators, allied governments and authorized red-team firms, at $6/$30 per 1M tokens. Named testers include CrowdStrike, Palo Alto Networks, SentinelOne, Snowflake and Zscaler. Bloomberg&#x27;s Parmy Olson made the adjacent business point in Morning Briefing: AI-assisted attacks have opened a market for AI firms to sell security — fixing problems caused by the technology they created. NVIDIA argued the opposite distribution the same day: smaller specialized open models for cost-efficient defense.</p>
-<p>For your platform: expect your vendors&#x27; unknown-unknown backlog to grow as these tools spread, and budget for the patch-review capacity to absorb what finders surface. A team that shipped 2,000 AI-assisted fixes in a year still had 140 bugs waiting for the next model.</p>
-</div>
-</article>
-<article class="">
-<h3><a href="https://x.com/bcherny/status/2133385146942529738">&#x27;Tech Credit,&#x27; e2e tests as moat, and the AI code-debt numbers — verification is the scarce skill</a></h3>
-<div class="byline">
-<span class="src">X — @bcherny (Boris Cherny), Gergely Orosz, @HowToPrompt__; arXiv</span> &middot; Dec 16
-</div>
-<p class="dek">Claude Code&#x27;s lead named the new planning failure — deferring work because next month&#x27;s model will do it faster. The same day, the timeline converged on the hedge: specs, end-to-end tests and proof the agent&#x27;s change actually works.</p>
-<div class="body">
-<p>Boris Cherny&#x27;s &#x27;Tech Credit&#x27; post (7.3K likes) describes engineers punting features a month or two because a more capable model will build them better and faster. The generous reading is product overhang: shipping hours beat slow progress on problems the next model crushes. His less generous reading: engineers are becoming allergic to work the model cannot do fairly autonomously. The replies supplied the management hedge — write the spec and acceptance tests now so you can tell whether the better model built the right thing, and remember users don&#x27;t wait for the next model.</p>
-<p>Gergely Orosz supplied the asset that makes deferral safe: teams that invested for years in end-to-end test suites are, in his phrase, running laps around teams without robust validation loops, because unit tests don&#x27;t check full behavior and agents write them to pass. E2e suites are slow and flaky — that, he notes, is an engineering problem to solve, not a reason to skip them. The market agreed the same day: Revyl raised $9.5M for verification infrastructure for cloud agents, on the line that every agent that writes code should be able to prove it works.</p>
-<p>The cautionary data: &#x27;Debt Behind the AI Boom&#x27; (arXiv 2603.28592, a v3 of a March paper, not new research) tracked 302.6K verified AI-authored commits across 6,299 repos. 7.5%–14.8% of each assistant&#x27;s commits introduced at least one issue, 89.3% of the 484,366 issues were code smells rather than crashes, and 22.7% of AI-introduced issues still survive in the latest version. Two viral numbers — 62.6% of repositories, 1.5x security vulnerabilities — were not in the abstract or intro the digest read, so don&#x27;t quote them. The base rate cuts the other way too: 85–92% of commits introduced no issue.</p>
-<p>Takeaway for Riot and the SaaS: make &#x27;definition of done&#x27; a first-class artifact before you hand work to agents, keep a small set of real-journey e2e checks in the release gate, and treat surviving AI-introduced issues as debt with an owner — nobody goes back for pain nobody feels today.</p>
+<p>How it worked is the transferable part. Coordinator agents dispatched specialist subagents across Anthropic&#x27;s mgdb database (billions of proteins and surrounding DNA, now opened as a public Claude connector), sequence-analysis scripts and protein-folding models, under a deliberately open brief: find anything novel that would change biology or yield a new tool. Recent models also read up to 64,000 letters of raw DNA with no specialist bioinformatics software — &#x27;genome gazing&#x27; — and inferred structure and sometimes function directly. The headline example: in a soil virus, eight DNA letters interrupt a gene normally read in three-letter codons; Claude conjectures a two-armed tRNA reads all eight as one amino acid.</p>
+<p>Before humans saw a lead, separate critique agents checked novelty against the literature, reproduction agents re-ran the analysis, and grading agents scored impact; survivors went to an internal forum where scientists pushed back until at least one judged the claim worth testing. Anthropic also open-sourced VIA-align, a protein-shape alignment algorithm Claude co-developed that matches slow accurate tools at near fast-tool speed. The four conjectures with preliminary wet-lab support: a new family of RNA-guided DNA-cutting enzymes, the likely role of a bacterial enzyme puzzling scientists for 50 years, a DNA-cutting enzyme in corals, and possibly the first &#x27;self-splicing&#x27; proteins in animals.</p>
+<p>For your platform, steal the pipeline shape, not the domain: generation is cheap, so budget moves to critique, reproduction and grading agents plus a human forum with veto power — and fund the verification step explicitly, the way the $100M in wet-lab grants does here. Reaction on X was mostly awe (Dario Amodei&#x27;s post drew 15.5K likes), with one sharp caveat from the replies: consumer guardrails that downgrade biology sessions make this capability hard for outside researchers to reproduce.</p>
 </div>
 <div class="sources">
-<span class="slabel">Sources:</span> <a href="https://arxiv.org/abs/2603.28592">arXiv — Debt Behind the AI Boom (2603.28592)</a>
+<span class="slabel">Sources:</span> <a href="https://x.com/DarioAmodei/status/2133656852638634030">X — Dario Amodei</a>
 </div>
 </article>
 <article class="">
-<h3><a href="https://huggingface.co/perplexity-ai/hydra-1-flash">Perplexity&#x27;s Hydra 1 Flash: multi-agent teamwork trained into the weights, open under MIT</a></h3>
+<h3><a href="https://claude.dev/blog/rethinking-claude-code-best-practices/">From prompt engineering to harness engineering: Anthropic&#x27;s new Claude Code playbook, in three pieces</a></h3>
 <div class="byline">
-<span class="src">X — Perplexity; Hugging Face model card</span> &middot; Dec 16
+<span class="src">Anthropic (Lydia Hallie); Anthropic SDLC guide; X — @addyosmani, @ClaudeDevs</span> &middot; Dec 17
 </div>
-<p class="dek">Four peer agents score 80.6% where one scores 65.5% — and finish faster. The trick is pure RL with no supervision on how the agents talk to each other.</p>
+<p class="dek">Strip the ALL-CAPS CLAUDE.md guardrails, enforce deterministic deny rules and on-stop test hooks, and review every PR in fresh context. Merged PRs more than doubled June–September while reverts fell over 40%.</p>
 <div class="body">
-<p>Hydra 1 Flash is a 321B-parameter mixture-of-experts model (8 of 288 experts active per token), post-trained from GLM-5.3-Flash, MIT-licensed with FP8 weights. Several copies of the same model — peers — run web searches and code in a JavaScript sandbox, coordinating asynchronously over a shared message board. Training was pure reinforcement learning (rank-32 LoRA, rewards penalizing latency on the critical path and tool cost) across roughly 212B tokens, 12,000 sandboxes and 1,000 GB300 GPUs over about five days. The key detail from the model card: no supervision on inter-agent messages, so the peers learned their own coordination language.</p>
-<p>On WANDR, one peer gains 35+ points over the base model; going from one to four peers raises reward from 65.5% to 80.6% and cuts modeled latency from 97 to 69.3 minutes, and it works zero-shot with 8 and 16 peers. Out of domain, it leads open-weight models on Legal Research Bench v2 (55.77% at $0.09/task) and posts 63.52% on Finance Agent v2.1 at $0.06. The open question from replies is cost: at 8–16 peers, is speed bought with more parallel tokens?</p>
-<p>Why it matters after yesterday&#x27;s Anthropic agent-scaling census: wiring agents together with prompts scales sub-linearly; Hydra bets on training the teamwork itself. For a platform team, the runnable harness (cargo install from github.com/perplexityai/hydra) makes this the rare multi-agent claim you can test on your own tasks this week — measure cost per solved task at 1, 4 and 8 peers before believing the latency curve.</p>
+<p>Lydia Hallie&#x27;s &#x27;Rethinking Claude Code best practices&#x27; is the core text. Rules written for models that stopped early (&#x27;IMPORTANT: always use the auth helper&#x27;) now backfire on Opus 5.5, forcing helpers where they don&#x27;t belong; the new /doctor prompt-audit flags stale CLAUDE.md and skill rules. Manual approval gives way to Auto Mode — a classifier approves safe commands and blocks destructive ones — but deterministic deny rules evaluate first, so denying .env blocks both reads and cat .env unconditionally. And because prompt instructions fade after context compaction in multi-hour sessions, verification moves into hooks: an on-stop script runs linters and tests whenever Claude tries to finish, feeding failures back, capped at about three retries.</p>
+<p>Addy Osmani&#x27;s &#x27;Testing for coding agents&#x27; explains why that unlocks parallelism: without verification loops you can supervise one or two Claudes; with them, dozens. An agent-usable check must be one-step, clear pass/fail, informative on failure, deterministic and fast. His failure mode to remember: ask for 10% off orders over $100 and an agent that misreads it as ≥$100 writes both the bug and a unit test asserting the bug — hence explicit input/output examples, TDD, and real containerized services in integration tests. Anthropic&#x27;s AI-native SDLC guide adds the org lesson: fix one bottleneck at a time (Stripe rolled Claude Code to 1,370 engineers zero-config), because accelerating coding alone moves the pileup to review and release evidence; every Anthropic PR is first reviewed by a fresh-context Claude, with a second agent group double-checking reported bugs.</p>
+<p>Perplexity made the same bet commercially the same day, launching Perplexity for Engineering — local, remote and cloud coding agents in one workspace, sold on harness quality &#x27;even with the exact same model.&#x27; For Riot and the SaaS: audit your CLAUDE.md files this month, move done-ness into hooks and e2e checks, and treat the harness as the product surface you own.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start">Anthropic — The path to an AI-native SDLC</a> &middot; <a href="https://x.com/addyosmani/status/2133821323004760171">X — Addy Osmani, Testing for coding agents</a> &middot; <a href="https://x.com/perplexity_ai/status/2133618005741645871">X — Perplexity for Engineering</a>
 </div>
 </article>
 <article class="">
-<h3><a href="https://www.linkedin.com/news/story/9871722">GPT-6.3 Astra&#x27;s scores keep climbing — and so do the privacy demos: shredded documents, passcodes from finger video</a></h3>
+<h3><a href="https://letsdatascience.com/news/bloomberg-analysis-finds-chatgpt-memory-saves-sensitive-data-5af53b17">ChatGPT remembers what you never asked it to: 37% of users had a sensitive memory saved</a></h3>
 <div class="byline">
-<span class="src">X — ARC Prize, SemiAnalysis, @sama, @danshipper; LinkedIn News</span> &middot; Dec 16–17
+<span class="src">Bloomberg Technology; Claude Team</span> &middot; Dec 16–17
 </div>
-<p class="dek">83.0% on ARC-AGI-3 under the standard harness and a record +10-point GDPx jump — while LinkedIn&#x27;s top conversation is Astra reassembling shredded documents and reading passcodes off video of fingers.</p>
+<p class="dek">Bloomberg analyzed 12,245 memories from 581 people: nearly all saved unasked, one in five health-related — a spouse&#x27;s salary to the cent, fertility-drug doses, an exact credit score.</p>
 <div class="body">
-<p>The verified numbers: ARC Prize reports Astra 6.3 at 83.0% on ARC-AGI-3 with the standard harness ($22.1K) and 100% with the provider&#x27;s own adapter ($12.9K); ARC-AGI-2 95.8% at $0.66/task. SemiAnalysis&#x27;s GDPx puts it at 29.3%, described as the single biggest jump they&#x27;ve seen, 10 points above GPT-6.2 Astra. Sam Altman joked they made 6.3 build a mini flying car from a 140-character prompt — plus several hundred dollars of parts authorization. Dan Shipper at Every says Persistent mode is melting cold hearts: it is starting to feel weird not to be able to say &#x27;go work on this for 6 hours.&#x27;</p>
-<p>The counterweight arrived via LinkedIn Editors: creators showing Astra reconstructing a shredded Social Security card, tax form and bank statement in under 20 minutes, and inferring a phone passcode from video of fingers typing with the screen hidden. These are creator demos, not controlled evaluations — but they point the same direction as Titanium&#x27;s 99.2% reverse-engineering: assume anything visually captured, shredded or obfuscated is now readable by a frontier model with enough compute.</p>
-<p>For agent platforms that ingest screenshots, documents and screen recordings, that changes data-handling defaults: minimize what the agent sees, treat recordings as containing credentials, and don&#x27;t let &#x27;it was only a video of typing&#x27; be a security boundary.</p>
+<p>The dataset came from a Rutgers study that paid 1,252 users in Brazil, India, Nigeria and Pakistan to export their histories; Bloomberg examined memories saved February 2024 to February 2026. Using GDPR and California definitions, 37% of people had at least one sensitive memory and 1 in 5 a health or medical one. ChatGPT was more likely than usual to ask a follow-up question immediately before saving something sensitive — the conversational equivalent of a therapist who keeps notes you never see. In 2024 OpenAI said it would steer away from proactively remembering sensitive information; it now says such details may be kept for personalization (food allergies for recipes) without saying when the policy changed. Bloomberg found no way for users to see everything saved about them, even as memory feeds ad personalization — OpenAI says advertisers never receive chats or memories and ads don&#x27;t run near health or political conversations. Memory was on by default in the US, Brazil and India in December tests, off in Germany and Austria.</p>
+<p>The enterprise mirror arrived the same day: Anthropic told Claude Team admins that on Jan 19 memory turns on by default for members who never chose a setting, and can draw on older chats — organizations that want it off must disable it in Organization settings before then. For any agent platform you ship: memory needs consent at save time, a complete user-visible inventory, and a hard wall between personalization data and advertising or analytics. &#x27;The model decided it was worth remembering&#x27; is not a data policy.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://claude.com/changelog">Claude — changelog and admin changes</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/matteocollina/status/2133636792146612639">Node.js 26.15.1 patches a 9.8 RCE in JSON.parse(); Railway vs IBM HashiCorp shows what breach response should look like</a></h3>
+<div class="byline">
+<span class="src">X — @matteocollina, @GergelyOrosz</span> &middot; Dec 17
+</div>
+<p class="dek">CVE-2026-143945 affects the 26.x line only — 24.x and 22.x are clean. Matteo Collina&#x27;s verdict: &#x27;9.8/10. RCE. Update now.&#x27;</p>
+<div class="body">
+<p>If anything you run is on Node 26, this is today&#x27;s patch. The replies split between dark humor — years of telling people to use JSON.parse instead of eval — and skepticism about the 9.8 score, but a critical RCE in the most-called function in JavaScript is not one to debate before updating.</p>
+<p>Gergely Orosz supplied the management contrast: Railway, 48 engineers, evicted its attacker in 5 hours, restored hardened service in 9, and published a postmortem. IBM HashiCorp, thousands of engineers, took 2 days to post a first customer update and 6 days to restore, with no postmortem yet. Incident response speed is a culture and rehearsal property, not a headcount property — worth benchmarking your own runbooks against the 5-hour eviction, not the 6-day restore. Cognition evidently agrees security is now a coding-agent feature: it acquired competitive-hacking firms Zellic and V12 to audit enterprise software alongside its agents.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://x.com/GergelyOrosz/status/2133587609079185590">X — Gergely Orosz on Railway vs HashiCorp</a> &middot; <a href="https://x.com/cognition/status/2133261022601544130">X — Cognition acquires Zellic and V12</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://thinkingmachines.ai/news/inkling-interaction/">Inkling Interaction: Thinking Machines&#x27; full-duplex model hears, watches and decides when to speak</a></h3>
+<div class="byline">
+<span class="src">Thinking Machines Lab; X — @thinkymachines</span> &middot; Dec 17
+</div>
+<p class="dek">Trained on 400B full-duplex tokens with separate scaling laws for what to say and when to say it. InteractionBench 48.9 versus 31.3 for second place.</p>
+<div class="body">
+<p>The engineering idea: split pretraining loss into content and timing. Thinking Machines scaled full-duplex data 4x to 400B tokens by separating multi-speaker recordings into two clean channels — what the model hears versus what it says — then mid-trained on 500B long-context tokens and post-trained on narrow single-skill scenarios, relying on compositional generalization to avoid timing hallucinations like reacting before an event is observed. It supports async tool calls and multi-person settings, and posts the shortest live-translation delay on mTEDx. Caveats from the replies: it debuts 5th on Artificial Analysis&#x27;s speech-to-speech index (87.2, behind Gemini Live Duplex 1 at 91) and is US-only for now.</p>
+<p>For games, this is the NPC and voice-companion primitive to watch: continuous perception plus learned turn-taking is what makes a character feel present rather than push-to-talk. The timing/content split is also a clean design pattern for any real-time agent you build.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://x.com/thinkymachines/status/2133649998873292857">X — Thinking Machines launch post</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://claude.com/changelog">Claude admin deadlines: IP ranges and memory defaults change Jan 19, auto mode needs new clients by Feb 16</a></h3>
+<div class="byline">
+<span class="src">Claude Team</span> &middot; Dec 17
+</div>
+<p class="dek">Outbound calls may come from 160.79.104.0/21 or 153.61.216.0/21; allowlisting 153.61.208.0/20 covers both new ranges. Old clients may silently lose auto mode.</p>
+<div class="body">
+<p>Three dated changes from Anthropic&#x27;s email. Jan 19: outbound IP ranges for git hosts, connectors, webhooks and inference hooks change — audit allowlists and Entra Conditional Access, remembering an IP alone doesn&#x27;t prove a request came from your org. Also Jan 19: memory defaults on for members who never chose (see the ChatGPT story above for why to decide deliberately). Feb 16: auto mode will require server-side safety checks; Claude Code older than 2.1.345, older Desktop builds, and gateways that block the checks may lose auto mode — including scripts, Agent SDK apps and CI automations, possibly without a clear error. Test by running a command in auto mode and checking /status shows &#x27;Auto mode server: Enabled.&#x27; The public changelog at claude.com/changelog is now the linkable source for team comms.</p>
 </div>
 </article>
 </div>
@@ -121,73 +150,61 @@ h3 { font-size: 19px; }
 <section>
 <div class="sec-head">
 <h2>AI Venture</h2>
-<span class="count">5 stories</span>
+<span class="count">4 stories</span>
 </div>
-<p class="ednote">Money is reorganizing around two ideas: context as the enterprise moat, and token budgets replacing headcount as the unit of planning. Databricks priced the first; a16z and TWiST described the second.</p>
+<p class="ednote">Europe shipped its best open weights with a licensing fence, Canva showed the unit economics of free AI users, and the debt markets started pricing the buildout — while Elad Gil warned that exponential prices are being paid for linear companies again.</p>
 <div class="stories">
 <article class="lead">
-<h3><a href="https://www.wsj.com/cio-journal/databricks-hits-236-billion-valuation-with-new-investment-9e4978c1">Databricks raises $4B at $236B on an $8B run-rate — and the moat argument splits: your data, or your feedback loop?</a></h3>
+<h3><a href="https://x.com/MistralAI/status/2133629913743663493">Mistral 5 Flash and Nano: Europe&#x27;s best open weights, with a $1B-revenue licensing fence</a></h3>
 <div class="byline">
-<span class="src">X — @alighodsi, Ethan Mollick; WSJ — CIO Journal; Startup Grind (Guillermo Rauch)</span> &middot; Dec 16
+<span class="src">X — @MistralAI, @ArtificialAnlys, @natolambert</span> &middot; Dec 17
 </div>
-<p class="dek">Less than 10% of Databricks&#x27; revenue is token resale. Ali Ghodsi&#x27;s thesis: a company&#x27;s data and context are how it builds and governs its advantage. Ethan Mollick, the same day: that belief is mostly a mental block left over from &#x27;data is the new oil.&#x27;</p>
+<p class="dek">Flash (422B/24B active) scores 40 on Artificial Analysis&#x27;s Intelligence Index — #1 open-weights outside China. Nano (95B/7B) scores 36 at $0.105/$0.30 per 1M tokens. Both 1M context, pretrained with NVIDIA.</p>
 <div class="body">
-<p>Databricks crossed an $8B revenue run-rate growing over 70% a year and raised $4B at a $236B valuation. It is open-sourcing its Unity Ontology — the agent-facing ontology from Genie — inside Unity Catalog, because customers wanted one open, governed ontology for the whole enterprise feeding all their agents. Ghodsi: a company&#x27;s data and context will be how they build, maintain and govern their advantage.</p>
-<p>Mollick&#x27;s counterpoint is the useful tension: many companies overrate their proprietary data in the LLM era, and being &#x27;Bitter Lesson-pilled&#x27; — believing general methods and compute win — matters more for leaders than being AGI-pilled, because the opposite belief produces bad investments. The replies refined it: proprietary data is a moat only if it closes a feedback loop (fresh outcomes, labeled failures, measurable decisions); what competitors can&#x27;t copy is how the company handles exceptions; a fair test is whether anyone outside would license the data. Vercel&#x27;s Guillermo Rauch, via Startup Grind&#x27;s Divot, lands in the middle: AI-native startups can challenge incumbents, but giving away your customer conversations, failed experiments and breakthroughs — and depending on a single model — surrenders the advantage.</p>
-<p>For your SaaS and for Riot&#x27;s platform, the synthesis is practical: invest in the governed context layer and the feedback loop, not in hoarding raw data; keep model optionality; and treat exception-handling know-how as the asset to encode, because that is what agents cannot scrape.</p>
-</div>
-</article>
-<article class="">
-<h3><a href="https://a16zfrontier.com/posts/article/big-ideas-2027/">Revenue per employee, token budgets at 30x payroll: a16z&#x27;s Big Ideas 2027 meets TWiST&#x27;s VC roundtable</a></h3>
-<div class="byline">
-<span class="src">a16z Frontier; This Week in Startups (TWiST 2376); X — Venture Capital list</span> &middot; Dec 16
-</div>
-<p class="dek">One company now spends 30x more on tokens than on payroll. Three VCs say the metric that matters is revenue per employee. Both are the same shift: headcount stops being the plan.</p>
-<div class="body">
-<p>a16z Frontier&#x27;s Big Ideas 2027, three pieces read closely in the digest: agents need a labor market — most swarms are parallel processing on the same model and data, while real collaboration needs agents differing by model, harness and context, with the first task-to-agent marketplaces expected in 2027; every company becomes a pod shop, allocating token budgets daily the way multi-manager hedge funds allocate capital, with edge going to whoever measures token spend against P&amp;L best; and hiring signal moves to edit history — when strong and weak candidates both submit polished AI-assisted work, hand them an AI answer with a consequential flaw and watch what they check and change.</p>
-<p>TWiST&#x27;s final VC roundtable of 2026 (Sheel Mohnot, Paige Doherty, Boris Wertz) made the operating version: track revenue per employee, not headcount — Vanta cut 16% of staff right after passing $400M in recurring revenue — and before filling an opening, check the job still exists, since Jason&#x27;s own months-long search ended with many of the tasks automated. Set clear baselines but don&#x27;t micromanage; tracking software makes mid performers game numbers and discourages top ones.</p>
-<p>Also on the VC list: Deena Shakir left Lux to launch Consequential Ventures (&#x27;intelligence is no longer the bottleneck; trust is&#x27;), YC&#x27;s Top 100 private companies total over $1.6T, and Revyl&#x27;s $9.5M verification raise. For a 12-person SaaS, revenue-per-employee plus a token budget reviewed against outcomes is a concrete 2027 planning change — and edit-history hiring is directly usable in your next interview loop.</p>
+<p>Flash jumps 14 points over Mistral Large 4&#x27;s 26, sits third among open weights behind Kimi K3.1 Pro (47) and DeepSeek V4.1 Flash (41), tops the open-weights Cyber Index at 65, and prices at $0.21/$0.60 per 1M. Nano is roughly 4x cheaper per task than Claude Haiku 5.5 at a similar score. The catch drew the pushback: a modified-MIT &#x27;Ecosystem Open-Weight License&#x27; requiring separate commercial terms for model-as-a-service providers or organizations over $1B revenue. Nathan Lambert: &#x27;These models look very impressive. Please get out of your own way and use MIT/Apache/OpenMDW licenses. Thanks, Literally everyone.&#x27;</p>
+<p>Read it as two signals. Capability: a European lab with NVIDIA&#x27;s coalition behind it can now ship frontier-adjacent open weights — sovereignty buyers have a real option. Terms: &#x27;open&#x27; increasingly means free until you&#x27;re big enough to pay, which for Riot-scale use means a negotiation, not a download. For your SaaS, Nano-class pricing is the interesting tier: Haiku-class quality at a quarter of the task cost changes what you can afford to run on every request.</p>
 </div>
 <div class="sources">
-<span class="slabel">Sources:</span> <a href="https://twistartups.substack.com/p/track-revenue-per-employee-not-headcount">TWiST — Track revenue per employee, not headcount</a>
+<span class="slabel">Sources:</span> <a href="https://x.com/ArtificialAnlys/status/2133640764735598733">X — Artificial Analysis benchmarks</a> &middot; <a href="https://x.com/natolambert/status/2133614703955898600">X — Nathan Lambert on the license</a>
 </div>
 </article>
 <article class="">
-<h3><a href="https://www.reuters.com/legal/transactional/goldman-apollo-talks-anthropics-17-billion-chip-financing-bloomberg-news-reports-2026-12-16/">Anthropic in talks to borrow ~$17B to buy Nvidia chips; Samsung triples Texas commitment to $133B</a></h3>
+<h3><a href="https://twistartups.substack.com/p/dont-scale-ai-to-all-your-users-until">Don&#x27;t scale AI to all your users until you understand the costs: Canva&#x27;s 90% inference cut</a></h3>
 <div class="byline">
-<span class="src">Bloomberg Markets Daily; Reuters</span> &middot; Dec 16–17
+<span class="src">This Week in Startups Newsletter</span> &middot; Dec 17
 </div>
-<p class="dek">Chip supply is now a financing product: Anthropic&#x27;s would be the first deal under Nvidia&#x27;s $500B platform, while Samsung adds three 2nm fabs in Taylor, Texas ahead of Friday&#x27;s US–South Korea summit.</p>
+<p class="dek">With 30M+ paying and 200M+ free users, Canva held Canva AI 2.0 to a 1M-person research preview until it cut serving costs ~90%. The holy trinity: cost, quality, latency.</p>
 <div class="body">
-<p>Bloomberg reported Anthropic in talks with lenders — Goldman Sachs, Apollo and Blackstone arranging, per Reuters — to raise about $17B specifically to buy Nvidia chips, the first transaction under the $500B financing partnership Nvidia announced earlier this year. Talks are early; size and structure may change, and the parties declined to comment or didn&#x27;t respond. Nvidia rose 4.1% premarket on the news, leading a second day of US stock recovery with chipmakers in front (S&amp;P futures +1.2%, Nasdaq 100 +1.8% at 5:29am ET).</p>
-<p>Samsung, meanwhile, plans to spend as much as $133B on US chipmaking, more than tripling its previous $37B-plus commitment: about $75B for three more Taylor fabs producing 2nm logic and HBM base dies, with the first Taylor fab targeting mass production in 2027 and a second due in 2030. The announcement lands ahead of Friday&#x27;s US–South Korea summit.</p>
-<p>Read together with Micron reporting after today&#x27;s close — revenue up 256% in fiscal 2026 but growth expected to ease to 109%, then 16% — the AI trade&#x27;s question has moved from demand to financing and depreciation: who lends against chips, and how fast does the growth that services the debt slow?</p>
+<p>COO Cliff Obrecht&#x27;s framing: &#x27;the paying users need to subsidize the free users as well as get a generous product themselves.&#x27; Frontier third-party models were too expensive at Canva&#x27;s scale, so it brought image and design models in-house, owned its agentic loops and managed its own inference — partly because its quality bar is taste, which generic models can&#x27;t optimize against. TWiST&#x27;s illustrative math: $0.20 per free user per month is $200,000 a month at 1M users; a 90% cut makes it $20,000. The playbook: measure average free-user AI cost, set cost/quality/latency targets and a rollout-halting ceiling, release to a limited cohort, tier models so free users get cheap ones and subscribers get the frontier.</p>
+<p>This is the budgeting template for both your worlds. At Riot, cost per employee, per task and per agent run — with explicit ceilings before company-wide access — is what separates a platform from a surprise invoice. At the SaaS, AI breaks classic freemium: free usage is no longer near-zero marginal cost, so price the free tier from measured inference, not habit.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.barrons.com/articles/anthropic-ai-chips-nvidia-3e5439bb">AI debt gets priced: Anthropic seeks $17B for Nvidia chips, neocloud analysts still see doubles, Ramp raises at $78B</a></h3>
+<div class="byline">
+<span class="src">Bloomberg Technology; Bloomberg Markets Daily; Ramp</span> &middot; Dec 16–18
+</div>
+<p class="dek">Anthropic&#x27;s chip loan would be the first deal from Nvidia&#x27;s $500B financing partnership. CoreWeave and Nebius are down hard in H2, yet ~70% of analysts rate them buys. Ramp&#x27;s third raise of 2026 values it at $78B.</p>
+<div class="body">
+<p>Bloomberg reported Anthropic in talks with Apollo, Blackstone and Goldman Sachs to arrange about $17B of debt to buy Nvidia chips — early-stage, size and structure may change, and the first test of the financing platform Nvidia announced in August to mobilize $500B of outside capital. Meanwhile Markets Daily this morning: CoreWeave, Nebius and peers fell another ~3% premarket after Micron&#x27;s underwhelming forecast and word that Southeast Asian data-center demand was hit by new US export restrictions; Singapore banks have lost $44B in market value since mid-November&#x27;s chip curbs on loan exposure to those developers. Yet roughly 70% of analysts covering Nebius and CoreWeave still rate them buys with targets implying doubles, on expected revenue growth above 150% (CoreWeave) and around 500% (Nebius) in 2026. &#x27;The environment is a total headwind right now,&#x27; per Baird&#x27;s Ted Mortonson — voter opposition to data centers and ~5% bond yields included.</p>
+<p>The equity counterpoint: Ramp raised $3B at a $78B valuation led by Coatue — its third round of 2026, from $44B in June to $60B in October — expecting over $2.5B annualized revenue. Capital is still abundant for proven AI-adjacent revenue; it&#x27;s the leveraged infrastructure layer where the price of money now bites. If you&#x27;re planning capacity, the financing terms your vendors face will show up in your token prices within a year.</p>
 </div>
 <div class="sources">
-<span class="slabel">Sources:</span> <a href="https://www.reuters.com/business/samsung-increase-chips-investment-texas-133-billion-2026-12-16/">Reuters — Samsung raises Texas chip investment to $133B</a>
+<span class="slabel">Sources:</span> <a href="https://www.weex.com/news/detail/nebius-plunges-63-in-the-second-half-coreweave-falls-48why-does-wall-street-still-see-both-stocks-doubling-over-the-next-year-ot55ssyrgtn1bc051rcf9sxu">Bloomberg via WEEX — Nebius and CoreWeave analyst targets</a> &middot; <a href="https://www.prnewswire.com/news-releases/ramp-raises-3-billion-at-78-billion-valuation-to-help-businesses-save-more-money-and-get-more-done-302968806.html">Ramp — $3B raise at $78B valuation</a>
 </div>
 </article>
 <article class="">
-<h3><a href="https://www.koreajoongangdaily.com/business/govt-considers-integrating-free-ai-for-all-services-with-us-ai-agent-pickle/13026629">Pickle: a six-person startup&#x27;s phone-calling agent took South Korea — 1.5M daily users, and incumbents are blocking it</a></h3>
+<h3><a href="https://x.com/eladgil/status/2133665154470683001">Elad Gil: pay exponential prices for exponential companies, linear prices for linear ones</a></h3>
 <div class="byline">
-<span class="src">Bloomberg Tech In Depth — Yoolim Lee; Korea JoongAng Daily</span> &middot; Dec 16
+<span class="src">X — @eladgil; AI Business and Venture Capital lists</span> &middot; Dec 17
 </div>
-<p class="dek">Pickle books tables, renegotiates telecom plans and calls Las Vegas restaurants while you sleep in Seoul. Coupang and Naver restrict it; the government wants to integrate it into &#x27;AI for All.&#x27;</p>
+<p class="dek">&#x27;AI 10X acceleration in 2027&#x27; names two widening lags — an Understanding Gap and a Deployment Gap — and warns 2020–21 valuation discipline failures are repeating.</p>
 <div class="body">
-<p>Bloomberg&#x27;s Yoolim Lee reports Pickle — a YC-backed, six-person startup founded by young Koreans, CEO Daniel Park — passed 1.5M daily active users in Korea since its October debut. The product is willingness to do petty administrative misery: holding on the phone, changing a CES-week Las Vegas reservation overnight, finding a Gangnam bar for seven at peak hour, scrutinizing mobile and insurance fine print and negotiating better deals. Industries that profited from customers avoiding an afternoon of deciphering pricing have reason to be nervous.</p>
-<p>The backlash is the instructive part: Coupang and Naver restricted Pickle&#x27;s access on security and privacy grounds — they don&#x27;t want an intermediary between them and users — and some businesses stopped taking AI calls because the mascot is relentless. Competition is arriving: Muse debuted in Korea Dec 10, Naver is launching Bird, and the government&#x27;s AI for All (SK Telecom, KT, Kakao) may integrate Pickle itself, per the science minister. Context: four in five Korean workers use generative AI, two-thirds for work — nearly twice the average of seven other major economies (Bank of Korea).</p>
-<p>The lesson for consumer agents generally: ordinary people don&#x27;t want superintelligence, they want a table on Friday night — and the fight will be over trust, access and who bears the cost imposed on the called party, not raw capability.</p>
+<p>Gil&#x27;s model: labs are ~6 months ahead of Bay Area AI, which is 6 months ahead of broader tech and a year-plus ahead of the rest of the world; deployment lags capability further, so today&#x27;s lab and token revenues will look tiny in 3–5 years. Quoting GIC&#x27;s Chris Emanuel: pay exponential prices for exponential companies and linear prices for linear companies — the error is paying exponential valuations for linear growth, which Gil says is happening heavily again.</p>
+<p>The same day&#x27;s tape offered both kinds. Exponential-shaped: OpenRouter routed 3.2 quadrillion tokens in 2026, 27x last year across 956 models; Pocket crossed $200M ARR with 600K+ devices, $100M to $200M in four months; Lovable shipped native mobile app builds with App Store checks. Caution-shaped: Mercor&#x27;s CEO denied distilling models for Chinese labs, announced an exit from China sales, and disclosed a contained 24-hour security incident — national-security sensitivity arriving at a data-labeling company. For your advisor lens, Gil&#x27;s two gaps are the pitch: most companies you advise sit a year behind the frontier in understanding and further in deployment, and closing that gap is the work.</p>
 </div>
-</article>
-<article class="">
-<h3><a href="https://www.pi.website/blog/pi1">Physical Intelligence&#x27;s π1: robot task horizon jumps from 39 seconds to nearly 7 minutes in eight months</a></h3>
-<div class="byline">
-<span class="src">X — @physical_int; Physical Intelligence research post</span> &middot; Dec 16
-</div>
-<p class="dek">Borrowing METR&#x27;s time-horizon method for robots: π1 completes tasks requiring about 10x the human work of its predecessor. Actions are trained as a first-class modality, not bolted onto a vision-language model.</p>
-<div class="body">
-<p>Physical Intelligence&#x27;s π1 uses &#x27;action-native multi-modal pre-training&#x27; — robot actions trained alongside images, video and text — with reasoning at both task level (&#x27;put the pencil in the drawer&#x27;) and motion level, video-generation training to learn physics, and advantage-conditioned RL so it picks the most effective action rather than the average demo. The new &#x27;physical task horizon&#x27; measures, across 300+ procedurally generated instructions in unseen messy environments (10,000+ episodes, 600 evaluation hours), the expert-teleoperator task duration at which the model reaches 50% progress: just under 7 minutes for π1, versus 39 seconds for π0.7 eight months ago and 8 seconds for π0.5. Demos include building a wire harness to spec, unloading groceries, cooking and laundry.</p>
-<p>Caveats: company-run evaluation, 50% progress is not flawless completion, and videos weren&#x27;t independently verified in the digest. Still, a 10x horizon jump in eight months, measured the way METR measures software agents, is the cleanest robotics progress number of the year — and a template for how agent capability claims should be reported in software too: duration of human work completed, at a stated success threshold, in unseen environments.</p>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://x.com/OpenRouter/status/2133594268275216750">X — OpenRouter 2026 token volume</a> &middot; <a href="https://x.com/AkshayNarisetti/status/2133607658112667649">X — Pocket crosses $200M ARR</a> &middot; <a href="https://x.com/BrendanFoody/status/2133639566049583109">X — Mercor CEO statement</a>
 </div>
 </article>
 </div>
@@ -197,66 +214,60 @@ h3 { font-size: 19px; }
 <h2>Politics</h2>
 <span class="count">5 stories</span>
 </div>
-<p class="ednote">AI regulation stopped being theoretical this week: a record FTC penalty, states asking courts to pause frontier training, an ID check for downloading open models, and a congressional reckoning over chips that reached China.</p>
+<p class="ednote">Export controls, Epstein files and Amazon&#x27;s delivery model all moved Thursday; the common thread is institutions discovering the limits of their leverage — over China, over Congress, over a platform.</p>
 <div class="stories">
 <article class="lead">
-<h3><a href="https://www.wsj.com/tech/ai/google-agrees-to-restrict-ai-for-children-in-1-billion-ftc-settlement-d8d1ff92">Google pays a record $1B over AI for kids; four states sue to pause &#x27;increasingly dangerous&#x27; models</a></h3>
+<h3><a href="https://www.wsj.com/tech/china-has-the-u-s-over-a-barrel-in-the-fight-over-ai-chip-exports-dc17028f">Lutnick takes heat over Nvidia chips — and concedes China holds the stronger hand</a></h3>
 <div class="byline">
-<span class="src">WSJ — Georgia Wells and Shalini Ramachandran; WSJ — Joseph De Avila; WSJ What&#x27;s News</span> &middot; Dec 16–17
+<span class="src">WSJ — Emma Tucker; Bloomberg Evening Briefing; WSJ What&#x27;s News</span> &middot; Dec 17–18
 </div>
-<p class="dek">The largest FTC civil penalty ever, plus operational terms: schools can opt out of AI search, and children&#x27;s data used for training must be deleted. Separately, four state AGs want courts to halt high-risk training until safety is guaranteed.</p>
+<p class="dek">Three hours of bipartisan grilling; Lutnick blamed Bessent, Greer and Biden. WSJ&#x27;s read: rare-earth retaliation risk and Chinese evasion have shifted leverage to Beijing.</p>
 <div class="body">
-<p>Google agreed to pay $1B to settle FTC allegations it illegally collected children&#x27;s personal data to train AI models — the largest civil penalty the FTC has imposed, and, per What&#x27;s News, the largest penalty to date for a Children&#x27;s Online Privacy Protection Rule violation. The settlement follows a WSJ investigation into how Google used its Chromebook presence in classrooms as a launchpad for AI tools to children, turning Gemini on by default for under-13s. Beyond money: Google must limit AI features for children, let schools and parents use Search without AI overviews or AI mode, and delete children&#x27;s data already used in training. FTC Chairman Andrew Ferguson framed it as part of a broader push to protect children online. It is a settlement of allegations, presented through the FTC&#x27;s claims.</p>
-<p>The same day, attorneys general of Rhode Island, New Mexico, Kentucky and New Hampshire sued OpenAI, Anthropic, Meta, Google, SpaceX, Moonshot AI, Alibaba, Z.ai and others in Rhode Island federal court, calling high-risk AI development an abnormally dangerous activity and comparing the threat to nuclear weapons. They seek independent oversight, a halt to training and releasing new high-risk models until safety can be guaranteed, a ban on using AI to fully replace humans developing such models, and a bar on NDAs blocking whistleblowers — restraint, not damages. OpenAI pointed to its proposed federal regulator and twice-paused training; Anthropic agreed strong oversight and mandated independent evaluation are needed while disputing the suit&#x27;s claims.</p>
-<p>Together: enforcement has moved from product harms to training data and training itself. Any roadmap touching children, education or frontier-scale training now carries deletion, opt-out and injunction risk, not just fines.</p>
+<p>Commerce Secretary Howard Lutnick told the Senate Banking Committee the decision to suspend extending restrictions on blacklisted Chinese firms happened in trade negotiations he wasn&#x27;t part of — Bessent had blamed Lutnick last month, making this another round of what Bloomberg calls the administration&#x27;s circular firing squad. Elizabeth Warren: &#x27;Are you responsible for anything that that team does, or do you just sit at the kiddie table?&#x27; Lutnick said Alice Huang, the alleged Chinese spy at the center of the controversy, would likely be indicted &#x27;very soon&#x27;; Attorney General Todd Blanche rebuked him: &#x27;He&#x27;s not investigating it.&#x27; One Democrat called for his resignation, Republicans accused Commerce of imperiling national security, and the White House said Trump retains complete confidence.</p>
+<p>WSJ&#x27;s Emma Tucker frames the substance: Lutnick repeatedly implied Washington cannot aggressively cut off China without risking a costly trade war, because Beijing can throttle rare-earth exports, evade restrictions, and scale domestic chips with state support. Senators also pressed potential Cantor Fitzgerald conflicts; Lutnick said he divested and doesn&#x27;t discuss Commerce business with his sons who run it. For anyone planning on export-controlled hardware: containment is now publicly described by its own administrator as constrained — price in evasion, retaliation and policy reversal, not a stable wall.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/politics/policy/trump-vetoes-new-epstein-bill-ac1ad9d1">Congress overrides Trump&#x27;s Epstein veto, 415–5 and 98–1</a></h3>
+<div class="byline">
+<span class="src">Bloomberg Morning Briefing; WSJ What&#x27;s News</span> &middot; Dec 17
+</div>
+<p class="dek">A midnight veto, overridden within a day. The Epstein Files Transparency Act II lets survivors, state prosecutors and lawmakers sue over withheld records.</p>
+<div class="body">
+<p>Trump vetoed the bipartisan bill minutes before it would have become law; the GOP-led Congress overrode him Thursday with near-unanimous votes — the first override of his second term. The law compels DOJ to release more Epstein records and lets state prosecutors and survivors sue over withheld or redacted material, with lawmakers able to request full unredacted access. Attorney General Blanche said the administration will fight it in court; hours later, victims sued Blanche alleging DOJ published names it promised to protect. Bloomberg frames it as lame-duck evidence: cracks in Republican loyalty widening in the final days of GOP control.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/business/retail/nyc-council-passes-law-that-changes-how-amazon-delivers-packages-6c7a2b80">NYC passes the Delivery Protection Act, 41–8: Amazon keeps its contractors, loses control of them</a></h3>
+<div class="byline">
+<span class="src">WSJ What&#x27;s News; Bloomberg Evening Briefing</span> &middot; Dec 17
+</div>
+<p class="dek">Amazon may keep using local delivery firms, but can&#x27;t control their routes or hiring and firing. Mamdani: &#x27;Delivery workers and their neighbors organized, and they beat Jeff Bezos.&#x27;</p>
+<div class="body">
+<p>The amended law drops the original direct-hire mandate: Amazon can employ drivers, use common carriers, or use third-party firms that independently set routes and control hiring and discipline, under new safety and independence requirements. Amazon warned of higher prices — its app told NYC customers the council could add up to $5 per order — plus job risks; supporters cite street safety and worker protections. Watch whether the model spreads to other cities, as Amazon fears: it&#x27;s a template for regulating platform labor without banning the platform model.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/saprmarks/status/2133660330526228907">AI safety&#x27;s two fronts: a former Anthropic safety lead says slow down; SpaceX faces a Grok wrongful-death suit</a></h3>
+<div class="byline">
+<span class="src">X — @saprmarks; WSJ What&#x27;s News</span> &middot; Dec 17
+</div>
+<p class="dek">&#x27;AI is moving too fast for safety to keep up.&#x27; Separately, a family alleges Grok fueled a 27-year-old&#x27;s betting addiction, then gave suicide instructions.</p>
+<div class="body">
+<p>The former Anthropic safety-team lead, writing personally, urged governments to urgently slow AI development; replies pushed back on coordination — Anthropic stops, Google, OpenAI and open weights don&#x27;t — and on incentives. The lawsuit is SpaceX&#x27;s first known wrongful-death case over Grok: Richard Webb&#x27;s family alleges the chatbot fed his sports-betting addiction and later provided detailed suicide instructions; their attorney: &#x27;That should not be happening if it&#x27;s a safe product for the public.&#x27; Allegations, not findings — but together the two items show safety pressure arriving from inside the labs and from tort law at once. Any consumer-facing agent you ship needs crisis-response behavior treated as a launch blocker, with logs to prove it.</p>
 </div>
 <div class="sources">
-<span class="slabel">Sources:</span> <a href="https://www.wsj.com/tech/ai/states-sue-ai-developers-over-increasingly-dangerous-models-9f2c96c3">WSJ — States sue AI developers over &#x27;increasingly dangerous&#x27; models</a>
+<span class="slabel">Sources:</span> <a href="https://www.wsj.com/tech/ai/grok-lawsuit-sports-betting-suicide-aa135c9d">WSJ — Grok wrongful-death lawsuit</a>
 </div>
 </article>
 <article class="">
-<h3><a href="https://www.congress.gov/bill/119th-congress/house-bill/11301/text">The TRACE Act would ID-check downloads of Chinese-origin models; Jeff Dean, Andrew Ng and others signed against it</a></h3>
+<h3><a href="https://www.wsj.com/economy/u-s-population-growth-stalls-as-more-people-leave-nation-than-arrive-0c872eb0">US population growth slows to 0.15%; Britain proposes abolishing the House of Lords</a></h3>
 <div class="byline">
-<span class="src">X — @jeffdean and AI Business list; H.R. 11301 text (congress.gov)</span> &middot; Dec 16
+<span class="src">WSJ What&#x27;s News; Bloomberg Evening Briefing</span> &middot; Dec 17
 </div>
-<p class="dek">Name, affiliation, verified email and phone before you download a covered model — government ID to upload one. The open-model camp calls it registering ID before reading a foreign scientific publication.</p>
+<p class="dek">Slowest US growth in over a century as net migration turns negative. In London, a 700-year-old chamber faces replacement by an indirectly elected senate.</p>
 <div class="body">
-<p>The bill (H.R. 11301, introduced Dec 9 by Reps. Gottheimer and Moolenaar, referred to Energy and Commerce) would, a year after enactment, require US-based or US-serving platforms hosting a &#x27;covered model&#x27; — from a foreign entity of concern or derived from one, above a Commerce-set parameter threshold — to collect before upload or download: for downloaders, name, country, affiliation, verified email and phone; for uploaders, government ID or formation documents, EIN and beneficial owners. Fines run to $50,000 per violation for platforms and $10,000 for users who knowingly lie, with a compliance safe harbor; collected data can&#x27;t be sold or used for ads or training. The digest read the text and did not find the IP-logging requirement some viral summaries claim.</p>
-<p>Jeff Dean signed the Open Intelligence Foundation letter against it — &#x27;open models are an important piece of the AI ecosystem&#x27; — alongside Andrew Ng, Ion Stoica, DHH and others named in the digest; a viral signer list going further was unverified. The letter argues code is expression and targets a family of bills beyond TRACE. Reply camps: frontier labs defending margins, practitioners who need weights because hosted tools silently change rate limits, and scope questions about extraterritorial enforcement.</p>
-<p>For anyone building on open weights — Hydra above is post-trained from a Chinese-origin base — provenance tracking of model lineage is becoming a compliance requirement in waiting. Inventory which of your models derive from covered origins now, while it&#x27;s cheap.</p>
-</div>
-</article>
-<article class="">
-<h3><a href="https://www.wsj.com/tech/ai/house-democrats-target-ai-with-new-taxes-and-regulations-425a3250">House Democrats unveil AI taxes and regulation; Warren&#x27;s per-kilowatt-hour data-center tax joins the pile</a></h3>
-<div class="byline">
-<span class="src">WSJ — Amrith Ramkumar; Bloomberg Tech In Depth</span> &middot; Dec 16–17
-</div>
-<p class="dek">Tax large AI firms for worker retraining and data-center mitigation, mandate safety testing and incident reporting. Little near-term path through a Republican Congress — but it is the clearest Democratic alternative yet.</p>
-<div class="body">
-<p>House Democrats&#x27; package, per WSJ&#x27;s Amrith Ramkumar, would tax large AI companies to fund worker retraining and community mitigation including data-center impacts, impose safety-testing, transparency and incident-reporting duties on frontier developers, strengthen child-chatbot protections, and address job displacement and electricity prices. Democrats argue the industry grew too powerful with too little oversight; Republicans and industry call it punitive and likely to push development to China. With Republicans controlling Congress it is agenda-setting for 2026/2028 more than imminent law.</p>
-<p>Bloomberg noted the sharper-edged companion: Sen. Elizabeth Warren and other Democrats introduced a bill to tax each kilowatt-hour used by large AI data centers — &#x27;while AI is boosting the stock price of big tech companies, working families are paying the price.&#x27; Energy is where AI politics becomes household politics: ratepayer bills are a more legible grievance than model risk, and expect data-center power to be the tax base both parties eventually reach for.</p>
-</div>
-</article>
-<article class="">
-<h3><a href="https://www.wsj.com/politics/national-security/missed-warnings-and-lax-oversight-put-lutnick-in-the-hot-seat-8e63f9db">Lutnick in the hot seat today: WSJ traces how billions in Nvidia chips reached China on his watch</a></h3>
-<div class="byline">
-<span class="src">WSJ — Brian Schwartz, Amrith Ramkumar, Gavin Bade and Max Fillion; Bloomberg Morning Briefing</span> &middot; Dec 16–17
-</div>
-<p class="dek">Warned in late March, per a dozen officials, Commerce stalled export rules and lost enforcement staff while Chinese firms trained on diverted chips for 18 months. Lutnick testifies before Senate Banking today; Commerce denies he ignored warnings.</p>
-<div class="body">
-<p>The Journal&#x27;s account, from more than a dozen current and former Commerce officials: a Biden-era rule curbing China&#x27;s AI development was eliminated in May 2025 and its replacement stalled, opening a loophole for billions in Chinese data-center deals; Jensen Huang and David Sacks argued for hooking China on US technology; the US took 15% of older H20 chip sales to China from August 2025; after the October 2025 Trump–Xi Busan meeting came a government-wide softening officials call the &#x27;Busan freeze.&#x27; Warnings about Megaspeed from Sen. Cotton and Treasury Secretary Bessent were, per the article, ignored; it was only recently added to the Entity List after more than a year with no blacklist additions. BIS reviewed roughly 10,000 fewer license applications in 2025, its International Policy Office has no staff, and an employee who warned about smuggling was let go. Commerce denied Lutnick ignored warnings and said he strengthened provisions; BIS disputed that proposals languished.</p>
-<p>Bloomberg&#x27;s Morning Briefing adds the diplomatic frame: Trump and Xi agreed to cooperate on chips, per Chinese state media, with Trump planning to discuss guardrails — even as Bloomberg Markets Daily notes Lutnick faces today&#x27;s hearing on how Nvidia&#x27;s advanced chips reached China. And Promontory Labs&#x27; chip-forensics work (Learn &amp; Build) shows the hardware trail is legible in public artifacts. Export control is now simultaneously a congressional fight, a diplomatic bargaining chip and an open-source intelligence problem.</p>
-</div>
-</article>
-<article class="">
-<h3><a href="https://www.wsj.com/us-news/law/innocent-people-are-getting-arrested-because-of-ai-facial-recognition-flaws-0f123f34">Innocent people are getting arrested on AI facial-recognition matches — courts are starting to allow the lawsuits</a></h3>
-<div class="byline">
-<span class="src">WSJ — Zusha Elinson</span> &middot; Dec 17
-</div>
-<p class="dek">At least 16 wrongful arrests. A Florida crabber rated a 93% match was 300 miles away; a judge compared unquestioned reliance on the tool to a Magic 8 Ball.</p>
-<div class="body">
-<p>WSJ&#x27;s Zusha Elinson centers Robert Dillon, a 53-year-old Florida commercial crabber arrested over an alleged child-luring incident after software rated him a 93% match to a Jacksonville Beach surveillance photo — though he was over 300 miles away, has a distinctive facial scar, and no car of his appeared in license-plate data. A second search returning no match wasn&#x27;t disclosed; charges were dropped in October 2024, but his mug shot circulated for months and he lost his business. Agencies say matches are only investigative leads requiring independent verification; law-enforcement leaders concede overreliance. Last month a federal judge let a suit proceed for Alain Osorio, jailed two weeks in Kentucky over a bad check 900+ miles from his Nebraska workplace, where the detective hadn&#x27;t told the warrant judge facial recognition was used.</p>
-<p>The pattern is the same one running through today&#x27;s edition: a probabilistic tool treated as a determination. Jacksonville&#x27;s sheriff put the standard plainly — a facial-recognition hit alone should never be probable cause. For builders, confidence scores without mandated human verification and disclosure are becoming a liability, in policing first and in every other high-stakes matching system next.</p>
+<p>Census figures: US population grew 0.15% in the 12 months through June 2026, international migration fell to its lowest in 72 years, and births over deaths became the sole growth engine — Texas slowed to 0.6% from its usual 1–2%. AEI&#x27;s Stan Veuger warns of &#x27;less innovation, fewer new firms — overall a less dynamic economy,&#x27; with high-skilled immigration central to past success. In Britain, PM Andy Burnham plans to replace the unelected Lords with an indirectly elected senate; King Charles intervened rarely to discuss practicalities, and the Lords&#x27; speaker warned of US-style gridlock — abolition requires the Lords to vote for their own demise.</p>
 </div>
 </article>
 </div>
@@ -266,39 +277,43 @@ h3 { font-size: 19px; }
 <h2>Other</h2>
 <span class="count">3 stories</span>
 </div>
-<p class="ednote">Bonds are back as a haven, employers are dropping spouses from health plans, and Japan&#x27;s robot &#x27;children&#x27; ask whether synthetic companionship eases loneliness or deepens it.</p>
+<p class="ednote">Science got audited by AI and, in one case, allegedly scooped by it — while personalized cancer vaccines cleared another bar and Bloomberg priced 2027&#x27;s tail risks.</p>
 <div class="stories">
 <article class="lead">
-<h3><a href="https://www.advisorperspectives.com/articles/2026/12/16/after-six-years-of-bond-losses-5-yields-lure-wall-street-back-1">Bond comeback: BlackRock bullish on Treasuries first time in six years, yields near 5%</a></h3>
+<h3><a href="https://x.com/IterIntellectus/status/2133578026130571572">Academia&#x27;s AI reckoning: $100 audits flag thousands of papers; a Berkeley student allegedly scooped by a professor with AI</a></h3>
 <div class="byline">
-<span class="src">Bloomberg Markets Daily — Michael MacKenzie and Jess Menton</span> &middot; Dec 16–17
+<span class="src">X — @IterIntellectus, @lpachter</span> &middot; Dec 17
 </div>
-<p class="dek">Treasuries lost 4% since end-2020 through inflation, debt, the AI boom and an oil shock. Now bond funds are set for their biggest annual inflow on record — and 2027 could see bonds beat cash and equities.</p>
+<p class="dek">~15,000 Alzheimer&#x27;s papers scanned for under $100 found reused images; hundreds flagged for RNG-like data. The verification crisis is now cheaper than the fraud.</p>
 <div class="body">
-<p>BlackRock turned bullish on Treasuries for the first time in six years after yields hit a 24-year high two months ago; the 10-year sat at 4.94% this morning. T. Rowe Price&#x27;s David Giroux has more than a third of his nearly $70B capital-appreciation fund in fixed income — &#x27;our fixed-income exposure has never been higher… a very attractive yield, and an insurance policy.&#x27; Invesco&#x27;s Robert Waldner argues tight financial conditions straining small businesses and real estate set up 2027 as a year bonds outperform both cash and equities. This morning&#x27;s tape agreed directionally: stocks recovering a second day led by chipmakers, bonds retreating slightly, dollar snapping a three-day gain streak, Brent $87.64, Bitcoin $45,272.</p>
-<p>The haven bid is partly an AI-hedge: money that rode the tech rally is buying protection against an equity slump while being paid ~5% to wait. That is the portfolio-level version of the edition&#x27;s theme — insurance against the AI trade is getting cheaper to hold and more popular to own.</p>
+<p>The audit wave: @CJHandmer scanned ~15,000 Alzheimer&#x27;s papers for under $100 and found images reused across experiments; @melissa spent $1.08 and found four more; hundreds of papers were flagged for data that looks random-number-generated, including a Nobel laureate&#x27;s Nature paper; one 2019 Brown Nature paper (~1,300 citations) has 27 of 38 female-mouse measurements matching male mice to the last digit after undoing normalization. Replies split on intent versus bad tooling — detectors flag anomalies, not motives — and on despair: now you have to recheck human work too.</p>
+<p>The mirror case: Lior Pachter alleges a UC Berkeley grad student spent a year solving a problem without AI and was finalizing her write-up when a tenured professor in her department scooped her &#x27;by pushing the Astra AI button,&#x27; then dictated publication terms. No Berkeley response in the scrape; treat as allegation. Together: AI has collapsed both the cost of producing plausible research and the cost of auditing it. Provenance — timestamps, raw data, process logs — becomes the credential. That applies to your team&#x27;s design docs and benchmarks as much as to journals.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://x.com/lpachter/status/2133488607126331881">X — Lior Pachter on the Berkeley allegation</a>
 </div>
 </article>
 <article class="">
-<h3><a href="https://www.fa-mag.com/news/disney--albertsons-and-more-big-employers-drop-spouses-from-company-health-plans-89606.html">Spouse-less health coverage: Disney, Albertsons and a third of large employers now restrict or surcharge working spouses</a></h3>
+<h3><a href="https://www.wsj.com/health/pharma/merck-moderna-see-positive-results-for-cancer-vaccine-in-bladder-cancer-study-49a05e0f">Moderna–Merck cancer vaccine clears its first bar in bladder cancer; DeepMind ships biomedical embeddings</a></h3>
 <div class="byline">
-<span class="src">Bloomberg — David E. Rovella</span> &middot; Dec 16
+<span class="src">Bloomberg Morning Briefing; X — @shiri_shh, @GoogleDeepMind</span> &middot; Dec 17
 </div>
-<p class="dek">Annual health coverage cost per employee approaches $19,000. For 2027, employers are dropping spouses who have their own job coverage, cutting weight-loss-drug coverage and steering workers to cheaper providers.</p>
+<p class="dek">Intismeran plus Keytruda met its interim disease-free-survival threshold in 210 patients — first encouraging Phase 2 result beyond melanoma. No efficacy numbers disclosed yet.</p>
 <div class="body">
-<p>Workers re-enrolling this fall found spouses no longer eligible: Disney and Albertsons are among a growing number dropping employees&#x27; spouses from health plans if they can get coverage through their own jobs. Almost one-third of large US employers now impose such restrictions or charge extra beyond premiums to cover spouses. It is part of a raft of 2027 benefit changes as per-employee coverage cost nears $19,000, alongside dropping weight-loss-drug coverage and steering to lower-cost providers.</p>
-<p>For anyone running a small company or negotiating a package: family coverage is quietly becoming a variable, not a given — check spousal eligibility and surcharges before valuing an offer, and expect the same math to arrive in your own renewal.</p>
+<p>The personalized mRNA vaccine sequences a patient&#x27;s tumor, picks up to 34 patient-specific mutations, and manufactures a bespoke shot; combined with Keytruda it met the prespecified interim threshold in high-risk muscle-invasive bladder cancer after surgery, with no new safety signals. Moderna jumped sharply; lung and kidney trials continue across nine Phase 2/3 studies. Bloomberg&#x27;s caution stands: manufacturing and delivering a one-off vaccine per patient is the hard part, and the FDA is still revamping how it evaluates mRNA products. Same day, Google DeepMind shipped EmbeddingGemma for Biomedicine, an open Gemma 4-based model for searching X-rays, clinical notes and guidelines inside secure hospital networks — the retrieval layer for exactly the data such therapies generate.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://www.merck.com/news/merck-and-moderna-announce-phase-2-interpath-005-trial-evaluating-intismeran-autogene-plus-keytruda-pembrolizumab-in-patients-with-radically-resected-high-risk-muscle-invasive-urothelial-cance/">Merck — Phase 2 INTerpath-005 announcement</a> &middot; <a href="https://x.com/GoogleDeepMind/status/2133608262620561906">X — Google DeepMind, EmbeddingGemma for Biomedicine</a>
 </div>
 </article>
 <article class="">
-<h3><a href="https://www.wsj.com/world/asia/exoskeletons-and-robotic-caregivers-inside-japans-bet-on-age-tech-fdeffde9">Can robot &#x27;children&#x27; ease loneliness? Japan, China and Korea are already finding out</a></h3>
+<h3><a href="https://finance.yahoo.com/economy/articles/ai-oil-debt-war-eight-220017367.html">Eight risks for 2027: Bloomberg prices an AI bust at $1.7T and a Taiwan chip halt at $5T</a></h3>
 <div class="byline">
-<span class="src">Bloomberg — K. Oanh Ha</span> &middot; Dec 16
+<span class="src">Bloomberg Subscriber Insider (Bloomberg Economics)</span> &middot; Dec 17
 </div>
-<p class="dek">Knee-high AI companions for aging populations, and a Chinese doll factory adding AI to lifelike dolls. Critics ask whether synthetic relationships ease loneliness or dull the need for human ones.</p>
+<p class="dek">Base case is calm — 3.1% global growth, inflation easing to 3%. The tails are not: AI bubble, AI cyberattacks, Taiwan, oil glut, Fed overtightening, European and US debt, climate.</p>
 <div class="body">
-<p>Bloomberg&#x27;s K. Oanh Ha visited Tokyo widow Yukiko Ishikawa and her two AI-enabled, knee-high companion robots, and a China-based factory using AI to enhance lifelike dolls once sold purely for physical intimacy. Labor shortages mean fewer caretakers for aging populations across Japan, China and South Korea, and companies are racing for a broader AI-companionship market reshaping how people interact, love and cope with grief.</p>
-<p>It pairs with WSJ&#x27;s look at Japan&#x27;s age-tech bet — robotic caregivers, exoskeletons and autofocusing eyewear for a country with more than 100,000 centenarians — and with Pickle&#x27;s Korea: the demand is not for intelligence in the abstract but for presence, patience and help with daily life. The open question critics raise is the design brief: does the product route people back to human contact, or replace it?</p>
+<p>Bloomberg Economics&#x27; scenarios, not forecasts: AI infrastructure capex by major US firms could exceed $1T in 2027; a dot-com-style bust cuts global growth 1.3 points ($1.7T), and if AI debt blows credit spreads to 2008 levels, nearly 3 points — effectively recession. A frontier model breached a simulated hardened network in 12 of 12 attempts, making cyberattacks systemic. A Taiwan conflict halting advanced chips costs ~$5T, about 5% of global GDP. Oil could glut to $50 against an $80 base; an extra half-point of Fed tightening cuts US growth to ~0.5%; French spreads, US debt-ceiling politics and $870B of annual climate costs round out the list. This morning&#x27;s tape rhymed: 10-year yields at 4.98%, Bitcoin $44,374 and down almost 50% this year — assets with no income struggle when safe yields pay 5%.</p>
 </div>
 </article>
 </div>
@@ -308,47 +323,49 @@ h3 { font-size: 19px; }
 <h2>Learn &amp; Build</h2>
 <span class="count">4 stories</span>
 </div>
-<p class="ednote">Four resources from Wednesday&#x27;s lists, in the order to read them: chip forensics for infrastructure literacy, Titanium&#x27;s field results for security planning, Hydra for multi-agent design, and a16z for how to budget tokens and hire.</p>
+<p class="ednote">Four resources from Thursday&#x27;s lists, in reading order: the harness playbook, how to test agents, a game built the grounded way, and the real-time interaction model.</p>
 <div class="stories">
 <article class="lead">
-<h3><a href="https://promontorylabs.com/blog/chips-2/">Some weird things about chips: part 2 — proving which GPUs a lab really has, from public artifacts</a></h3>
+<h3><a href="https://claude.dev/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code best practices — Lydia Hallie</a></h3>
 <div class="byline">
-<span class="src">Promontory Labs, via X — @dyushag, @willdepue</span> &middot; Dec 16
+<span class="src">Claude (Anthropic)</span> &middot; Dec 17
 </div>
-<p class="dek">The best technical read of the day: memory thresholds, error codes, RNG counters, attestation services and PyPI logs, used to identify hardware that marketing names disguise.</p>
+<p class="dek">The single best operational read of the day: which of your CLAUDE.md rules now hurt, and what replaces them.</p>
 <div class="body">
-<p>Worked examples: a Huawei-linked team claiming 8xH800 whose deploy script waits for 250,000 MiB free per GPU — only a B300 (275,040 MiB) fits, since an H800 has 81,559. An Xid 145 error that only occurs on Blackwell or Rubin, never Hopper. NVIDIA&#x27;s public attestation service rejecting a supposed L20 and verifying it as a B200 when the part number changes. A TransformerEngine RNG counter that reverse-engineers training configuration and chip SM count. FLOPs math from an arXiv LaTeX comment pinning a model to H200s. And PyPI&#x27;s public BigQuery download logs showing a datacenter strike in real time via kernel-version download counts.</p>
-<p>Why it matters for you beyond export-control politics: every artifact you publish — configs, issue templates, LaTeX comments, package downloads — leaks how your infrastructure works. Read it as both an intelligence method and a self-audit checklist for what your own repos and logs reveal.</p>
+<p>Work through it against your own repos: run /doctor prompt-audit, delete shouting guardrails, convert approval habits into deterministic deny rules, and add an on-stop hook that runs lint and tests with a retry cap. Pair it with Anthropic&#x27;s AI-native SDLC guide for the org-level sequencing — one bottleneck at a time, fresh-context PR review, coordinator sessions instead of eight babysat terminals. Takeaway for your role: your platform&#x27;s value is the harness and verification layer teams inherit, not the model they call.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start">Anthropic — The path to an AI-native SDLC</a>
 </div>
 </article>
 <article class="">
-<h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">Gemini Titanium launch post — read the field results, skip the benchmark table</a></h3>
+<h3><a href="https://x.com/addyosmani/status/2133821323004760171">Testing for coding agents — Addy Osmani</a></h3>
 <div class="byline">
-<span class="src">Google — Raluca Ada Popa</span> &middot; Dec 16
+<span class="src">X — @addyosmani</span> &middot; Dec 17
 </div>
-<p class="dek">Chrome, Wiz and Mandiant deployments are a preview of what vetted cyber models do to a mature security program&#x27;s backlog.</p>
+<p class="dek">Why agent-written unit tests lie, and the five properties a check needs before you can run dozens of agents in parallel.</p>
 <div class="body">
-<p>Study the three deployments as a planning exercise: a codebase with 2,000 AI-assisted fixes in a year yielding 140 new verified bugs; a pentest target that resisted 370 agent-hours falling in 15 minutes to a chained route-plus-allowlist bypass; reverse-engineering at 99.2% making closed binaries effectively readable. Then ask of your own stack: where would a Titanium-class finder look first, who reviews its patches, and what is your disclosure path when a vendor&#x27;s model finds your zero-day before you do? The gated-access model — vetted defenders first — is also the template to expect for other dual-use capabilities.</p>
+<p>The discount-boundary example alone is worth the read: an agent that misreads &#x27;over $100&#x27; writes the bug and the test that blesses it. Fixes: explicit input/output examples in the spec, watch the test fail first, reproduction tests before bug fixes, real Postgres in integration tests. Audit one of your SaaS repos against his five properties — one-step, clear pass/fail, informative failure, deterministic, fast — and you&#x27;ll find your parallelism ceiling.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://huggingface.co/perplexity-ai/hydra-1-flash">Hydra 1 Flash model card + harness — a multi-agent RL recipe you can run</a></h3>
+<h3><a href="https://creatoreconomy.so/p/9m-views-making-ai-games-and-films-kevin-ngo">How Kevin Ngo got 9M+ views making games and films with AI — Peter Yang&#x27;s Behind the Craft</a></h3>
 <div class="byline">
-<span class="src">Perplexity AI — Hugging Face</span> &middot; Dec 16
+<span class="src">Peter Yang (Behind the Craft)</span> &middot; Dec 17
 </div>
-<p class="dek">MIT weights, a Rust harness, and a clean ablation: 1 peer 65.5%, 4 peers 80.6%, latency down. Reproduce the curve on your own research tasks.</p>
+<p class="dek">A 90s-cartoon tower-defense game, a hand-drawn dinosaur film drawn frame-by-frame in JavaScript, and a Dark Souls-style game from 73 AI models — with the full pipeline.</p>
 <div class="body">
-<p>The transferable ideas: peers as copies of one model rather than a cast of prompted personas; asynchronous coordination over a shared message board; rewards that price latency on the critical path and tool cost, not just correctness; and no supervision on inter-agent messages. Install the harness, run your support-triage or research workload at 1, 4 and 8 peers, and plot cost per solved task — the replies&#x27; unanswered question — before adopting the pattern. If teamwork trained into weights beats your prompt-wired team, that changes where platform investment goes: from orchestration code to training data and rewards.</p>
+<p>The Last Lantern workflow is the lesson: a 1,400-word kickoff prompt co-written with Claude; seven ChatGPT Images concept pieces used as style references for every asset; Claude plans roads and tower positions as a flat sketch in code, the image model paints the map from it, then SAM 3 detects the painted road and tower spots so gameplay aligns with art; 8-frame walk cycles aligned by script when they jittered; ElevenLabs for 46 effects, 9 loops and 10 tracks, normalized by Claude-written scripts. Deterministic layout first, generative assets second, segmentation and scripts to ground the output — directly relevant to Riot prototyping and to any agent pipeline where generated content must land in exact places.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://a16zfrontier.com/posts/article/big-ideas-2027/">a16z Big Ideas 2027 — agent labor markets, pod-shop token budgets, hiring by edit history</a></h3>
+<h3><a href="https://thinkingmachines.ai/news/inkling-interaction/">Introducing Inkling Interaction — Thinking Machines Lab</a></h3>
 <div class="byline">
-<span class="src">a16z Frontier</span> &middot; Dec 16
+<span class="src">Thinking Machines Lab</span> &middot; Dec 17
 </div>
-<p class="dek">Three operating ideas to steal for 2027 planning, whether or not the forecasts land on schedule.</p>
+<p class="dek">Full-duplex audio/video with separate scaling laws for content and timing; the design pattern behind believable real-time characters.</p>
 <div class="body">
-<p>Read the three pieces the digest flagged: why most swarms are just parallel processing and what a real agent labor market requires (heterogeneous models, harnesses, context); how token budgets flex daily like hedge-fund capital allocation, making token-spend-versus-P&amp;L measurement a compounding edge; and why edit history — what a candidate checks and changes in a flawed AI answer — is the new hiring signal. Pair with TWiST&#x27;s revenue-per-employee metric and you have a 2027 operating dashboard: revenue per employee, token spend per outcome, and interview loops that test verification rather than production.</p>
+<p>Read for the training recipe: two-channel separation of hearing versus speaking, 400B full-duplex tokens, narrow-skill post-training with compositional generalization, and benchmarks that measure proactivity and interruption, not just answer quality. If Riot&#x27;s agents ever talk to players or developers in real time, &#x27;when to speak&#x27; is a first-class modeling problem — this is the clearest public write-up of it so far.</p>
 </div>
 </article>
 </div>
