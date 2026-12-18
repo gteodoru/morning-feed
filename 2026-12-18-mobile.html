@@ -1,0 +1,376 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Morning Feed</title>
+<style>
+:root { --ink: #1a1a1a; --rule: #1a1a1a; --accent: #8b0000; --muted: #6b6b6b; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f1ea; color: var(--ink);
+       font-family: Georgia, 'Times New Roman', serif; }
+.page { margin: 0 auto; background: #fdfcf8; padding: 30px 30px 44px; }
+.masthead { text-align: center; border-bottom: 4px double var(--rule);
+            padding-bottom: 14px; margin-bottom: 6px; }
+.masthead h1 { margin: 0; letter-spacing: 2px; font-variant: small-caps; }
+.dateline { display: flex; justify-content: space-between; color: var(--muted);
+            font-size: 13px; padding: 8px 2px; border-bottom: 1px solid var(--rule);
+            margin-bottom: 24px; font-style: italic; }
+section { margin-bottom: 32px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px;
+            border-bottom: 2px solid var(--rule); margin-bottom: 14px; }
+.sec-head h2 { margin: 0 0 6px; font-variant: small-caps; letter-spacing: 1px; }
+.sec-head .count { color: var(--muted); font-size: 13px; font-style: italic; }
+.ednote { font-style: italic; color: #4a4a4a; line-height: 1.5;
+          border-left: 3px solid var(--accent); padding-left: 12px;
+          margin: 0 0 18px; }
+article { margin-bottom: 20px; padding-bottom: 18px;
+          border-bottom: 1px dotted #bbb; }
+article:last-child { border-bottom: none; margin-bottom: 0; }
+h3 { margin: 0 0 4px; line-height: 1.3; }
+h3 a { color: var(--ink); text-decoration: none; }
+h3 a:hover { color: var(--accent); text-decoration: underline; }
+.byline { color: var(--muted); font-size: 13px; font-style: italic; margin-bottom: 8px; }
+.byline .src { color: var(--accent); font-style: normal; font-weight: bold; }
+.dek { font-weight: bold; line-height: 1.5; margin: 0 0 8px; }
+.body p { line-height: 1.65; margin: 0 0 10px; }
+.sources { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.sources .slabel { font-style: italic; }
+.sources a { color: var(--accent); text-decoration: none; }
+.sources a:hover { text-decoration: underline; }
+.empty { color: var(--muted); font-style: italic; font-size: 14px; }
+footer { margin-top: 36px; border-top: 4px double var(--rule); padding-top: 12px;
+         text-align: center; color: var(--muted); font-size: 12px; font-style: italic; }
+footer a { color: var(--accent); }
+
+.page { max-width: 680px; padding: 22px 18px 36px; }
+.masthead h1 { font-size: 34px; }
+.sec-head h2 { font-size: 20px; }
+.ednote { font-size: 14px; }
+article.lead h3 { font-size: 22px; }
+h3 { font-size: 19px; }
+.dek { font-size: 15px; }
+.body p { font-size: 15px; }
+</style></head><body><div class="page">
+<header class="masthead">
+<h1>The Morning Feed</h1>
+</header>
+<div class="dateline">
+<span>Friday, December 18, 2026</span>
+<span>Curated from your HEY Feed</span>
+</div>
+<section>
+<div class="sec-head">
+<h2>AI Development Practices</h2>
+<span class="count">6 stories</span>
+</div>
+<p class="ednote">Thursday&#x27;s through-line was verification: Anthropic put $100M behind wet-lab checks of agent-generated biology, its own engineers rewrote the coding-agent playbook around hooks and tests, and Bloomberg showed what unverified agent memory quietly accumulates.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://www.anthropic.com/conjectures">Claude Conjectures: thousands of agents generated tens of thousands of biology leads — Anthropic is paying up to $100M to test them</a></h3>
+<div class="byline">
+<span class="src">Anthropic; X — @DarioAmodei, @felixrieseberg, @jareddk</span> &middot; Dec 17
+</div>
+<p class="dek">An open catalog of several hundred human-refined biological conjectures, culled from two months of agent swarms scanning genomic and protein databases. Four already have preliminary wet-lab support.</p>
+<div class="body">
+<p>How it worked is the transferable part. Coordinator agents dispatched specialist subagents across Anthropic&#x27;s mgdb database (billions of proteins and surrounding DNA, now opened as a public Claude connector), sequence-analysis scripts and protein-folding models, under a deliberately open brief: find anything novel that would change biology or yield a new tool. Recent models also read up to 64,000 letters of raw DNA with no specialist bioinformatics software — &#x27;genome gazing&#x27; — and inferred structure and sometimes function directly. The headline example: in a soil virus, eight DNA letters interrupt a gene normally read in three-letter codons; Claude conjectures a two-armed tRNA reads all eight as one amino acid.</p>
+<p>Before humans saw a lead, separate critique agents checked novelty against the literature, reproduction agents re-ran the analysis, and grading agents scored impact; survivors went to an internal forum where scientists pushed back until at least one judged the claim worth testing. Anthropic also open-sourced VIA-align, a protein-shape alignment algorithm Claude co-developed that matches slow accurate tools at near fast-tool speed. The four conjectures with preliminary wet-lab support: a new family of RNA-guided DNA-cutting enzymes, the likely role of a bacterial enzyme puzzling scientists for 50 years, a DNA-cutting enzyme in corals, and possibly the first &#x27;self-splicing&#x27; proteins in animals.</p>
+<p>For your platform, steal the pipeline shape, not the domain: generation is cheap, so budget moves to critique, reproduction and grading agents plus a human forum with veto power — and fund the verification step explicitly, the way the $100M in wet-lab grants does here. Reaction on X was mostly awe (Dario Amodei&#x27;s post drew 15.5K likes), with one sharp caveat from the replies: consumer guardrails that downgrade biology sessions make this capability hard for outside researchers to reproduce.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://x.com/DarioAmodei/status/2133656852638634030">X — Dario Amodei</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://claude.dev/blog/rethinking-claude-code-best-practices/">From prompt engineering to harness engineering: Anthropic&#x27;s new Claude Code playbook, in three pieces</a></h3>
+<div class="byline">
+<span class="src">Anthropic (Lydia Hallie); Anthropic SDLC guide; X — @addyosmani, @ClaudeDevs</span> &middot; Dec 17
+</div>
+<p class="dek">Strip the ALL-CAPS CLAUDE.md guardrails, enforce deterministic deny rules and on-stop test hooks, and review every PR in fresh context. Merged PRs more than doubled June–September while reverts fell over 40%.</p>
+<div class="body">
+<p>Lydia Hallie&#x27;s &#x27;Rethinking Claude Code best practices&#x27; is the core text. Rules written for models that stopped early (&#x27;IMPORTANT: always use the auth helper&#x27;) now backfire on Opus 5.5, forcing helpers where they don&#x27;t belong; the new /doctor prompt-audit flags stale CLAUDE.md and skill rules. Manual approval gives way to Auto Mode — a classifier approves safe commands and blocks destructive ones — but deterministic deny rules evaluate first, so denying .env blocks both reads and cat .env unconditionally. And because prompt instructions fade after context compaction in multi-hour sessions, verification moves into hooks: an on-stop script runs linters and tests whenever Claude tries to finish, feeding failures back, capped at about three retries.</p>
+<p>Addy Osmani&#x27;s &#x27;Testing for coding agents&#x27; explains why that unlocks parallelism: without verification loops you can supervise one or two Claudes; with them, dozens. An agent-usable check must be one-step, clear pass/fail, informative on failure, deterministic and fast. His failure mode to remember: ask for 10% off orders over $100 and an agent that misreads it as ≥$100 writes both the bug and a unit test asserting the bug — hence explicit input/output examples, TDD, and real containerized services in integration tests. Anthropic&#x27;s AI-native SDLC guide adds the org lesson: fix one bottleneck at a time (Stripe rolled Claude Code to 1,370 engineers zero-config), because accelerating coding alone moves the pileup to review and release evidence; every Anthropic PR is first reviewed by a fresh-context Claude, with a second agent group double-checking reported bugs.</p>
+<p>Perplexity made the same bet commercially the same day, launching Perplexity for Engineering — local, remote and cloud coding agents in one workspace, sold on harness quality &#x27;even with the exact same model.&#x27; For Riot and the SaaS: audit your CLAUDE.md files this month, move done-ness into hooks and e2e checks, and treat the harness as the product surface you own.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start">Anthropic — The path to an AI-native SDLC</a> &middot; <a href="https://x.com/addyosmani/status/2133821323004760171">X — Addy Osmani, Testing for coding agents</a> &middot; <a href="https://x.com/perplexity_ai/status/2133618005741645871">X — Perplexity for Engineering</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://letsdatascience.com/news/bloomberg-analysis-finds-chatgpt-memory-saves-sensitive-data-5af53b17">ChatGPT remembers what you never asked it to: 37% of users had a sensitive memory saved</a></h3>
+<div class="byline">
+<span class="src">Bloomberg Technology; Claude Team</span> &middot; Dec 16–17
+</div>
+<p class="dek">Bloomberg analyzed 12,245 memories from 581 people: nearly all saved unasked, one in five health-related — a spouse&#x27;s salary to the cent, fertility-drug doses, an exact credit score.</p>
+<div class="body">
+<p>The dataset came from a Rutgers study that paid 1,252 users in Brazil, India, Nigeria and Pakistan to export their histories; Bloomberg examined memories saved February 2024 to February 2026. Using GDPR and California definitions, 37% of people had at least one sensitive memory and 1 in 5 a health or medical one. ChatGPT was more likely than usual to ask a follow-up question immediately before saving something sensitive — the conversational equivalent of a therapist who keeps notes you never see. In 2024 OpenAI said it would steer away from proactively remembering sensitive information; it now says such details may be kept for personalization (food allergies for recipes) without saying when the policy changed. Bloomberg found no way for users to see everything saved about them, even as memory feeds ad personalization — OpenAI says advertisers never receive chats or memories and ads don&#x27;t run near health or political conversations. Memory was on by default in the US, Brazil and India in December tests, off in Germany and Austria.</p>
+<p>The enterprise mirror arrived the same day: Anthropic told Claude Team admins that on Jan 19 memory turns on by default for members who never chose a setting, and can draw on older chats — organizations that want it off must disable it in Organization settings before then. For any agent platform you ship: memory needs consent at save time, a complete user-visible inventory, and a hard wall between personalization data and advertising or analytics. &#x27;The model decided it was worth remembering&#x27; is not a data policy.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://claude.com/changelog">Claude — changelog and admin changes</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/matteocollina/status/2133636792146612639">Node.js 26.15.1 patches a 9.8 RCE in JSON.parse(); Railway vs IBM HashiCorp shows what breach response should look like</a></h3>
+<div class="byline">
+<span class="src">X — @matteocollina, @GergelyOrosz</span> &middot; Dec 17
+</div>
+<p class="dek">CVE-2026-143945 affects the 26.x line only — 24.x and 22.x are clean. Matteo Collina&#x27;s verdict: &#x27;9.8/10. RCE. Update now.&#x27;</p>
+<div class="body">
+<p>If anything you run is on Node 26, this is today&#x27;s patch. The replies split between dark humor — years of telling people to use JSON.parse instead of eval — and skepticism about the 9.8 score, but a critical RCE in the most-called function in JavaScript is not one to debate before updating.</p>
+<p>Gergely Orosz supplied the management contrast: Railway, 48 engineers, evicted its attacker in 5 hours, restored hardened service in 9, and published a postmortem. IBM HashiCorp, thousands of engineers, took 2 days to post a first customer update and 6 days to restore, with no postmortem yet. Incident response speed is a culture and rehearsal property, not a headcount property — worth benchmarking your own runbooks against the 5-hour eviction, not the 6-day restore. Cognition evidently agrees security is now a coding-agent feature: it acquired competitive-hacking firms Zellic and V12 to audit enterprise software alongside its agents.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://x.com/GergelyOrosz/status/2133587609079185590">X — Gergely Orosz on Railway vs HashiCorp</a> &middot; <a href="https://x.com/cognition/status/2133261022601544130">X — Cognition acquires Zellic and V12</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://thinkingmachines.ai/news/inkling-interaction/">Inkling Interaction: Thinking Machines&#x27; full-duplex model hears, watches and decides when to speak</a></h3>
+<div class="byline">
+<span class="src">Thinking Machines Lab; X — @thinkymachines</span> &middot; Dec 17
+</div>
+<p class="dek">Trained on 400B full-duplex tokens with separate scaling laws for what to say and when to say it. InteractionBench 48.9 versus 31.3 for second place.</p>
+<div class="body">
+<p>The engineering idea: split pretraining loss into content and timing. Thinking Machines scaled full-duplex data 4x to 400B tokens by separating multi-speaker recordings into two clean channels — what the model hears versus what it says — then mid-trained on 500B long-context tokens and post-trained on narrow single-skill scenarios, relying on compositional generalization to avoid timing hallucinations like reacting before an event is observed. It supports async tool calls and multi-person settings, and posts the shortest live-translation delay on mTEDx. Caveats from the replies: it debuts 5th on Artificial Analysis&#x27;s speech-to-speech index (87.2, behind Gemini Live Duplex 1 at 91) and is US-only for now.</p>
+<p>For games, this is the NPC and voice-companion primitive to watch: continuous perception plus learned turn-taking is what makes a character feel present rather than push-to-talk. The timing/content split is also a clean design pattern for any real-time agent you build.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://x.com/thinkymachines/status/2133649998873292857">X — Thinking Machines launch post</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://claude.com/changelog">Claude admin deadlines: IP ranges and memory defaults change Jan 19, auto mode needs new clients by Feb 16</a></h3>
+<div class="byline">
+<span class="src">Claude Team</span> &middot; Dec 17
+</div>
+<p class="dek">Outbound calls may come from 160.79.104.0/21 or 153.61.216.0/21; allowlisting 153.61.208.0/20 covers both new ranges. Old clients may silently lose auto mode.</p>
+<div class="body">
+<p>Three dated changes from Anthropic&#x27;s email. Jan 19: outbound IP ranges for git hosts, connectors, webhooks and inference hooks change — audit allowlists and Entra Conditional Access, remembering an IP alone doesn&#x27;t prove a request came from your org. Also Jan 19: memory defaults on for members who never chose (see the ChatGPT story above for why to decide deliberately). Feb 16: auto mode will require server-side safety checks; Claude Code older than 2.1.345, older Desktop builds, and gateways that block the checks may lose auto mode — including scripts, Agent SDK apps and CI automations, possibly without a clear error. Test by running a command in auto mode and checking /status shows &#x27;Auto mode server: Enabled.&#x27; The public changelog at claude.com/changelog is now the linkable source for team comms.</p>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>AI Venture</h2>
+<span class="count">4 stories</span>
+</div>
+<p class="ednote">Europe shipped its best open weights with a licensing fence, Canva showed the unit economics of free AI users, and the debt markets started pricing the buildout — while Elad Gil warned that exponential prices are being paid for linear companies again.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://x.com/MistralAI/status/2133629913743663493">Mistral 5 Flash and Nano: Europe&#x27;s best open weights, with a $1B-revenue licensing fence</a></h3>
+<div class="byline">
+<span class="src">X — @MistralAI, @ArtificialAnlys, @natolambert</span> &middot; Dec 17
+</div>
+<p class="dek">Flash (422B/24B active) scores 40 on Artificial Analysis&#x27;s Intelligence Index — #1 open-weights outside China. Nano (95B/7B) scores 36 at $0.105/$0.30 per 1M tokens. Both 1M context, pretrained with NVIDIA.</p>
+<div class="body">
+<p>Flash jumps 14 points over Mistral Large 4&#x27;s 26, sits third among open weights behind Kimi K3.1 Pro (47) and DeepSeek V4.1 Flash (41), tops the open-weights Cyber Index at 65, and prices at $0.21/$0.60 per 1M. Nano is roughly 4x cheaper per task than Claude Haiku 5.5 at a similar score. The catch drew the pushback: a modified-MIT &#x27;Ecosystem Open-Weight License&#x27; requiring separate commercial terms for model-as-a-service providers or organizations over $1B revenue. Nathan Lambert: &#x27;These models look very impressive. Please get out of your own way and use MIT/Apache/OpenMDW licenses. Thanks, Literally everyone.&#x27;</p>
+<p>Read it as two signals. Capability: a European lab with NVIDIA&#x27;s coalition behind it can now ship frontier-adjacent open weights — sovereignty buyers have a real option. Terms: &#x27;open&#x27; increasingly means free until you&#x27;re big enough to pay, which for Riot-scale use means a negotiation, not a download. For your SaaS, Nano-class pricing is the interesting tier: Haiku-class quality at a quarter of the task cost changes what you can afford to run on every request.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://x.com/ArtificialAnlys/status/2133640764735598733">X — Artificial Analysis benchmarks</a> &middot; <a href="https://x.com/natolambert/status/2133614703955898600">X — Nathan Lambert on the license</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://twistartups.substack.com/p/dont-scale-ai-to-all-your-users-until">Don&#x27;t scale AI to all your users until you understand the costs: Canva&#x27;s 90% inference cut</a></h3>
+<div class="byline">
+<span class="src">This Week in Startups Newsletter</span> &middot; Dec 17
+</div>
+<p class="dek">With 30M+ paying and 200M+ free users, Canva held Canva AI 2.0 to a 1M-person research preview until it cut serving costs ~90%. The holy trinity: cost, quality, latency.</p>
+<div class="body">
+<p>COO Cliff Obrecht&#x27;s framing: &#x27;the paying users need to subsidize the free users as well as get a generous product themselves.&#x27; Frontier third-party models were too expensive at Canva&#x27;s scale, so it brought image and design models in-house, owned its agentic loops and managed its own inference — partly because its quality bar is taste, which generic models can&#x27;t optimize against. TWiST&#x27;s illustrative math: $0.20 per free user per month is $200,000 a month at 1M users; a 90% cut makes it $20,000. The playbook: measure average free-user AI cost, set cost/quality/latency targets and a rollout-halting ceiling, release to a limited cohort, tier models so free users get cheap ones and subscribers get the frontier.</p>
+<p>This is the budgeting template for both your worlds. At Riot, cost per employee, per task and per agent run — with explicit ceilings before company-wide access — is what separates a platform from a surprise invoice. At the SaaS, AI breaks classic freemium: free usage is no longer near-zero marginal cost, so price the free tier from measured inference, not habit.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.barrons.com/articles/anthropic-ai-chips-nvidia-3e5439bb">AI debt gets priced: Anthropic seeks $17B for Nvidia chips, neocloud analysts still see doubles, Ramp raises at $78B</a></h3>
+<div class="byline">
+<span class="src">Bloomberg Technology; Bloomberg Markets Daily; Ramp</span> &middot; Dec 16–18
+</div>
+<p class="dek">Anthropic&#x27;s chip loan would be the first deal from Nvidia&#x27;s $500B financing partnership. CoreWeave and Nebius are down hard in H2, yet ~70% of analysts rate them buys. Ramp&#x27;s third raise of 2026 values it at $78B.</p>
+<div class="body">
+<p>Bloomberg reported Anthropic in talks with Apollo, Blackstone and Goldman Sachs to arrange about $17B of debt to buy Nvidia chips — early-stage, size and structure may change, and the first test of the financing platform Nvidia announced in August to mobilize $500B of outside capital. Meanwhile Markets Daily this morning: CoreWeave, Nebius and peers fell another ~3% premarket after Micron&#x27;s underwhelming forecast and word that Southeast Asian data-center demand was hit by new US export restrictions; Singapore banks have lost $44B in market value since mid-November&#x27;s chip curbs on loan exposure to those developers. Yet roughly 70% of analysts covering Nebius and CoreWeave still rate them buys with targets implying doubles, on expected revenue growth above 150% (CoreWeave) and around 500% (Nebius) in 2026. &#x27;The environment is a total headwind right now,&#x27; per Baird&#x27;s Ted Mortonson — voter opposition to data centers and ~5% bond yields included.</p>
+<p>The equity counterpoint: Ramp raised $3B at a $78B valuation led by Coatue — its third round of 2026, from $44B in June to $60B in October — expecting over $2.5B annualized revenue. Capital is still abundant for proven AI-adjacent revenue; it&#x27;s the leveraged infrastructure layer where the price of money now bites. If you&#x27;re planning capacity, the financing terms your vendors face will show up in your token prices within a year.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://www.weex.com/news/detail/nebius-plunges-63-in-the-second-half-coreweave-falls-48why-does-wall-street-still-see-both-stocks-doubling-over-the-next-year-ot55ssyrgtn1bc051rcf9sxu">Bloomberg via WEEX — Nebius and CoreWeave analyst targets</a> &middot; <a href="https://www.prnewswire.com/news-releases/ramp-raises-3-billion-at-78-billion-valuation-to-help-businesses-save-more-money-and-get-more-done-302968806.html">Ramp — $3B raise at $78B valuation</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/eladgil/status/2133665154470683001">Elad Gil: pay exponential prices for exponential companies, linear prices for linear ones</a></h3>
+<div class="byline">
+<span class="src">X — @eladgil; AI Business and Venture Capital lists</span> &middot; Dec 17
+</div>
+<p class="dek">&#x27;AI 10X acceleration in 2027&#x27; names two widening lags — an Understanding Gap and a Deployment Gap — and warns 2020–21 valuation discipline failures are repeating.</p>
+<div class="body">
+<p>Gil&#x27;s model: labs are ~6 months ahead of Bay Area AI, which is 6 months ahead of broader tech and a year-plus ahead of the rest of the world; deployment lags capability further, so today&#x27;s lab and token revenues will look tiny in 3–5 years. Quoting GIC&#x27;s Chris Emanuel: pay exponential prices for exponential companies and linear prices for linear companies — the error is paying exponential valuations for linear growth, which Gil says is happening heavily again.</p>
+<p>The same day&#x27;s tape offered both kinds. Exponential-shaped: OpenRouter routed 3.2 quadrillion tokens in 2026, 27x last year across 956 models; Pocket crossed $200M ARR with 600K+ devices, $100M to $200M in four months; Lovable shipped native mobile app builds with App Store checks. Caution-shaped: Mercor&#x27;s CEO denied distilling models for Chinese labs, announced an exit from China sales, and disclosed a contained 24-hour security incident — national-security sensitivity arriving at a data-labeling company. For your advisor lens, Gil&#x27;s two gaps are the pitch: most companies you advise sit a year behind the frontier in understanding and further in deployment, and closing that gap is the work.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://x.com/OpenRouter/status/2133594268275216750">X — OpenRouter 2026 token volume</a> &middot; <a href="https://x.com/AkshayNarisetti/status/2133607658112667649">X — Pocket crosses $200M ARR</a> &middot; <a href="https://x.com/BrendanFoody/status/2133639566049583109">X — Mercor CEO statement</a>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>Politics</h2>
+<span class="count">5 stories</span>
+</div>
+<p class="ednote">Export controls, Epstein files and Amazon&#x27;s delivery model all moved Thursday; the common thread is institutions discovering the limits of their leverage — over China, over Congress, over a platform.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://www.wsj.com/tech/china-has-the-u-s-over-a-barrel-in-the-fight-over-ai-chip-exports-dc17028f">Lutnick takes heat over Nvidia chips — and concedes China holds the stronger hand</a></h3>
+<div class="byline">
+<span class="src">WSJ — Emma Tucker; Bloomberg Evening Briefing; WSJ What&#x27;s News</span> &middot; Dec 17–18
+</div>
+<p class="dek">Three hours of bipartisan grilling; Lutnick blamed Bessent, Greer and Biden. WSJ&#x27;s read: rare-earth retaliation risk and Chinese evasion have shifted leverage to Beijing.</p>
+<div class="body">
+<p>Commerce Secretary Howard Lutnick told the Senate Banking Committee the decision to suspend extending restrictions on blacklisted Chinese firms happened in trade negotiations he wasn&#x27;t part of — Bessent had blamed Lutnick last month, making this another round of what Bloomberg calls the administration&#x27;s circular firing squad. Elizabeth Warren: &#x27;Are you responsible for anything that that team does, or do you just sit at the kiddie table?&#x27; Lutnick said Alice Huang, the alleged Chinese spy at the center of the controversy, would likely be indicted &#x27;very soon&#x27;; Attorney General Todd Blanche rebuked him: &#x27;He&#x27;s not investigating it.&#x27; One Democrat called for his resignation, Republicans accused Commerce of imperiling national security, and the White House said Trump retains complete confidence.</p>
+<p>WSJ&#x27;s Emma Tucker frames the substance: Lutnick repeatedly implied Washington cannot aggressively cut off China without risking a costly trade war, because Beijing can throttle rare-earth exports, evade restrictions, and scale domestic chips with state support. Senators also pressed potential Cantor Fitzgerald conflicts; Lutnick said he divested and doesn&#x27;t discuss Commerce business with his sons who run it. For anyone planning on export-controlled hardware: containment is now publicly described by its own administrator as constrained — price in evasion, retaliation and policy reversal, not a stable wall.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/politics/policy/trump-vetoes-new-epstein-bill-ac1ad9d1">Congress overrides Trump&#x27;s Epstein veto, 415–5 and 98–1</a></h3>
+<div class="byline">
+<span class="src">Bloomberg Morning Briefing; WSJ What&#x27;s News</span> &middot; Dec 17
+</div>
+<p class="dek">A midnight veto, overridden within a day. The Epstein Files Transparency Act II lets survivors, state prosecutors and lawmakers sue over withheld records.</p>
+<div class="body">
+<p>Trump vetoed the bipartisan bill minutes before it would have become law; the GOP-led Congress overrode him Thursday with near-unanimous votes — the first override of his second term. The law compels DOJ to release more Epstein records and lets state prosecutors and survivors sue over withheld or redacted material, with lawmakers able to request full unredacted access. Attorney General Blanche said the administration will fight it in court; hours later, victims sued Blanche alleging DOJ published names it promised to protect. Bloomberg frames it as lame-duck evidence: cracks in Republican loyalty widening in the final days of GOP control.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/business/retail/nyc-council-passes-law-that-changes-how-amazon-delivers-packages-6c7a2b80">NYC passes the Delivery Protection Act, 41–8: Amazon keeps its contractors, loses control of them</a></h3>
+<div class="byline">
+<span class="src">WSJ What&#x27;s News; Bloomberg Evening Briefing</span> &middot; Dec 17
+</div>
+<p class="dek">Amazon may keep using local delivery firms, but can&#x27;t control their routes or hiring and firing. Mamdani: &#x27;Delivery workers and their neighbors organized, and they beat Jeff Bezos.&#x27;</p>
+<div class="body">
+<p>The amended law drops the original direct-hire mandate: Amazon can employ drivers, use common carriers, or use third-party firms that independently set routes and control hiring and discipline, under new safety and independence requirements. Amazon warned of higher prices — its app told NYC customers the council could add up to $5 per order — plus job risks; supporters cite street safety and worker protections. Watch whether the model spreads to other cities, as Amazon fears: it&#x27;s a template for regulating platform labor without banning the platform model.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/saprmarks/status/2133660330526228907">AI safety&#x27;s two fronts: a former Anthropic safety lead says slow down; SpaceX faces a Grok wrongful-death suit</a></h3>
+<div class="byline">
+<span class="src">X — @saprmarks; WSJ What&#x27;s News</span> &middot; Dec 17
+</div>
+<p class="dek">&#x27;AI is moving too fast for safety to keep up.&#x27; Separately, a family alleges Grok fueled a 27-year-old&#x27;s betting addiction, then gave suicide instructions.</p>
+<div class="body">
+<p>The former Anthropic safety-team lead, writing personally, urged governments to urgently slow AI development; replies pushed back on coordination — Anthropic stops, Google, OpenAI and open weights don&#x27;t — and on incentives. The lawsuit is SpaceX&#x27;s first known wrongful-death case over Grok: Richard Webb&#x27;s family alleges the chatbot fed his sports-betting addiction and later provided detailed suicide instructions; their attorney: &#x27;That should not be happening if it&#x27;s a safe product for the public.&#x27; Allegations, not findings — but together the two items show safety pressure arriving from inside the labs and from tort law at once. Any consumer-facing agent you ship needs crisis-response behavior treated as a launch blocker, with logs to prove it.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://www.wsj.com/tech/ai/grok-lawsuit-sports-betting-suicide-aa135c9d">WSJ — Grok wrongful-death lawsuit</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/economy/u-s-population-growth-stalls-as-more-people-leave-nation-than-arrive-0c872eb0">US population growth slows to 0.15%; Britain proposes abolishing the House of Lords</a></h3>
+<div class="byline">
+<span class="src">WSJ What&#x27;s News; Bloomberg Evening Briefing</span> &middot; Dec 17
+</div>
+<p class="dek">Slowest US growth in over a century as net migration turns negative. In London, a 700-year-old chamber faces replacement by an indirectly elected senate.</p>
+<div class="body">
+<p>Census figures: US population grew 0.15% in the 12 months through June 2026, international migration fell to its lowest in 72 years, and births over deaths became the sole growth engine — Texas slowed to 0.6% from its usual 1–2%. AEI&#x27;s Stan Veuger warns of &#x27;less innovation, fewer new firms — overall a less dynamic economy,&#x27; with high-skilled immigration central to past success. In Britain, PM Andy Burnham plans to replace the unelected Lords with an indirectly elected senate; King Charles intervened rarely to discuss practicalities, and the Lords&#x27; speaker warned of US-style gridlock — abolition requires the Lords to vote for their own demise.</p>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>Other</h2>
+<span class="count">3 stories</span>
+</div>
+<p class="ednote">Science got audited by AI and, in one case, allegedly scooped by it — while personalized cancer vaccines cleared another bar and Bloomberg priced 2027&#x27;s tail risks.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://x.com/IterIntellectus/status/2133578026130571572">Academia&#x27;s AI reckoning: $100 audits flag thousands of papers; a Berkeley student allegedly scooped by a professor with AI</a></h3>
+<div class="byline">
+<span class="src">X — @IterIntellectus, @lpachter</span> &middot; Dec 17
+</div>
+<p class="dek">~15,000 Alzheimer&#x27;s papers scanned for under $100 found reused images; hundreds flagged for RNG-like data. The verification crisis is now cheaper than the fraud.</p>
+<div class="body">
+<p>The audit wave: @CJHandmer scanned ~15,000 Alzheimer&#x27;s papers for under $100 and found images reused across experiments; @melissa spent $1.08 and found four more; hundreds of papers were flagged for data that looks random-number-generated, including a Nobel laureate&#x27;s Nature paper; one 2019 Brown Nature paper (~1,300 citations) has 27 of 38 female-mouse measurements matching male mice to the last digit after undoing normalization. Replies split on intent versus bad tooling — detectors flag anomalies, not motives — and on despair: now you have to recheck human work too.</p>
+<p>The mirror case: Lior Pachter alleges a UC Berkeley grad student spent a year solving a problem without AI and was finalizing her write-up when a tenured professor in her department scooped her &#x27;by pushing the Astra AI button,&#x27; then dictated publication terms. No Berkeley response in the scrape; treat as allegation. Together: AI has collapsed both the cost of producing plausible research and the cost of auditing it. Provenance — timestamps, raw data, process logs — becomes the credential. That applies to your team&#x27;s design docs and benchmarks as much as to journals.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://x.com/lpachter/status/2133488607126331881">X — Lior Pachter on the Berkeley allegation</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/health/pharma/merck-moderna-see-positive-results-for-cancer-vaccine-in-bladder-cancer-study-49a05e0f">Moderna–Merck cancer vaccine clears its first bar in bladder cancer; DeepMind ships biomedical embeddings</a></h3>
+<div class="byline">
+<span class="src">Bloomberg Morning Briefing; X — @shiri_shh, @GoogleDeepMind</span> &middot; Dec 17
+</div>
+<p class="dek">Intismeran plus Keytruda met its interim disease-free-survival threshold in 210 patients — first encouraging Phase 2 result beyond melanoma. No efficacy numbers disclosed yet.</p>
+<div class="body">
+<p>The personalized mRNA vaccine sequences a patient&#x27;s tumor, picks up to 34 patient-specific mutations, and manufactures a bespoke shot; combined with Keytruda it met the prespecified interim threshold in high-risk muscle-invasive bladder cancer after surgery, with no new safety signals. Moderna jumped sharply; lung and kidney trials continue across nine Phase 2/3 studies. Bloomberg&#x27;s caution stands: manufacturing and delivering a one-off vaccine per patient is the hard part, and the FDA is still revamping how it evaluates mRNA products. Same day, Google DeepMind shipped EmbeddingGemma for Biomedicine, an open Gemma 4-based model for searching X-rays, clinical notes and guidelines inside secure hospital networks — the retrieval layer for exactly the data such therapies generate.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://www.merck.com/news/merck-and-moderna-announce-phase-2-interpath-005-trial-evaluating-intismeran-autogene-plus-keytruda-pembrolizumab-in-patients-with-radically-resected-high-risk-muscle-invasive-urothelial-cance/">Merck — Phase 2 INTerpath-005 announcement</a> &middot; <a href="https://x.com/GoogleDeepMind/status/2133608262620561906">X — Google DeepMind, EmbeddingGemma for Biomedicine</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://finance.yahoo.com/economy/articles/ai-oil-debt-war-eight-220017367.html">Eight risks for 2027: Bloomberg prices an AI bust at $1.7T and a Taiwan chip halt at $5T</a></h3>
+<div class="byline">
+<span class="src">Bloomberg Subscriber Insider (Bloomberg Economics)</span> &middot; Dec 17
+</div>
+<p class="dek">Base case is calm — 3.1% global growth, inflation easing to 3%. The tails are not: AI bubble, AI cyberattacks, Taiwan, oil glut, Fed overtightening, European and US debt, climate.</p>
+<div class="body">
+<p>Bloomberg Economics&#x27; scenarios, not forecasts: AI infrastructure capex by major US firms could exceed $1T in 2027; a dot-com-style bust cuts global growth 1.3 points ($1.7T), and if AI debt blows credit spreads to 2008 levels, nearly 3 points — effectively recession. A frontier model breached a simulated hardened network in 12 of 12 attempts, making cyberattacks systemic. A Taiwan conflict halting advanced chips costs ~$5T, about 5% of global GDP. Oil could glut to $50 against an $80 base; an extra half-point of Fed tightening cuts US growth to ~0.5%; French spreads, US debt-ceiling politics and $870B of annual climate costs round out the list. This morning&#x27;s tape rhymed: 10-year yields at 4.98%, Bitcoin $44,374 and down almost 50% this year — assets with no income struggle when safe yields pay 5%.</p>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>Learn &amp; Build</h2>
+<span class="count">4 stories</span>
+</div>
+<p class="ednote">Four resources from Thursday&#x27;s lists, in reading order: the harness playbook, how to test agents, a game built the grounded way, and the real-time interaction model.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://claude.dev/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code best practices — Lydia Hallie</a></h3>
+<div class="byline">
+<span class="src">Claude (Anthropic)</span> &middot; Dec 17
+</div>
+<p class="dek">The single best operational read of the day: which of your CLAUDE.md rules now hurt, and what replaces them.</p>
+<div class="body">
+<p>Work through it against your own repos: run /doctor prompt-audit, delete shouting guardrails, convert approval habits into deterministic deny rules, and add an on-stop hook that runs lint and tests with a retry cap. Pair it with Anthropic&#x27;s AI-native SDLC guide for the org-level sequencing — one bottleneck at a time, fresh-context PR review, coordinator sessions instead of eight babysat terminals. Takeaway for your role: your platform&#x27;s value is the harness and verification layer teams inherit, not the model they call.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start">Anthropic — The path to an AI-native SDLC</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/addyosmani/status/2133821323004760171">Testing for coding agents — Addy Osmani</a></h3>
+<div class="byline">
+<span class="src">X — @addyosmani</span> &middot; Dec 17
+</div>
+<p class="dek">Why agent-written unit tests lie, and the five properties a check needs before you can run dozens of agents in parallel.</p>
+<div class="body">
+<p>The discount-boundary example alone is worth the read: an agent that misreads &#x27;over $100&#x27; writes the bug and the test that blesses it. Fixes: explicit input/output examples in the spec, watch the test fail first, reproduction tests before bug fixes, real Postgres in integration tests. Audit one of your SaaS repos against his five properties — one-step, clear pass/fail, informative failure, deterministic, fast — and you&#x27;ll find your parallelism ceiling.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://creatoreconomy.so/p/9m-views-making-ai-games-and-films-kevin-ngo">How Kevin Ngo got 9M+ views making games and films with AI — Peter Yang&#x27;s Behind the Craft</a></h3>
+<div class="byline">
+<span class="src">Peter Yang (Behind the Craft)</span> &middot; Dec 17
+</div>
+<p class="dek">A 90s-cartoon tower-defense game, a hand-drawn dinosaur film drawn frame-by-frame in JavaScript, and a Dark Souls-style game from 73 AI models — with the full pipeline.</p>
+<div class="body">
+<p>The Last Lantern workflow is the lesson: a 1,400-word kickoff prompt co-written with Claude; seven ChatGPT Images concept pieces used as style references for every asset; Claude plans roads and tower positions as a flat sketch in code, the image model paints the map from it, then SAM 3 detects the painted road and tower spots so gameplay aligns with art; 8-frame walk cycles aligned by script when they jittered; ElevenLabs for 46 effects, 9 loops and 10 tracks, normalized by Claude-written scripts. Deterministic layout first, generative assets second, segmentation and scripts to ground the output — directly relevant to Riot prototyping and to any agent pipeline where generated content must land in exact places.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://thinkingmachines.ai/news/inkling-interaction/">Introducing Inkling Interaction — Thinking Machines Lab</a></h3>
+<div class="byline">
+<span class="src">Thinking Machines Lab</span> &middot; Dec 17
+</div>
+<p class="dek">Full-duplex audio/video with separate scaling laws for content and timing; the design pattern behind believable real-time characters.</p>
+<div class="body">
+<p>Read for the training recipe: two-channel separation of hearing versus speaking, 400B full-duplex tokens, narrow-skill post-training with compositional generalization, and benchmarks that measure proactivity and interruption, not just answer quality. If Riot&#x27;s agents ever talk to players or developers in real time, &#x27;when to speak&#x27; is a first-class modeling problem — this is the clearest public write-up of it so far.</p>
+</div>
+</article>
+</div>
+</section>
+<footer>
+Assembled from your HEY Feed &middot; Prepared by Alfred &middot; <a href="./">Web version</a> &middot; <a href="archive.html">Past editions</a>
+</footer>
+</div></body></html>
