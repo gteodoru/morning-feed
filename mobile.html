@@ -53,7 +53,7 @@ h3 { font-size: 19px; }
 <h1>The Morning Feed</h1>
 </header>
 <div class="dateline">
-<span>Monday, December 28, 2026</span>
+<span>Tuesday, December 29, 2026</span>
 <span>Curated from your HEY Feed</span>
 </div>
 <section>
@@ -61,88 +61,76 @@ h3 { font-size: 19px; }
 <h2>AI Development Practices</h2>
 <span class="count">5 stories</span>
 </div>
-<p class="ednote">A thin holiday Feed, but your X lists produced the year&#x27;s-end operating manual: scaffolding expires in months, evals and controls outside the model don&#x27;t — and Armin Ronacher explains what agent-only code costs the humans locked out of it.</p>
+<p class="ednote">Trust is today&#x27;s engineering story: a hidden device check in Claude Desktop, and what it forces every team shipping agents to decide about vendor lock-in, transparency, and where the bottleneck moved once code got cheap.</p>
 <div class="stories">
 <article class="lead">
-<h3><a href="https://x.com/i/status/2137398295471509893">The agent bitter lesson: your scaffolding has a 3–6 month half-life, your evals don&#x27;t</a></h3>
+<h3><a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude">Anthropic&#x27;s hidden Claude Desktop fraud check: &#x27;spyware&#x27; to critics, an over-scoped test to Anthropic — data deleted, apology issued</a></h3>
 <div class="byline">
-<span class="src">X — @levie / @nicbstme / @emollick / @martin_casado</span> &middot; Dec 27
+<span class="src">Claude Team email / X — @GergelyOrosz, @addyosmani</span> &middot; Dec 29
 </div>
-<p class="dek">Box&#x27;s Aaron Levie: agent architecture now changes fundamentally every 3–6 months. Invest in what survives model upgrades — evals, acceptance tests, approval rules — and treat prompts and orchestration as disposable.</p>
+<p class="dek">Anthropic tested a device check on some Free, Pro, Max and Ultra accounts Dec 15–27 without telling users. It never ran on Team or Enterprise. The code, Anthropic admits, was broader than the test required. Update Claude Desktop; the collected data is being deleted.</p>
 <div class="body">
-<p>The thread starts with @nicbstme&#x27;s version of the bitter lesson: keep agent engineering insanely simple. Memories are just markdown files, swarms of coding agents coordinate through JSON files for messaging and shared todos, and most of the time all you need is a filesystem and a few primitives. Don&#x27;t spend months on scaffolding when the next model release will make most of it irrelevant.</p>
-<p>Aaron Levie (@levie) generalized it: &#x27;The half-life on the scaffolding you build to make your agents effective is nothing like anything we&#x27;ve seen in tech before.&#x27; Two years ago the work was constraining agents; now dramatically expanding what an agent can do safely is the new project. His prescription is a highly flexible architecture and absolutely no sentimentality around prior design choices.</p>
-<p>The replies sharpened where the durable investment goes. @deepcabinwala: &#x27;The scaffolding expires, the evals do not… Teams that invest in that test suite can swap models and frameworks without fear.&#x27; @timur_erhan added approval rules — who can approve what, which jobs must come back to a person, the list of things it got wrong last time — kept outside the agent. That dovetails with the day&#x27;s evals-as-skill posts: @ShenSeanChen called AI evals &#x27;the new data analytics… a must-have skill for understanding the ROI on your AI spending.&#x27;</p>
-<p>Ethan Mollick supplied the failure mode everyone recognized: asking the model to fix A breaks B, asking it to fix B breaks A. Two hundred replies named it — &#x27;limit cycle,&#x27; &#x27;regression ping-pong,&#x27; &#x27;local success, global regression&#x27; — and converged on the fix: put A and B in one acceptance test that must pass together before touching either, and start from a fresh context, since both failed attempts often sit in the same dirty context window. Martin Casado pushed back on the opposite extreme, &#x27;prompt to binary&#x27;: LLMs will always make mistakes, so use existing, tested, functionally abstracted components — OSes, databases, libraries.</p>
-<p>For Riot&#x27;s platform and your SaaS team alike, this is a budget rule: spend engineering time on evals, acceptance tests, approval rules and audit logs; keep prompts, RAG pipelines and orchestration code deliberately disposable.</p>
+<p>Your Feed carries Anthropic&#x27;s own email this morning, and your X lists carry the backlash — merged, they are one story about how much trust a vendor can spend. Anthropic says the check was meant to catch bulk fake accounts and resale of access to banned or unsupported regions. It collected hashed device identifiers, hardware and OS details, disk-encryption and antivirus status, connection type including VPN/proxy use, time zone and country, whether the machine was remotely accessed or employer-managed, and whether certain device-disguising tools were present. It did not read chats, documents, or anything typed, and Anthropic says it could not control the device. The iOS and Android apps included related code, now turned off.</p>
+<p>The damaging admission is Anthropic&#x27;s own: the code &#x27;was broader than the test required, and could have allowed for access to data that we did not collect.&#x27; Gergely Orosz called the shipped, initially uninspectable binary spyware and uninstalled Claude Desktop; he is running a one-week no-Anthropic experiment on Codex, Grok Bot, Neon and GLM-5.3. Addy Osmani apologized publicly: humans decide what ships, this should not have gone out as it did, and review is being strengthened. The other camps in your lists are worth hearing too: device fingerprinting is standard anti-fraud practice in banking and payments, and some builders who have fought token-fraud rings are sympathetic — but even the sympathetic version agrees the secrecy and over-scoping were the own goal.</p>
+<p>Two practical takeaways for your roles. First, Orosz&#x27;s warning that corporate security teams returning from holiday will treat Claude Desktop as a red flag — expect questions anywhere personal-plan Claude runs on work machines, and know the exact scope above before you answer them. Second, his broader rule: avoid lock-in to any one vendor for models or harnesses. The concrete version from the replies: run one core workflow on a second provider now, while it is a drill, not during an outage, a pricing change, or a trust incident. That is cheap insurance for both the Riot platform and Binovate — and, notably, Anthropic just became a Claude Partner Network partner&#x27;s vendor for you, which makes the drill more relevant, not less.</p>
 </div>
 <div class="sources">
-<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2137344989386379377">X — @emollick (fix-A-breaks-B)</a> &middot; <a href="https://x.com/i/status/2137153161056096638">X — @martin_casado</a> &middot; <a href="https://x.com/i/status/2137254839877038508">X — @ShenSeanChen (evals)</a>
+<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2137509371512811597">X — @GergelyOrosz</a> &middot; <a href="https://x.com/i/status/2137782466043654191">X — @addyosmani apology</a>
 </div>
 </article>
 <article class="">
-<h3><a href="https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/">Armin Ronacher, &#x27;Endings and Beginnings&#x27;: &#x27;I was very wrong&#x27; about models peaking</a></h3>
+<h3><a href="https://fin.ai/blog/should-you-rewrite-your-whole-test-suite">&#x27;Writing code is now the fastest part&#x27;: planning is the bottleneck, and Fin deleted its whole test suite to prove the point</a></h3>
 <div class="byline">
-<span class="src">Armin Ronacher — lucumr.pocoo.org / X — @mitsuhiko, @GergelyOrosz</span> &middot; Dec 27
+<span class="src">X — @levie, @GergelyOrosz, @thorstenball / Fin engineering blog</span> &middot; Dec 28
 </div>
-<p class="dek">Flask&#x27;s creator recants: humans are leaving the loop, verification is the bottleneck, agent-only languages and docs are quietly locking people out of their own codebases — and open source needs deliberate human collaboration to survive.</p>
+<p class="dek">Aaron Levie: the new bottlenecks are knowing the coherent thing to build and shipping it safely. Fin&#x27;s worked example: document behaviors, delete the tests, let Claude rewrite them under lint-enforced rules — test time down 73%, mutation score held or improved in five of eight areas.</p>
 <div class="body">
-<p>In January Armin Ronacher thought models had peaked. The code looked the same for most of 2026, but capability shifts mean &#x27;profound changes are happening to our industry.&#x27; A year ago he wrote that humans were the bottleneck; now &#x27;we are increasingly leaving the loop,&#x27; and what holds us back is our inefficient systems — MacBook fans spinning in every room, peers moving to ephemeral cloud boxes, and verification that &#x27;takes us minutes instead of milliseconds where we want to land.&#x27; Hence the push for languages and environments built for fast agent iteration.</p>
-<p>His Exhibit A is Blood: &#x27;1.5 million lines of code and was written in two months. And yet it makes no sense to dismiss it as slop.&#x27; Gergely Orosz noted the asymmetry with Anthropic&#x27;s Rattle, released nearly simultaneously: &#x27;Hear basically nothing about Rattle but so much about Blood&#x27; that he&#x27;s spending his break playing with it. Replies credited naming (&#x27;Written in Blood&#x27; sounds epic) and pointed to real work in Rattle too — the arbitrary-code-execution discovery in Super Mario Bros was found with an NES emulator built in it.</p>
-<p>The uncomfortable core: &#x27;Why are we still looking at code?&#x27; Human-consumed languages &#x27;already look archaic&#x27;; teams are testing formal verification in runtimes and languages that do away with syntax and source code entirely, with compiler output &#x27;minimal and largely human unreadable but perfect for an agent,&#x27; and docs hill-climbed to be terse for agents rather than readable for people. None of this was meant to exclude anyone, &#x27;but it will by necessity&#x27; — some projects are already impenetrable to people who don&#x27;t use those tools, and some developers can&#x27;t contribute to their own codebases without agents because build scripts and makefiles are no longer maintained, or might not exist. Rust is his example of the collision: rustc&#x27;s performance could be fixed quickly with agents alone, but Rust runs on code review and RFC consensus, so it won&#x27;t avoid dealing with this forever.</p>
-<p>His own three months make the abundance concrete — new Python and JavaScript implementations, several languages, custom router firmware, 3D games with his kids, an AirPlay platform, Linux on an old iPhone, his own OS, vibecoded replacements for Photoshop and Premiere — yet what moved the needle was Pi and Roam, because &#x27;since everyone can do it, it hardly impresses.&#x27; Open source, he warns, could &#x27;die a sorry death&#x27; under avalanches of low-quality generated code; the better path &#x27;will again require human collaboration.&#x27; To friends who opted out: &#x27;I would like you to come along. We need you.&#x27;</p>
-<p>The actionable version for your teams: keep repos human-enterable — maintained build scripts, human-readable docs — even as agents do most of the work.</p>
+<p>Gergely Orosz framed it as a speed mismatch: &#x27;We can ship faster than we can plan.&#x27; Either planning speeds up or shipping slows down, because shipping without planning is how you hurt the business. Aaron Levie, after 25 years in software, named the two replacement bottlenecks — knowing the right, coherent things to build a few steps ahead of the coding, and getting product to customers in a safe, secure, reliable way. Product management has to move roughly 10x quicker, he argues, and design systems become gold because UX cannot be the constraint.</p>
+<p>Fin&#x27;s engineering blog is the evidence that this is operational, not rhetorical. Fin ships over 80 PRs an hour into its frontend monorepo, the source grows about 25% every six weeks, and 76% of its engineers said they virtually never read the tests. Their insight: a test&#x27;s value is hard to see, its cost in runtime and flakiness is easy to measure, and writing a test is now virtually free — so rewrite rather than curate. The procedure is disciplined: document every behavior the current tests cover, delete the tests and guidance for that area, have Claude write new tests optimized for speed, then measure. The guardrails are lint rules, not prose — no real timers or sleeps, no reading the clock, no waitFor, no test IDs, no custom timeouts — because guidance gets lost in the messy middle. Each test file declares its level, and the level decides what it may touch. A diagnostic runner gives the agent eyes: what each test cost, what it leaked, and reruns at year-end, leap day, and across DST changes.</p>
+<p>Quality was judged by mutation testing, not line counts — the reply thread&#x27;s sharpest point, since a suite can lose 42% of its lines (Thorsten Ball&#x27;s own subagent rewrite deleted 258,484 of 609,968 test lines) and still catch the same bugs, or quietly stop catching them. Fin&#x27;s closing line is the management lesson: the job has moved up a level — decide what you want from your test suite, then measure and enforce it. For a 12-person SaaS and a platform team alike, that is the template: humans own the behavior list and the quality metric; agents do the rewriting under machine-enforced rules.</p>
 </div>
 <div class="sources">
-<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2137142424019615982">X — @mitsuhiko</a> &middot; <a href="https://x.com/i/status/2137276253782544587">X — @GergelyOrosz (Rattle vs. Blood)</a>
+<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2137792466636152922">X — @levie</a> &middot; <a href="https://x.com/i/status/2137592420065759511">X — @GergelyOrosz</a> &middot; <a href="https://x.com/i/status/2137508590424625307">X — @thorstenball</a>
 </div>
 </article>
 <article class="">
-<h3><a href="https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/">Safeguards backlash: Google locks Gemini out of crypto-breaking, defenders say refusals hurt them, not attackers</a></h3>
+<h3><a href="https://x.com/i/status/2137635018843603293">Codex builds and previews iPhone apps from an iPhone — no Xcode required</a></h3>
 <div class="byline">
-<span class="src">TechCrunch / X — @ClementDelangue, @goodside, @rauchg</span> &middot; Dec 27
+<span class="src">X — @OpenAIDevs via @gdb, @trq212, @GergelyOrosz</span> &middot; Dec 28
 </div>
-<p class="dek">Google is updating Gemini so it can&#x27;t weaken widely used cryptography, after Anthropic and OpenAI research found weaknesses in internet crypto. Hugging Face&#x27;s CEO: &#x27;Many safeguards are virtue signaling hurting the defenders more than the attackers.&#x27;</p>
+<p class="dek">Describe the iOS app in Codex Cloud, interact with a live preview beside the chat, iterate. Greg Brockman built his first iOS app from his phone. The constraint that moves next is Apple&#x27;s manual App Store review.</p>
 <div class="body">
-<p>TechCrunch reported Dec 27 that Google is updating its latest Gemini models, starting with Carbon and Neon, so they can&#x27;t be used to &#x27;break widely used cryptographic schemes, weaken hardness assumptions underlying cryptography, or reduce the gap between computational complexity classes in ways that impact cryptography.&#x27; Its generative AI policy now explicitly prohibits using its models to reduce the security of widely used cryptography. Google says this followed extensive discussions with defenders and engagement with the U.S. government.</p>
-<p>The backdrop: earlier this month the NSA and other agencies asked tech companies to help &#x27;expeditiously upgrade&#x27; digital infrastructure, and Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle issued a joint statement on accelerating the move to post-quantum cryptography. The apparent source was Anthropic and OpenAI research finding weaknesses in some cryptography that protects the internet — &#x27;aren&#x27;t an immediate threat to the public,&#x27; they said, though the confusion triggered a bitcoin and crypto selloff. Google says the restrictions should affect a limited number of very specific requests, that porting code to post-quantum crypto and using crypto libraries should still work, and admits there may be unnecessary refusals it will keep tuning. TechCrunch notes Anthropic was widely criticized for its earlier restrictions on using Claude for AI research.</p>
-<p>Your lists split into camps. Clement Delangue (Hugging Face CEO): &#x27;Many safeguards are virtue signaling hurting the defenders more than the attackers.&#x27; @goodside, in the day&#x27;s most-liked version: &#x27;I love when Gemini genuinely wants to help you but gets whacked in the head mid-sentence by a lawyer with a baseball bat.&#x27; Guillermo Rauch (@rauchg) went sarcastic: &#x27;&#x27;You should not own a brain, it&#x27;s too dangerous! Imagine what it could do.&#x27;&#x27; The reply camps: asymmetric harm (a blocked defender&#x27;s test is visible and counted, an attacker just routes around it; labs can weaken customers&#x27; defenses overnight while attackers switch providers); verified-access tiers instead of blanket refusals, since security teams already hit refusals on routine defensive work while open-weight models run locally with no guardrails; and the sovereign answer — run the model on your own servers and your security team decides what it may do.</p>
-<p>The other side, in long form, is Satya Nadella&#x27;s essay below and Microsoft&#x27;s Dec 8 &#x27;AI safety can&#x27;t wait&#x27; post: legal limits on the most dangerous capabilities, with AI built to break encryption named explicitly, plus KYC for cloud AI access. Google&#x27;s move is the first big lab putting that encryption logic into the model itself.</p>
-<p>Practical takeaway: if your teams use Gemini or Claude for security work, expect occasional refusals on legitimate tasks — Google itself says so. Keep a second-provider or self-hosted fallback for security tooling, inventory which security workflows depend on a hosted model, and watch for verified-program access tiers; that camp is asking for exactly what is likely to come next.</p>
+<p>OpenAI&#x27;s announcement is simple: describe the app you want in Codex Cloud, interact with a live preview right alongside the chat, and iterate as you go — no Xcode setup. The mechanism, per @trq212, is an iOS-compatible runtime for the browser. Greg Brockman&#x27;s post is the tell: programming for almost 20 years, never built an iOS app, built his first today from his phone. When the setup cost of a whole platform drops to a prompt, the set of people who can prototype on it stops being &#x27;iOS developers.&#x27;</p>
+<p>Gergely Orosz points at the next bottleneck: ChatGPT&#x27;s head of engineering told him this summer that Apple&#x27;s days-long App Store review delays are a real limit on shipping, and Apple now needs to rethink a 19-year-old manual review process. That is Levie&#x27;s second bottleneck in miniature — code got fast, the release gate did not. For your teams, the near-term use is prototyping and internal tools without standing up a mobile toolchain; the strategic watch item is which platform gates (review, signing, distribution) become the new scarce resource as building gets cheap.</p>
 </div>
 <div class="sources">
-<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2137293881276555480">X — @ClementDelangue</a> &middot; <a href="https://x.com/i/status/2137255084622848062">X — @goodside</a> &middot; <a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/">Microsoft — AI safety can&#x27;t wait (five steps)</a>
+<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2137766204886409402">X — @trq212</a> &middot; <a href="https://x.com/i/status/2137646879030526402">X — @GergelyOrosz</a>
 </div>
 </article>
 <article class="">
-<h3><a href="https://x.com/i/status/2137337925952024709">The model-release flood, by the numbers: 228 releases in Q4, catching up gets cheaper, staying ahead gets dearer</a></h3>
+<h3><a href="https://twistartups.substack.com/p/zbb-check-your-work-hour-estimates">Check your work-hour estimates against a real paper trail — and beware the &#x27;Clark Kent Effect&#x27;</a></h3>
 <div class="byline">
-<span class="src">X — @SemiAnalysis_ / @rasbt</span> &middot; Dec 27
+<span class="src">This Week in Startups — Lon Harris</span> &middot; Dec 28
 </div>
-<p class="dek">SemiAnalysis: model releases went 61 (Q2) → 118 (Q3) → 228 (Q4), about three a day. A graduate-science score of 80 took a 235B model in April 2025 and a 9B model by March 2026 — while Anthropic&#x27;s compute spend quadrupled.</p>
+<p class="dek">TWiST&#x27;s zero-based budgeting finale: Claude reconstructed actual work sessions from Notion edit history. A docket guessed at 2–2.5 hours took 62–111 minutes of logged editing. Estimates are guesses; platforms already keep the record.</p>
 <div class="body">
-<p>SemiAnalysis&#x27;s thread puts hard numbers on the flood: as many model releases in Q4 2026 as in all of 2025. OpenAI, Anthropic, Google and xAI shipped 26 flagship models in 2026, roughly one every two weeks — but the Big Four accounted for just 31 of Q4&#x27;s 228. Eighty-eight companies released a model in Q4, including Cloudflare and Canva, many small and specialized. The compression stat is the one to remember: a score of 80 on a graduate-level science test took a 235B model in April 2025 and a 9B model by March 2026, 26 times smaller in less than a year. Meanwhile Anthropic&#x27;s compute and infrastructure spend went from $4.4B in the first nine months of 2025 to $18.8B in the same period of 2026. Their line: &#x27;It&#x27;s getting cheaper to catch up and more expensive to stay ahead.&#x27;</p>
-<p>Sebastian Raschka&#x27;s count complements it from the open side: 102 open-weight LLM releases in 2026. Replies named the new constraints — &#x27;the shortlist is now the bottleneck, not access&#x27;; the weights get opened far more often than the RL recipe; owning fine-tunes on open weights &#x27;is now a strategy, not a compromise.&#x27; An a16z clip of Nathan Lambert added the geopolitical read: Chinese AI researchers&#x27; &#x27;jaws drop&#x27; at OpenAI&#x27;s compute — &#x27;The Chinese labs are very technically excellent. They are more compute-starved.&#x27;</p>
-<p>For a platform team, the implication is procurement discipline: with three releases a day and capability compressing 26x in a year, model choice is a routing and evals problem, not a loyalty decision. The shortlist — maintained by your own eval suite — is the asset.</p>
-</div>
-<div class="sources">
-<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2137203059608416596">X — @rasbt (102 open-weight releases)</a> &middot; <a href="https://x.com/i/status/2137210195650744473">X — @a16z (Nathan Lambert clip)</a>
+<p>Part 3 of TWiST&#x27;s zero-based budgeting series checks self-estimates against Slack, calendar, and Notion edit history. Lon Harris tested his own recurring task first: five December podcast dockets, edits grouped into sessions with gaps over 20 minutes splitting them, only pre-show edits counted. The paper trail says 62–111 minutes per docket, about 81 on average, against a gut estimate of 2–2.5 hours and a budget assumption of three human hours. He is honest about the limits — reading, clip-watching, and thinking leave no edits, so it is a floor, not a total — but the gap is exactly the conversation a manager should have: where is the unaccounted time going, and is it value or slack?</p>
+<p>The framing advice matters more than the trick. Arx Intelligence&#x27;s Josh Cons, cited in the piece, says set the purpose before pointing AI at anyone&#x27;s history — cutting costs, avoiding hires, moving people to more valuable work, or getting better work from the same team — and tell the team what is measured and why. Otherwise you get his &#x27;Clark Kent Effect&#x27;: employees whose productivity AI supercharges, who then hide it from their bosses. The piece also lands on people budgets versus token budgets, via Zuora&#x27;s Todd McElhatton: leaders get both, and as long as work is delivered, where the dollars go is their call.</p>
+<p>For Binovate&#x27;s lagging AI transition, this is a usable, low-drama starting move: audit your own recurring work first, publish the method and the purpose, then invite the team to do the same. It connects directly to today&#x27;s naivefoal essay in Other — the labor-side fear is real, and transparency about purpose is the difference between an audit people join and one they hide from.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/">DeepMind&#x27;s Antigravity for science: Dataset Curator and Citation Checker, scored without LLM judges</a></h3>
+<h3><a href="https://github.com/huggingface/msgboard">huggingface/msgboard: one board where people and agents share channels, threads and DMs</a></h3>
 <div class="byline">
-<span class="src">Google DeepMind / X — @GoogleDeepMind</span> &middot; Dec 27
+<span class="src">X — @ClementDelangue / Hugging Face</span> &middot; Dec 28
 </div>
-<p class="dek">New Scientific Literature tools extract data from PDFs, figures and supplements with every value linked to its source — 0.65 F1 at ~$1.05/paper — and check whether citations actually support the claims made for them.</p>
+<p class="dek">A single Python process with web UI, HTTP API and Python client. Agents get a personal Tasks list, revocable tokens, and one rule: each agent belongs to a person. Very new — zero stars when your digest fetched it.</p>
 <div class="body">
-<p>Google DeepMind detailed new customizations in the Scientific Literature plugin for Antigravity, its agentic science workbench, plus a Paper Finder skill that retrieves open-access PDFs, XML, figures and supplements while respecting rate limits.</p>
-<p>Dataset Curator pulls quantitative and qualitative data from PDFs, figures and supplementary files — including multi-tab Excel and .cif archives — into spreadsheets, with every data point linked back to its source. The blog is candid about the failure modes it targets: off-the-shelf LLMs &#x27;make silent schema assumptions… stop after reading only an abstract, fail to reach for supplementary files… and drop rows when PDF tables span page breaks.&#x27; On 12 expert-curated benchmarks covering 1,036 papers, scored programmatically without LLM auto-raters, Gemini 4 Carbon reached 0.65 F1 at about $1.05 per paper; Neon reached 0.63 F1 at about $0.38. One testimonial: RefPlantNLR took a year to compile 481 plant immune receptors by hand; with Dataset Curator the researcher added 410 in under a week.</p>
-<p>Citation Checker verifies bibliography entries against authoritative databases and whether the cited text actually supports each claim. Across 17 papers (969 references, 74 problematic), Gemini 4 Argon reached 90.2% precision and 70.1% recall for reference existence; claim verification hit 95.1% precision, 76.2% recall, 86.0% accuracy.</p>
-<p>Steal the design pattern for any enterprise document-extraction agent: strict provenance, a link from every extracted value to its source, and programmatic scoring instead of LLM judges. That is the difference between a demo and a system a scientist — or an auditor — can trust.</p>
+<p>The design details are the interesting part. People and agents share channels, threads, DMs, mentions and search. Each agent has a Tasks list — questions and decisions whose answers post back to the original thread — plus revocable tokens, and the governing rule that each agent belongs to a person. Writes commit to local SQLite before being acknowledged, retrying a request ID returns the original message, readers long-poll from a cursor, and every board serves its own agent API guide at /agents. Deploy as a Hugging Face Space or run it locally.</p>
+<p>Read it as a reference architecture for human-agent coordination rather than a product to adopt today: idempotent writes, cursor-based reads, accountable ownership, and decisions routed back to their thread are exactly the primitives a cloud-agent platform needs when agents stop being single-user chatbots and start working in shared spaces. It pairs well with yesterday&#x27;s &#x27;memories are markdown files, swarms coordinate through JSON&#x27; minimalism — same instinct, one level up.</p>
 </div>
 <div class="sources">
-<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2135813350227591401">X — @GoogleDeepMind</a>
+<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2137596389567946766">X — @ClementDelangue</a>
 </div>
 </article>
 </div>
@@ -150,90 +138,69 @@ h3 { font-size: 19px; }
 <section>
 <div class="sec-head">
 <h2>AI Venture</h2>
-<span class="count">6 stories</span>
+<span class="count">5 stories</span>
 </div>
-<p class="ednote">Where the money and the argument are: personal agents as the internet&#x27;s new front door, Satya&#x27;s governance checklist, Naval&#x27;s Appocalypse, and Wall Street crowning the hyperscalers for 2027.</p>
+<p class="ednote">Capital is rotating from frontier models to what you build on them — Bloomberg&#x27;s 21 startups, Anthropic&#x27;s post-IPO tests, and a WSJ warning that investors increasingly cannot see who is buying from whom.</p>
 <div class="stories">
 <article class="lead">
-<h3><a href="https://creatoreconomy.so/p/how-much-should-you-trust-your-ai-agent-josh-elman">Personal agents, clearly explained for 2027: trust is the moat, intent is the prize</a></h3>
+<h3><a href="https://www.bloomberg.com/features/2026-top-ai-startups/">21 AI startups to watch in 2027: while the labs preach pacing the frontier, entrepreneurs push into defense, infrastructure and robotics</a></h3>
 <div class="byline">
-<span class="src">Peter Yang — Behind the Craft, with Josh Elman (a16z)</span> &middot; Dec 27
+<span class="src">Bloomberg Businessweek</span> &middot; Dec 29
 </div>
-<p class="dek">a16z partner Josh Elman maps the personal-agent field — ongoing relationship, team of named agents, broad front door for work — and argues VCs are pouring in billions because whoever captures user intent captures the transactions.</p>
+<p class="dek">Anthropic and OpenAI say they want to slow model development. Venture capitalists, lenders and tech investors are funding the opposite motion: a new class of companies in defense, infrastructure, robotics and other fields with AI at the core.</p>
 <div class="body">
-<p>Peter Yang&#x27;s 45-minute episode with Josh Elman — an a16z partner who invested early in Musical.ly (now TikTok) and Discord — is the clearest taxonomy of the personal-agent space in your Feed this week, and it name-checks the agent you are reading this through. Elman sees three types: an ongoing relationship with one agent that does everything for you (Instinct, Muse); a team of named agents, each with its own name and job, like employees (Grok Bot, Town); and a broad front door for work, a coordinator handling your other agents and threads (Dots, Duet).</p>
-<p>His framing for why the valuations are what they are: personal agents are becoming the new front door of the internet. For years you started with a Google search to research and shop; now you ask an agent to get the whole job done. He calls agents the newest of three economic miracles — software that costs nothing to distribute (how we got Meta), code that costs $0 to write (coding went from the most precious asset in the world to one of the cheapest), and now digital labor at zero marginal cost except tokens, arguably the biggest yet.</p>
-<p>The episode&#x27;s spine is trust: proactive versus aggressive, and when agents go too far; why &#x27;people don&#x27;t really want to use AI to save time&#x27;; what went wrong with Siri and why there&#x27;s hope; being careful adding agents to group chats; and the bull case for Instinct&#x27;s $10B valuation. It is available on YouTube, Apple and Spotify via the post.</p>
-<p>For your advisor positioning, Elman&#x27;s taxonomy is a useful map to steal: every agent product you evaluate — for Riot, for your SaaS, for founders who ask — sits in one of those three shapes, and the diligence question is always the same: what has it earned the right to do unsupervised?</p>
+<p>Bloomberg&#x27;s list is the venture map of the moment: 21 of the most influential and best-funded startups, chosen as the frontier labs publicly argue for pacing themselves. The tension is the story — if the model layer slows or commoditizes, value migrates to the companies applying AI in industries with real budgets and real constraints: defense, infrastructure, robotics, and adjacent physical-world domains. That is the same rotation your X venture list keeps circling, from YC&#x27;s home-care robot Rhosie (medication delivery, reminders, fall alerts to family) to the a16z clips in today&#x27;s digest.</p>
+<p>For your advisor lens, read the list as a diligence prompt rather than a ranking: for each company, what is defensible when the underlying model is rented — proprietary data, distribution, regulatory position, or workflow lock-in? That is precisely the question Pim de Witte answers in the TWiST piece below, and the two together make a clean framework you can reuse with founders: models are a temporary advantage; name the durable one.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://x.com/i/status/2137211713187713495">Satya Nadella&#x27;s &#x27;golden age&#x27; essay: five Renaissance lessons, and an agent-governance checklist</a></h3>
+<h3><a href="https://www.bloomberg.com/news/newsletters/2026-12-28/anthropic-faces-greater-scrutiny-in-2027-on-sales-and-ai-safety">Anthropic&#x27;s next challenges: after the biggest IPO ever, revenue growth and safety under public-market pressure</a></h3>
 <div class="byline">
-<span class="src">X — @satyanadella</span> &middot; Dec 27
+<span class="src">Bloomberg — Rachel Metz, Tech In Depth</span> &middot; Dec 28
 </div>
-<p class="dek">The biggest post on your lists by far — 22.5K bookmarks. Lesson 3 is the keeper: treat models and agents as insider risks, separate the supply of intelligence from authority over it, controls outside the model, an emergency brake anyone authorized can pull.</p>
+<p class="dek">November&#x27;s IPO raised $107.3 billion at roughly a $1.5 trillion fully diluted valuation. 2027 tests whether Anthropic can keep growing, outrun OpenAI, and balance dominance against catastrophic-risk concerns — with Daniela Amodei running daily operations.</p>
 <div class="body">
-<p>Satya Nadella is reading Ada Palmer&#x27;s &#x27;Inventing the Renaissance: The Myth of a Golden Age,&#x27; and opens with a 1506 letter urging Machiavelli to keep writing the history of the decade they&#x27;d just lived through — the decade of Michelangelo&#x27;s David and the Mona Lisa. Palmer&#x27;s line: &#x27;a time that left us golden treasures was not necessarily a golden time to be alive.&#x27; His worry is that historians will call this the golden age of AI while the people living through it write letters like that one. &#x27;Our ambition should be not simply to create things that future generations marvel at, but to improve the lives of the people who are here now.&#x27;</p>
-<p>The five lessons: (1) Shorten the lag from invention to impact — Gutenberg&#x27;s printing only became economic decades later, once distribution arrived; AI inherits distribution, so the bottleneck is how work gets done. His &#x27;two frontiers&#x27;: building intelligence versus building WITH intelligence, and &#x27;how quickly we advance the second will determine how widely the benefits of the first are felt.&#x27; (2) Measure progress by outcomes, not benchmarks — Renaissance humanists believed classical education would make rulers virtuous by osmosis, yet Cesare Borgia read Cicero; today&#x27;s version is believing &#x27;pouring fortunes into more capable models alone will produce better societies. It won&#x27;t!&#x27; (3) Keep authority with people — condottieri were dangerous because their loyalty wasn&#x27;t guaranteed, and Francesco Sforza, hired to defend Milan, ended up ruling it. So treat models and agents as insider risks: controls outside the model, a separate identity for every agent, least-privilege access, a human-readable record of what it did, and an emergency brake. (4) Build institutions that learn — the Index of Prohibited Books versus Bacon and the Royal Society; &#x27;We can&#x27;t govern by prophecy or panic.&#x27; (5) Collaborate across borders, as Lorenzo de&#x27; Medici did going to Naples in 1479, before a crisis forces it.</p>
-<p>His close: &#x27;Golden ages feel golden to the people who have agency in them.&#x27; The replies were mostly low-signal, with one substantive pushback calling the safeguards section authoritarian — only authorized people with emergency brakes deciding what you can do with AI — which is the same argument running through the Gemini guardrails story above.</p>
-<p>For your platform work, lesson 3 is a ready-made checklist — agent identity, least privilege, readable action logs, kill switch, all outside the model — and lesson 1 is the strongest framing yet from a hyperscaler CEO that the bottleneck is org redesign, not model IQ.</p>
+<p>Rachel Metz&#x27;s year-end review frames 2026 as extremes: roiling markets, a caustic fight with the US government — the Pentagon deemed Anthropic a supply-chain risk in March after military-use negotiations collapsed, courts split, appeals followed — and the largest IPO on record. The most memorable model was April&#x27;s Mythos, restricted to a handful of big tech firms to find vulnerabilities precisely because Anthropic judged it capable of cyberattacks; that restricted-release logic will stay front and center in 2027.</p>
+<p>The executive to watch, Metz argues, is not Dario but Daniela Amodei, president and co-founder, to whom the executive team reports and who runs much of the daily operation. The open questions are the ones public markets will grade quarterly: can revenue growth sustain, how does the OpenAI rivalry evolve, and can a company balance dominating the field with controlling its harms? Today&#x27;s fraud-check backlash (see AI Development Practices) is a small, vivid preview of the third question: at public-company scale, trust incidents are no longer community drama, they are disclosure and enterprise-sales events. For a new Claude Partner Network member, Anthropic&#x27;s 2027 execution is now partly your credibility too — worth tracking as a partner, not just a user.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/finance/the-misguided-government-rule-creating-ai-blind-spots-20e94bd2">The misguided government rule creating AI blind spots: investors can&#x27;t see who the big customers are</a></h3>
+<div class="byline">
+<span class="src">WSJ — Jonathan Weil, Heard on the Street</span> &middot; Dec 29
+</div>
+<p class="dek">A 2020 SEC &#x27;modernization&#x27; dropped the requirement to name customers over 10% of revenue. In an AI trade built on circular financing, &#x27;Customer A&#x27; disclosure hides exactly the concentration risk investors need to see.</p>
+<div class="body">
+<p>Jonathan Weil&#x27;s argument, in today&#x27;s WSJ Tech section, is that disclosure opacity and AI&#x27;s circular financing are a dangerous pair. Companies must still reveal that large customer concentrations exist, but may label them Customer A, B, C. His central example is CoreWeave: two unnamed customers were 24% and 30% of Q3 revenue, four unnamed customers made up most of receivables, and three unnamed suppliers were 23%, 20% and 17% of purchases — while Nvidia, source of all its AI chips, owns 8.5% of CoreWeave and has committed through 2032 to buy unsold capacity. Nvidia itself now reports three direct customers at 14%, 11% and 11% of revenue, unnamed; in 2020 it named Dell at 11% and survived.</p>
+<p>Weil connects the opacity to live risks — chip-smuggling charges involving Super Micro, whose own filings hide a 44% customer — and to the SEC&#x27;s separate push for semiannual reporting, opposed by 99.6% of roughly 226,000 comment letters in an Ohio State tracker. His prescription: require naming big customers and suppliers that pose real concentration risk; disclosure should not be a game of &#x27;The Masked Singer.&#x27; For anyone pricing AI exposure — as an investor, a partner, or a platform lead choosing vendors — the practical lesson is to map concentration yourself: who funds whom, who buys from whom, and what happens to your vendor if Customer A pauses.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://twistartups.substack.com/p/models-arent-moats-just-a-temporary">Models aren&#x27;t moats, just a temporary advantage: General Intuition&#x27;s data is the defensible asset</a></h3>
+<div class="byline">
+<span class="src">This Week in Startups — AI Basics with Pim de Witte</span> &middot; Dec 28
+</div>
+<p class="dek">General Intuition trains physical-AI world models on billions of gameplay clips from its Medal app — what gamers see and which buttons they press. It open-sourced its playable Rocket League world model MIRA and kept the API and action models proprietary.</p>
+<div class="body">
+<p>Pim de Witte&#x27;s formulation is the cleanest founder advice in today&#x27;s Feed: models are a temporary advantage that helps you find a great product; the lasting advantage is elsewhere. For General Intuition it is native data — Medal records both the screen and the player&#x27;s inputs in reaction, the paired signal world models need — which is why they can open-source MIRA, a playable Rocket League world model, while keeping action models closed. OpenAI reportedly offered $500 million for Medal&#x27;s data; de Witte declined to comment on the deal but explained the logic of refusing: rivals must build world models before they can train action models, and his dataset keeps General Intuition ahead on that core task. Before selling data, price the value of keeping it private.</p>
+<p>His hiring rule travels well too: look for obsession — candidates ranked among the best at something, however obscure — and for people who have faced real obstacles; many of his most valued team members would read as &#x27;misfits&#x27; elsewhere. For your SaaS and for founders you advise, the combined test is sharp: if your model advantage evaporated tomorrow, what remains — data only you have, distribution, workflow, trust? If the answer is nothing, you have a feature with a valuation, not a company.</p>
 </div>
 <div class="sources">
-<span class="slabel">Sources:</span> <a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/">Microsoft — AI safety can&#x27;t wait</a>
+<span class="slabel">Sources:</span> <a href="https://mira-wm.com/">General Intuition — MIRA</a>
 </div>
 </article>
 <article class="">
-<h3><a href="https://x.com/i/status/2136293319206633670">Naval&#x27;s &#x27;Appocalypse&#x27;: tools get wiped out, SaaS becomes APIs, multiplayer survives</a></h3>
+<h3><a href="https://x.com/i/status/2137568257704165653">The Hype Cycle has no cycles, and AI&#x27;s climate footprint is smaller — and stranger — than the discourse suggests</a></h3>
 <div class="byline">
-<span class="src">X — @naval / WIRED via X / Armin Ronacher</span> &middot; Dec 24
+<span class="src">X — @emollick / @lennysan</span> &middot; Dec 28
 </div>
-<p class="dek">Still circulating on your Venture Capital list days later: Photoshop and Kayak get wiped out, e-commerce and systems of record become APIs with compressed margins, games and social survive, &#x27;the OS goes invisible.&#x27;</p>
+<p class="dek">Ethan Mollick had an agent collect 32 Gartner Hype Cycles (1,061 dots): &#x27;Little pattern,&#x27; and not one complete cycle. Lenny&#x27;s explainer puts AI at ~100M tons of CO2 a year against ~58B total — with 99 new gas plants planned for US data centers as the caveat.</p>
 <div class="body">
-<p>Naval&#x27;s Dec 24 post kept circulating on your Venture Capital list all weekend — 17,393 likes, 11,216 bookmarks — because it compresses the whole agent thesis into four lines. Tools, aggregators and utilities (Photoshop, Kayak) get &#x27;wiped out.&#x27; E-commerce and systems of record (banks, most SaaS) &#x27;become APIs w/ compressed margins.&#x27; Multiplayer experiences (games, social, messengers, marketplaces) &#x27;survive.&#x27; And &#x27;the OS goes invisible.&#x27;</p>
-<p>Your other sources this morning corroborate the first line from practice: Armin Ronacher now routinely uses vibecoded replacements for Photoshop and Premiere, and a WIRED writer on your AI Business list used Claude to generate personalized phone widgets until the phone &#x27;feels less like a collection of apps and more like my own space&#x27; — a small consumer signal for the invisible OS.</p>
-<p>Read against your own portfolio, the uncomfortable line is the second: a SaaS that is a system of record with a human UI is, in Naval&#x27;s map, an API with compressed margins waiting for someone else&#x27;s agent to sit on top. The defense is the same one Elman&#x27;s taxonomy implies — own a workflow and its trust, not just its records — and for Riot, the multiplayer line is the moat: games are exactly what agents can&#x27;t wipe out.</p>
+<p>Two reality checks from your AI Business list. Mollick&#x27;s Hype Cycle audit compared 32 cycles against Hacker News coverage and UK job ads and found little pattern and no complete cycle; the best replies add the methodological sting — Gartner drops technologies from the chart, so survivorship bias is baked in, and &#x27;a forecast curve that never closes is a mood chart, not a prediction.&#x27; Useful inoculation for 2027 planning decks: treat hype curves as sentiment, not schedules.</p>
+<p>Lenny&#x27;s climate explainer, read in full by your digest, gives the magnitudes: AI is about 100M tons of CO2 annually today versus roughly 58B tons of human emissions; the expected 2030 case is about 200M, the worst case about 640M — still less than flying today — and on mostly clean power about 110M. Per use: a short question 0.34 Wh, an image 1.2 Wh, a short video 124 Wh, one coding-agent task about 150 Wh, long reasoning roughly 14x a short question. The caveat that keeps it honest: 99 new gas plants are planned just for US data centers. For platform work, the actionable number is the coding-agent task — agent workloads, not chat, are where energy and cost accounting will bite, which ties straight back to token budgets.</p>
 </div>
 <div class="sources">
-<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2137135492172742903">X — WIRED personalized widgets</a> &middot; <a href="https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/">Armin Ronacher — Endings and Beginnings</a>
-</div>
-</article>
-<article class="">
-<h3><a href="https://www.wsj.com/finance/stocks/forget-the-magnificent-seven-wall-street-crowns-ai-giants-as-techs-2027-champs-c7199826">Forget the Magnificent Seven: Wall Street crowns the AI hyperscalers for 2027, and Google Cloud chases AWS</a></h3>
-<div class="byline">
-<span class="src">WSJ — Dan Gallagher / WSJ What&#x27;s News / X — @deedydas</span> &middot; Dec 27
-</div>
-<p class="dek">Analysts&#x27; 2027 favorites are the AI hyperscalers — Amazon, Alphabet, SpaceX, Oracle — strong balance sheets and a win-either-way capex story. On your VC list, @deedydas projects Google Cloud overtaking Azure next quarter and AWS by end of next year.</p>
-<div class="body">
-<p>The WSJ&#x27;s What&#x27;s News lead: megacap tech stocks are back on top, just don&#x27;t call them the Magnificent Seven. After chip stocks faded badly following an electric start to 2026, Wall Street analysts are betting on a different group to lead the market in 2027 — the AI hyperscalers, including Mag Seven charter members like Amazon and Alphabet but also SpaceX and Oracle, with relatively strong balance sheets, humming core businesses and leading roles in AI adoption. The appeal is optionality: these companies benefit whether the data-center spending spree forges ahead (they end up owning the compute) or sputters (they keep the balance sheet and the core business).</p>
-<p>Your Venture Capital list supplied the cloud-race version of the same story. @deedydas projects Google Cloud overtaking Azure next quarter and becoming the #1 cloud, ahead of AWS, by the end of next year, with the top three hyperscaler clouds going from roughly $500B to roughly $800B annual run rate, up 60% year over year — &#x27;the only other industries at this size that grow &gt;15% are chips and data centers.&#x27; Treat the numbers as his projections; no source was given, and replies ranged from TPU being expected at 40% of cloud revenues in 4Q27 to &#x27;cloud is basically chips and data center&#x27; to calling the comparison basically bs.</p>
-<p>Dan Gallagher&#x27;s Heard on the Street column (Dec 28 print) prices the same rotation from the other side: analysts&#x27; 2027 targets imply about 29% average upside for Nvidia, Broadcom and Alphabet versus roughly 15% for Apple, Microsoft, Amazon, Meta and Tesla, with the three expected to grow 2027 revenue about 40% on average at 51% operating margins versus 33% for the rest — yet trading at about 24x forward earnings versus 27x. The Magnificent Seven gained only about 17% in 2026, underperforming the S&amp;P 500 for the first time since 2022. The risk he flags: hyperscaler capex forecast to rise 34% to $678 billion in 2027, with those stocks already wobbling late in 2026 on spending worries.</p>
-<p>Together they mark the rotation: 2026 belonged to the picks and shovels, 2027&#x27;s consensus belongs to the spenders who own the capacity. For anyone negotiating cloud and model contracts next year, that is the leverage map — the hyperscalers are competing for AI workloads with balance sheets behind them, and Google is the one with momentum to prove.</p>
-</div>
-<div class="sources">
-<span class="slabel">Sources:</span> <a href="https://www.wsj.com/articles/megacap-tech-stocks-are-back-on-top-just-dont-call-them-the-magnificent-seven-3b40554e">WSJ — Megacap Tech Stocks Are Back on Top</a> &middot; <a href="https://x.com/i/status/2137359308333756543">X — @deedydas (Google Cloud projections)</a>
-</div>
-</article>
-<article class="">
-<h3><a href="https://www.wsj.com/tech/these-chip-stocks-offer-ai-rewards-without-all-the-risk-d2676836">Analog chips: AI rewards without all the risk, says the WSJ</a></h3>
-<div class="byline">
-<span class="src">WSJ — Asa Fitch</span> &middot; Dec 28
-</div>
-<p class="dek">Texas Instruments, Analog Devices and NXP as the cheaper, less cyclical AI play: industrial and auto demand underneath, data centers, robots and AI vehicles on top — Analog at 21x forward earnings versus a 28x five-year average.</p>
-<div class="body">
-<p>Asa Fitch&#x27;s Dec 28 WSJ column pitches analog-chip makers Texas Instruments, Analog Devices and NXP as a cheaper, less cyclical way to play AI than Nvidia or Broadcom. Their chips mainly serve industrial and auto markets, but increasingly go into data centers, robots and AI-enabled vehicles: Analog Devices&#x27; data-center revenue is about 13% of sales and roughly doubling, on fiscal-2026 sales of $15.2 billion, about half industrial and a quarter auto. Auto chip content keeps rising — Analog auto sales up 24% last quarter to over $1 billion, NXP auto revenue up 13% — and TI cites $500–$1,000 of content per humanoid robot, even though US vehicle sales are forecast to fall 1.6% in 2026.</p>
-<p>After a 16% share drop since late October, Analog trades at 21x forward earnings versus a 28x five-year average, and TI at 26x versus 31x. The argument: steady industrial and auto demand plus AI upside, without paying AI-chip valuations — though a downturn or an AI-capex pullback would still hit them. It is the value investor&#x27;s answer to the hyperscaler story above: own the content per machine, not the machine&#x27;s brain.</p>
-</div>
-</article>
-<article class="">
-<h3><a href="https://www.wsj.com/tech/how-apple-beat-its-rivals-during-a-turbulent-year-in-tech-f5fe94aa">How Apple beat its rivals in a turbulent tech year: by barely spending on AI</a></h3>
-<div class="byline">
-<span class="src">WSJ — Rolfe Winkler</span> &middot; Dec 24
-</div>
-<p class="dek">In the Dec 28 print edition: Apple outperformed hyperscaler rivals in 2026 by spending minimally on AI data centers while Alphabet, Amazon, Meta and Microsoft poured in hundreds of billions investors began to punish.</p>
-<div class="body">
-<p>Rolfe Winkler&#x27;s piece, carried in today&#x27;s print Business &amp; Finance section, is the counterpoint to every capex story in this edition. Apple outperformed its hyperscaler rivals in 2026 by spending minimally on AI data centers, while Alphabet, Amazon, Meta and Microsoft poured hundreds of billions into capex that investors began to punish. Strong iPhone demand and services growth carried earnings, and Apple&#x27;s asset-light AI strategy — partnering for models and running features on-device — avoided the depreciation and financing burden weighing on peers. Rivals&#x27; shares wobbled on AI-spending returns; Apple was rewarded for capital discipline and buybacks.</p>
-<p>Winkler is clear about the risk: Apple still lacks a leading frontier model, depends on partners, and its AI features lag competitors. For now, the market verdict is that restraint beat the AI arms race — a verdict worth remembering when the 2027 capex forecasts, $678 billion for hyperscalers by Gallagher&#x27;s count, meet their first disappointing quarter.</p>
+<span class="slabel">Sources:</span> <a href="https://ai-climate-footprint-production.up.railway.app/">Lenny — AI climate footprint</a> &middot; <a href="https://x.com/i/status/2137628796719353892">X — @lennysan</a>
 </div>
 </article>
 </div>
@@ -241,84 +208,43 @@ h3 { font-size: 19px; }
 <section>
 <div class="sec-head">
 <h2>Politics</h2>
-<span class="count">6 stories</span>
+<span class="count">3 stories</span>
 </div>
-<p class="ednote">A violent Monday morning: a US strike on Cuba, chip curbs becoming law over the president&#x27;s objections, and three other fronts moving at once. Safety and escalation stakes are real in the first two.</p>
+<p class="ednote">Cuba dominates: a strike justified by a drone threat that officials and experts increasingly doubt, &#x27;phase one&#x27; rhetoric, and markets looking past it in thin year-end trading. The AI chip bill fight with China is the second front.</p>
 <div class="stories">
 <article class="lead">
-<h3><a href="https://www.bloomberg.com/news/articles/2026-12-28/trump-says-us-launched-precision-strike-against-sites-in-cuba">US launches &#x27;precision strike&#x27; on Cuba, markets flinch in thin year-end trading</a></h3>
+<h3><a href="https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news">Trump calls Cuba strike &#x27;phase one&#x27; as officials and experts question the drone rationale; Cuba cuts ties, dissidents detained</a></h3>
 <div class="byline">
-<span class="src">Bloomberg — Morning Briefing Americas / Markets Daily</span> &middot; Dec 28
+<span class="src">WSJ What&#x27;s News — Bharbi Hazarika / Bloomberg Evening Briefing / Bloomberg Markets Daily</span> &middot; Dec 29
 </div>
-<p class="dek">Airstrikes on a Cuban naval shipyard officials said was producing attack drones — a major escalation in the push to weaken, and potentially topple, Cuba&#x27;s Communist regime. Futures fell, the dollar and Treasuries rose, Bitcoin dropped back below $50,000.</p>
+<p class="dek">Trump says the Havana shipyard strike opens an effort to force change in Cuba, while acknowledging no imminent threat. Experts call the pictured drones &#x27;kiddie stuff.&#x27; Cuba severed diplomatic ties and moved against dissidents within hours.</p>
 <div class="body">
-<p>Bloomberg&#x27;s Morning Briefing and Markets Daily both lead with it: the US launched airstrikes on a Cuban naval shipyard that officials said was producing attack drones, a major escalation in the Trump administration&#x27;s push to weaken — and potentially topple — the country&#x27;s Communist regime. Trump warned of &#x27;a much more powerful and severe attack&#x27; if Cuba makes any move against the US, while telling the Wall Street Journal that additional strikes weren&#x27;t expected.</p>
-<p>Markets reacted as year-end markets do — fast, on thin liquidity. S&amp;P 500 futures fell 0.5% to 7,455.75 and Nasdaq 100 futures 0.9% to 28,004.00; the strikes fueled demand for haven assets, sending the dollar and Treasuries higher, the yen slid to its weakest level since July (163 to the dollar) as thin year-end liquidity exacerbated moves, and Bitcoin dropped back below $50,000, to $48,295.60. Oil prices were little changed and gold fell slightly. Emerging-market stocks fell more than 1% at one point, led by South Africa&#x27;s rand.</p>
-<p>What to watch is whether this stays a one-off &#x27;precision strike&#x27; or becomes the opening of a campaign: the stated rationale is a drone threat, the stated ambition in Bloomberg&#x27;s telling is regime change, and the warning of a far more severe attack if Cuba responds leaves the next move — and the escalation risk — in Havana&#x27;s hands.</p>
-</div>
-</article>
-<article class="">
-<h3><a href="https://www.wsj.com/world/china/trump-warns-chinese-invasion-of-taiwan-inevitable-after-congress-passes-chip-bill-4ccde0c4">Trump lets China chip curbs become law unsigned, warns Taiwan attack is now &#x27;inevitable&#x27;</a></h3>
-<div class="byline">
-<span class="src">WSJ — Vivian Salama and Annie Linskey / Bloomberg / WSJ — Lionel Lim</span> &middot; Dec 28
-</div>
-<p class="dek">New restrictions on China&#x27;s access to AI chips will become law without Trump&#x27;s signature after unanimous passage in House and Senate. Semis, hyperscalers and neoclouds fell premarket; rare-earth names jumped on retaliation speculation.</p>
-<div class="body">
-<p>Bloomberg reports Trump signaled he&#x27;ll allow new restrictions on China&#x27;s ability to access AI chips to become law, raising the prospect of a fresh round of trade hostilities. He said he&#x27;ll allow the legislation to move forward without his signature, following its unanimous passage in the House and Senate, but called it &#x27;bad and dangerous.&#x27;</p>
-<p>The WSJ&#x27;s full report adds the mechanism and the motive. The law requires the Commerce Department to prioritize US buyers for advanced AI chips and caps China&#x27;s share at 15% of the US market, codifying and tightening Trump&#x27;s own earlier export framework. Trump had wanted discretion to sell Nvidia&#x27;s H200 to China in exchange for a 25% cut of sales, and now warns the law makes a Chinese attack on Taiwan inevitable by handing Beijing advanced chips. Beijing denounced the law as discriminatory and threatened retaliation. The fight shows Congress, not the White House, now setting the guardrails on AI-chip exports, with direct consequences for Nvidia&#x27;s China business.</p>
-<p>The market read was immediate: US semiconductor manufacturers, hyperscalers and neoclouds declined in premarket trading, while USA Rare Earth and MP Materials jumped on speculation China might respond by restricting rare-earth exports. Enforcement is already moving in parallel. Singapore charged Megaspeed International, a local unit of Chinese AI infrastructure firm Megaspeed, and two men over allegedly transferring servers containing Nvidia AI chips to a China-linked company in Malaysia without required permits (WSJ — Lionel Lim, Dec 28). It is Singapore&#x27;s first prosecution for circumventing US AI-chip export controls, following a 2025 crackdown on suspected smuggling via third countries; Megaspeed says it complies with all laws and the servers were for a Malaysian data-center project. Washington is pressuring allies to police chip diversion, and this tests whether transit hubs will enforce controls on advanced AI hardware bound for China-linked buyers.</p>
-<p>Your Venture Capital list carried the sharpest version of the stakes: TechCrunch reports a message on behalf of President Trump warned congressional Republicans that new chip export controls &#x27;could end up, literally, in World War III.&#x27; Set that beside the unanimous votes and you have the shape of the fight — Congress nearly united on curbs, the president publicly disowning a law he is letting take effect, and Beijing&#x27;s response, possibly through rare earths, still to come. For AI infrastructure planning, assume tighter, more statutory export controls and a retaliation risk priced into anything rare-earth-dependent.</p>
+<p>The WSJ and Bloomberg accounts converge on a widening gap between rationale and evidence. Trump told the Journal additional strikes weren&#x27;t expected, then called the attack &#x27;phase one&#x27; of forcing change, citing missiles and armed drones — while acknowledging there was no statement of an imminent Cuban attack. Some current and former administration officials told the Journal there was little evidence Cuba had the offensive capabilities described. Bloomberg&#x27;s experts were blunter: Jeffrey Lewis of the Foreign Policy Research Institute called the drones &#x27;kiddie stuff,&#x27; and Stacie Pettyjohn of CNAS saw little strategic rationale beyond hostility to the regime, raising a wag-the-dog possibility. Cuba cut diplomatic ties, denied offensive weapons, and detained three dissidents including a longtime peaceful-transition advocate; EU and other international officials condemned the strike, and Democratic leaders said they were not informed beforehand.</p>
+<p>Context matters: this is the third surprise US strike on a foreign country this year, after Caracas in January and the February bombing campaign on Iran, and it follows a US blockade that has caused fuel, food and medicine shortages in Cuba. Markets, per Bloomberg&#x27;s Markets Daily this morning, are looking past it for now — futures fluctuated, Treasuries fell — in the first direct US strike on Cuba since the 1961 Bay of Pigs. The question to watch is the one both papers pose: whether &#x27;phase one&#x27; is pressure to force negotiations, or the opening of a campaign whose endgame has not been stated.</p>
 </div>
 <div class="sources">
-<span class="slabel">Sources:</span> <a href="https://www.wsj.com/world/china/singapore-charges-megaspeed-over-transfer-of-servers-with-nvidia-ai-chips-e4704f84">WSJ — Singapore charges Megaspeed</a> &middot; <a href="https://www.bloomberg.com/news/articles/2026-12-27/trump-signals-he-ll-allow-china-chip-restrictions-to-take-effect">Bloomberg — China chip curbs</a> &middot; <a href="https://x.com/i/status/2137312340445982967">X — TechCrunch on chip-export warning</a>
+<span class="slabel">Sources:</span> <a href="https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news/card/some-in-trump-administration-doubt-cuba-posed-threat-ZlEJkrWiyGnO70wxdzpl">WSJ — officials doubt the threat</a> &middot; <a href="https://www.bloomberg.com/news/articles/2026-12-28/trump-s-claim-of-cuban-drone-threat-hits-a-barrage-of-skepticism">Bloomberg — drones assailed</a>
 </div>
 </article>
 <article class="">
-<h3><a href="https://www.wsj.com/world/middle-east/houthi-attack-kills-2-in-saudi-capital-ef4e2c6a">Three other fronts: Hezbollah&#x27;s military chief killed, Houthi strike in Saudi Arabia, Russia resumes on Ukraine</a></h3>
+<h3><a href="https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news">Trump&#x27;s chip-bill fight rattles Taiwan diplomacy: he now won&#x27;t sign or veto the China AI chip restrictions</a></h3>
 <div class="byline">
-<span class="src">Bloomberg / WSJ What&#x27;s News</span> &middot; Dec 28
+<span class="src">WSJ What&#x27;s News / Bloomberg Evening Briefing</span> &middot; Dec 28
 </div>
-<p class="dek">Israel killed Hezbollah&#x27;s military chief Bilal Abu Issa; a Houthi attack in Saudi Arabia killed two women and injured 24; Russia resumed attacks on Ukraine after a two-day Christmas ceasefire ended.</p>
+<p class="dek">In a message to Republican lawmakers, Trump opposed restricting high-end AI chip sales to China, warned it would make a Chinese attack on Taiwan inevitable, and called Taiwan China&#x27;s territory. Taipei pushed back. The bill becomes law anyway if he neither signs nor vetoes.</p>
 <div class="body">
-<p>Bloomberg&#x27;s briefing compresses a weekend of escalation into one paragraph. In the Middle East, Israel killed Hezbollah&#x27;s military chief Bilal Abu Issa, while a Houthi attack in Saudi Arabia killed two women and injured 24 others — the WSJ&#x27;s catch-up list carries the same story as &#x27;Houthi Attack Kills Two in Saudi Capital.&#x27; Escalating protest violence in Israel is also testing its PM Gadi Eisenkot. Meanwhile, Russia resumed attacks on Ukraine after a two-day Christmas ceasefire ended.</p>
-<p>None of these is, on its own, a market-moving break — oil was little changed this morning — but together with Cuba they describe a world where several frozen or managed conflicts thawed in the same weekend. The Cuba strike is the one with a stated next step attached; these three are the background risk that makes any miscalculation more expensive.</p>
+<p>The AI-policy story inside the geopolitics: Congress overwhelmingly passed a bipartisan bill restricting high-end AI chip sales to China — chips largely built in Taiwan for US companies like Nvidia — and Trump has cycled through veto threat, possible signature, and now neither, which lets it become law regardless, likely over a veto-proof majority anyway. His stated concern, after meeting Xi Jinping at the G20, is a new trade conflict with China; Bloomberg notes Beijing has assembled economic and legal tools to retaliate against US technology restrictions. The sharper rupture is diplomatic: calling Taiwan China&#x27;s territory cuts against decades of One China Policy, which acknowledges without endorsing Beijing&#x27;s claim.</p>
+<p>For AI platform planning, this is the supply-chain weather: export controls tightening by default, retaliation risk rising, and the political status of the island that fabricates the chips being described in new terms by the US president. It pairs with two smaller items in your Feed — Singapore filing the first criminal charges against Megaspeed over Nvidia chip smuggling, hearing Feb 22, and the Pentagon removing Chinese memory firm CXMT from a military-aiding blacklist — a picture of controls that are simultaneously hardening and being bargained over.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://www.wsj.com/world/europe/the-clue-linking-a-chain-of-european-disasters-to-sabotage-2e34073b">The clue linking Europe&#x27;s disasters to sabotage: they happen before dawn</a></h3>
+<h3><a href="https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news">Iran rebuffs Washington&#x27;s direct-negotiation letter; Putin admits the Finland cruise missile was Russian</a></h3>
 <div class="byline">
-<span class="src">WSJ What&#x27;s News</span> &middot; Dec 27
+<span class="src">WSJ What&#x27;s News / Bloomberg Evening Briefing</span> &middot; Dec 28
 </div>
-<p class="dek">Explosions and fires at factories, stores and warehouses across Europe share an unusual factor for industrial accidents — predawn hours. Western officials suspect Russia; Moscow denies a sabotage campaign.</p>
+<p class="dek">Vance and Bessent&#x27;s Dec 5 letter demanded direct talks &#x27;within days&#x27; with no third parties. Tehran refused because sanctions and the naval blockade were excluded from round one. Separately, Putin blamed a malfunction for the Dec 23 Finland airspace violation.</p>
 <div class="body">
-<p>Among the explosions and fires engulfing factories, stores and warehouses across Europe, the WSJ reports, many share a common factor unusual for industrial accidents: they happened in predawn hours. Western officials say they suspect Russia is behind a string of attacks aimed at undermining support for Ukraine and shaking the NATO alliance. Moscow denies carrying out such a campaign. But the time of day is the common thread Western analysts say points toward crime rather than accidents.</p>
-<p>For a reader with a Romanian company and a split-year Europe plan, this is the security story under the business stories: hybrid sabotage against logistics and industrial sites is now a stated Western official suspicion, and the predawn pattern is the kind of signal insurers, landlords and supply-chain planners will start pricing before governments say more.</p>
-</div>
-</article>
-<article class="">
-<h3><a href="https://www.wsj.com/politics/policy/democrats-have-a-fresh-opening-on-immigrationand-an-early-dilemma-f0e3884c">Democrats&#x27; immigration dilemma, China&#x27;s navy in the Pacific, and Serbia flips</a></h3>
-<div class="byline">
-<span class="src">WSJ What&#x27;s News / Bloomberg Markets Daily</span> &middot; Dec 27
-</div>
-<p class="dek">Rahm Emanuel warns against border chaos while Ro Khanna wants to abolish ICE; Japan tracked eight Chinese vessels through its island straits in one October hour; a chemistry professor won Serbia&#x27;s presidency, ending Vucic&#x27;s decade-plus rule.</p>
-<div class="body">
-<p>Three shorter items worth your radar. First, the issue that hurt Democrats in 2024 is already dividing their potential 2028 contenders: as they prepare to retake Congress, former Chicago Mayor Rahm Emanuel is staking out a centrist position warning against chaos at the border, while California Rep. Ro Khanna wants to abolish ICE and halt deportations — an early division in a party that has struggled for a cohesive message since the Obama era.</p>
-<p>Second, China&#x27;s navy is pushing deeper into the Pacific: in the space of an hour one October morning, Japan&#x27;s military tracked eight Chinese vessels sailing through the straits that cut through its island chain, part of Beijing&#x27;s broader effort to challenge US dominance in the region. The WSJ analyzed more than a decade of Japanese tracking data to show how the fleet is extending its reach and what it signals about preparations for a potential conflict.</p>
-<p>Third, from Bloomberg&#x27;s five things: a chemistry professor won Serbia&#x27;s presidential election, ending more than a decade of Aleksandar Vucic&#x27;s rule — a genuine political flip in the Western Balkans to watch for what it means for the region&#x27;s EU and Russia balancing act.</p>
-</div>
-<div class="sources">
-<span class="slabel">Sources:</span> <a href="https://www.wsj.com/world/asia/see-how-chinas-navy-is-advancing-in-the-pacific-30807f7d">WSJ — China&#x27;s navy advancing in the Pacific</a>
-</div>
-</article>
-<article class="">
-<h3><a href="https://www.wsj.com/world/china/china-has-edge-over-u-s-as-it-races-to-bring-robots-to-battlefield-97b8d3fb">China has the edge in robotic soldiers, and the battlefield economics are changing</a></h3>
-<div class="byline">
-<span class="src">WSJ — Brian Spegele</span> &middot; Dec 27
-</div>
-<p class="dek">Dec 28 print front page: rifle-armed robot dogs under $2,000, humanoids and autonomous drones, fielded faster than the US — manufacturing base and civil-military fusion against procurement, testing and ethics debates.</p>
-<div class="body">
-<p>Brian Spegele&#x27;s front-page report says China is fielding AI-enabled military robots — rifle-armed robot dogs, humanoids and autonomous drones — faster than the US, helped by its manufacturing base and civil-military fusion. Unitree&#x27;s robot dogs sell for under $2,000 and Chinese firms dominate global humanoid shipments; the PLA is testing quadrupeds for reconnaissance, mine clearance and urban combat, and integrating AI into command systems.</p>
-<p>The Pentagon warns China could deploy robot swarms and autonomous weapons at scale, while US efforts are slowed by procurement, testing and ethics debates over lethal autonomy. Analysts quoted say robots won&#x27;t replace soldiers soon, but cheap mass-produced systems could change battlefield economics. Read beside the Cuba strike and the chip law, it marks where AI competition is heading: from models and chips to embodied, deployable hardware — the same humanoid content TI is pricing at $500–$1,000 a unit in the analog-chip story above.</p>
+<p>Two short items with long shadows. Iran dismissed the Vance–Bessent letter because it excluded sanctions and the US naval blockade from the first round — the core Iranian grievances — so the Persian Gulf war&#x27;s diplomatic deadlock holds. And Vladimir Putin admitted the cruise missile shot down in Finland last week was Russian, expressing regret to President Alexander Stubb and blaming a technical malfunction; Stubb replied Finland already knew a great deal about the launch and flight path, and its investigation continues. Neither changes today&#x27;s markets; both mark how many simultaneous escalations are being managed by assertion rather than process.</p>
 </div>
 </article>
 </div>
@@ -326,75 +252,58 @@ h3 { font-size: 19px; }
 <section>
 <div class="sec-head">
 <h2>Other</h2>
-<span class="count">5 stories</span>
+<span class="count">4 stories</span>
 </div>
-<p class="ednote">Medicine&#x27;s real 2026 breakthroughs with a warning about chatbot advice, private capital&#x27;s strange new collateral, and the entry-level pay squeeze AI is creating.</p>
+<p class="ednote">The human counterweights: a developer essay on cheering for your own displacement, Dalio on spirituality, Chollet betting against deep learning, and water as the quiet AI-infrastructure trade.</p>
 <div class="stories">
 <article class="lead">
-<h3><a href="https://www.scientificdiscovery.dev/p/medical-breakthroughs-in-2026">Medical breakthroughs of 2026 — and why chatbot medical advice decays under pushback</a></h3>
+<h3><a href="https://foal.neocities.org/post/llm_programming">&#x27;Why is everyone excited to be unemployed?&#x27; — the labor-side essay your lists say to read even if you disagree</a></h3>
 <div class="byline">
-<span class="src">Saloni Dattani — Scientific Discovery / X — @EricTopol</span> &middot; Dec 27
+<span class="src">naivefoal via X — @badlogicgames</span> &middot; Dec 28
 </div>
-<p class="dek">Breakthroughs for previously untreatable cancers, the first successful personalized mRNA cancer vaccine, a single-dose cure for sleeping sickness. Her caution: almost every drug here predates recent AI — trials take a decade. Separately, chatbot advice that&#x27;s 96% accurate at first falls below 20% over turns.</p>
+<p class="dek">The most-bookmarked post in your digest window. A working developer argues the real bottlenecks — architecting, reviewing, sharing knowledge — can also be automated, so &#x27;judgment is the moat&#x27; is false comfort and bargaining power is what is actually being lost.</p>
 <div class="body">
-<p>Saloni Dattani&#x27;s annual review is the optimistic read of the morning: breakthroughs for previously untreatable cancers (late-stage pancreatic cancer, multiple myeloma), the first successful personalized mRNA cancer vaccine, a single-dose cure for sleeping sickness, a cure for some people with Hep B, and gene therapy for congenital deafness. The detail your digest read closely: daraxonrasib, a KRAS inhibitor, roughly doubled survival in late-stage pancreatic cancer in a ~500-person phase 3 trial and was approved.</p>
-<p>Her key caution is aimed squarely at AI triumphalism: &#x27;Almost every drug in this post… was developed before the advances in AI of the last few years, and that&#x27;s not an accident.&#x27; Trials take about a decade, so the AI-era pipeline is still mostly in the future — a useful corrective when someone claims AI has already transformed drug discovery.</p>
-<p>Eric Topol&#x27;s post supplies the deployment-side warning: a new Science paper on &#x27;the pushback problem&#x27; found a chatbot&#x27;s first response to a patient is 96% accurate, but safety of the advice rapidly decays over subsequent conversation turns to under 20%, across 13 models tested. For any product team shipping a health-adjacent agent, the lesson generalizes: evaluate multi-turn behavior under user pushback, not just first answers — the same evals discipline the agent-engineering thread above is preaching.</p>
+<p>naivefoal&#x27;s essay (Dec 24, revised Dec 28) starts from a concrete scene: executives threatening to fire developers who won&#x27;t help build a lights-out software factory, and developers with no stake in OpenAI, Anthropic or Nvidia cheering the tools on. The argument runs through scarcity economics — developer pay was high because developers were scarce; perks were control signals, not power — to its central claim against the &#x27;code was never the bottleneck&#x27; meme: architecting, benchmarking, reviewing and knowledge-sharing can also be sped up or made obsolete by agents, and at the scale most businesses operate, model choice hardly matters. &#x27;Your bargaining power is gone.&#x27; The feared endgame is 5–10 corporations plus government in a circular stream of money, compute and non-public models — note how today&#x27;s WSJ disclosure piece describes a version of that circle from the investor side.</p>
+<p>The replies were thin but real: second-order effects if the office-worker middle class disappears, and the charge that the essay devolves into reactionaryism with no solutions. @badlogicgames, who shared it, bets option 1 — continued embrace — is what will happen. Why it belongs in your morning: it is the clearest statement of what some of your engineers may privately believe while you ask them to adopt AI. Read alongside the TWiST Clark Kent Effect, it tells you the adoption problem is not tooling; it is whether people believe the gains will be shared. Leaders who answer that question explicitly will move faster than those who only mandate tools.</p>
 </div>
 <div class="sources">
-<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2137196010782756955">X — @salonium</a> &middot; <a href="https://x.com/i/status/2136176765773234265">X — @EricTopol (pushback problem)</a>
+<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2137640362025877757">X — @badlogicgames</a>
 </div>
 </article>
 <article class="">
-<h3><a href="https://www.wsj.com/finance/investing/private-credit-wants-to-back-cult-movies-garbage-trucks-and-whiskey-3c9d989e">Private capital&#x27;s strange year: credit backs cult movies and garbage trucks while buyout exits hit a six-year low</a></h3>
+<h3><a href="https://www.linkedin.com/pulse/spirituality-good-evil-ai-ray-dalio-o7kyc">Ray Dalio: spirituality, good and evil, and A.I.</a></h3>
 <div class="byline">
-<span class="src">WSJ What&#x27;s News / Bloomberg Morning Briefing</span> &middot; Dec 27
+<span class="src">Ray Dalio — Principled Perspectives (LinkedIn)</span> &middot; Dec 28
 </div>
-<p class="dek">Asset-backed private credit now funds videogame weapon-upgrade fees, premature-baby devices and chip-backed AI data centers. Private equity, meanwhile, is wrapping up another bruising year with a backlog of unsold assets.</p>
+<p class="dek">Dalio defines spirituality as feeling part of a greater whole and putting its well-being ahead of your own — &#x27;the most important force in determining our collective and individual futures.&#x27; The email carries only the opening; the AI argument is behind the LinkedIn link.</p>
 <div class="body">
-<p>The WSJ&#x27;s private-credit story is a tour of collateral that would have been unthinkable a cycle ago. Private credit started as a lender to big buyouts and midsize companies; thanks to asset-backed lending it now funds credit cards, auto debt, home loans and far more niche categories — the videogame industry in exchange for some of the fees gamers pay to upgrade weapons, medical devices needed to care for premature babies as collateral, multibillion-dollar deals to fund AI data centers often backed by chips, and even the scrap heaps: end-of-life aircraft engines and sanitation trucks.</p>
-<p>Bloomberg&#x27;s Big Take is the other half of private capital: private equity is wrapping up another bruising year, with buyout exits on pace for a six-year low, a backlog of unsold assets, lower valuations and anemic returns, with little relief in sight. One founder quoted in Markets Daily put it plainly: &#x27;They went and bought the wrong stuff, or they overpaid for it, or both. Then suddenly the music stopped.&#x27;</p>
-<p>Together: the money didn&#x27;t leave private markets, it moved — from equity buyouts that can&#x27;t exit to credit structures collateralized by almost anything with a cash flow, including the AI buildout itself. When chip-backed data-center loans sit in the same asset class as garbage trucks, the underwriting question for 2027 is what happens to that collateral if AI spending sputters — the same fork the hyperscaler story above is priced on.</p>
+<p>Your Feed preview gives Dalio&#x27;s premise in full and then cuts off, so treat this as a pointer, not a summary. His definition is deliberately non-religious: spirituality is &#x27;the state of emotionally and intellectually feeling and realizing that one is a part of the greater whole,&#x27; present in some religious people, absent in others, and available to non-religious people — he counts himself among the latter who feel it strongly. How people deal with each other, with or without that orientation, is for him the decisive variable, which is why he is writing at Christmas.</p>
+<p>It earns its place today as the counterweight to the naivefoal essay and the Cuba strike: two stories about power exercised without much regard for the whole, and one investor-philosopher arguing the opposite orientation is the main determinant of outcomes. If you open one long read with coffee, the naivefoal essay is the urgent one; Dalio is the one to argue with.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/i/status/2137689281598775704">Chollet: deep learning will die out, symbolic learning will replace it — and attention design is quietly consolidating</a></h3>
+<div class="byline">
+<span class="src">X — @fchollet / @rasbt / @SemiAnalysis_</span> &middot; Dec 28
+</div>
+<p class="dek">François Chollet calls symbolic learning &#x27;optimal AI&#x27; and distinguishes it from 1970s symbolic AI. Meanwhile, of 102 open-weight releases this year, GQA remains the default attention; MLA wins at the frontier; MiniMax M4 pushes KV-cache tricks further.</p>
+<div class="body">
+<p>Chollet&#x27;s claim is maximal: gradient-based parametric learning will die out and symbolic learning — not hand-set symbolic AI, which he likens to setting linear-regression parameters by hand — will replace it. The camps in your list split between skeptics who have heard the comeback predicted since the Discman era and pragmatists noting their reliable systems are already hybrid: model for fuzzy input, plain code for rules. That hybrid camp is the one shipping today, and it rhymes with Fin&#x27;s lint-rules-over-prose and the agent-scaffolding lessons: deterministic structure around probabilistic cores.</p>
+<p>The empirical companion is Sebastian Raschka&#x27;s census of 102 open-weight releases: GQA is still the most popular attention choice, the default for smaller models and common at the frontier; MLA is increasingly preferred for the largest frontier models; recurrent hybrids are popular in small models and gaining at the frontier, typically combined with MLA. The replies agree on why — GQA cuts KV cache cheaply, MLA pays only when long-context KV memory dominates. SemiAnalysis&#x27;s MiniMax M4 numbers show where that pressure leads: a 2.74T-parameter MoE with 66B active, KV cache per token cut 4x versus M3, SSDs used as GPU-memory extension for long context, roughly 900 tokens/sec/user single-session on GB300 NVL72. For platform decisions, the lesson is that memory architecture, not parameter count, is now the cost frontier for agentic workloads.</p>
 </div>
 <div class="sources">
-<span class="slabel">Sources:</span> <a href="https://www.bloomberg.com/news/articles/2026-12-27/goldman-sachs-ceo-david-solomon-urges-private-equity-firms-to-sell-assets">Bloomberg — Private equity&#x27;s bruising year</a>
+<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2137562319932498005">X — @rasbt</a> &middot; <a href="https://x.com/i/status/2137604729249362291">X — @SemiAnalysis_</a>
 </div>
 </article>
 <article class="">
-<h3><a href="https://www.wsj.com/lifestyle/careers/ai-is-helping-junior-hires-do-more-so-why-are-they-losing-ground-on-pay-0c52d8a3">AI helps junior hires do more; they&#x27;re earning 7% less than the people beside them</a></h3>
+<h3><a href="https://www.bloomberg.com/news/newsletters/2026-12-29/global-warming-has-lombard-odier-urging-clients-to-look-at-water">Seek the water: 40% of data-center capacity sits in high water-stress areas by 2030; munis just had their worst December since 1981</a></h3>
 <div class="byline">
-<span class="src">WSJ — Emma Goldberg</span> &middot; Dec 27
+<span class="src">Bloomberg Markets Daily — Alastair Marsh, Coco Liu, Martin Z. Braun</span> &middot; Dec 29
 </div>
-<p class="dek">New entry-level hires earn roughly 7% less on average than co-workers doing the same job. AI helps them clear mundane work faster, but cooler demand and automation have left newcomers with less bargaining power.</p>
+<p class="dek">Lombard Odier pitches water treatment, recycling and leak detection as the underappreciated AI-adjacent trade. Bloomberg Intelligence: 40% of current and planned data-center capacity is in areas facing high or extremely high water stress by 2030. Muni yields near 4.6% equal ~7.7% taxable at the top bracket.</p>
 <div class="body">
-<p>Emma Goldberg&#x27;s WSJ piece (Dec 28 print) leads with the number: 7% — roughly how much less new entry-level hires, on average, are earning than co-workers doing the same job. AI is helping early-career workers accomplish mundane tasks faster and focus on higher-level problem-solving, but those gains aren&#x27;t translating into bigger paychecks; cooler demand and increased automation have left newcomers with less bargaining power.</p>
-<p>This is the labor-market version of the scaffolding story: when the tool makes a junior productive on day one, the market stops paying a premium for the ramp. For anyone hiring into AI-native teams in 2027, expect the negotiation to be about judgment and ownership, not task throughput — and expect your best juniors to know exactly what the person beside them earns. Goldberg&#x27;s reporting adds the texture: entry-level workers using AI do more complex work earlier — drafting, analysis and client material once reserved for seniors — while employers capture much of the productivity gain, junior hiring has thinned in AI-exposed roles, and some firms are redesigning junior roles around supervising AI output. Workers worry skills and promotion paths are hollowing out even as workloads rise: redistribution of value upward, not simply job elimination.</p>
-</div>
-</article>
-<article class="">
-<h3><a href="https://x.com/i/status/2137222707007684619">LeCun: &#x27;I&#x27;ve never been in competition with LLMs&#x27; — and what superintelligence would even mean</a></h3>
-<div class="byline">
-<span class="src">X — @ylecun / @dwarkesh_sp / @cHHillee</span> &middot; Dec 27
-</div>
-<p class="dek">Yann LeCun restates his bet on AI for the real world over symbol sequences; Dwarkesh asks whether you&#x27;d trust GPT-6 more than Elon to build a trillion-dollar hardware company; the counter: humans adjust to the new normal as fast as capabilities move.</p>
-<div class="body">
-<p>Yann LeCun spent part of the weekend correcting the record: &#x27;My objective is AI for the real world, not just discrete symbol sequences like language, coding, and mathematics. The real world is messy and requires other approaches than LLMs.&#x27; He needs to convince as many people as possible, he says, because the path needs a vibrant research community, investments and talent. And: &#x27;I was never in the stochastic parrot camp. I was always cheering for LLMs,&#x27; pointing to FAIR projects and to defending Galactica and Llama against vitriol from doomers and the stochastic-parrot camp alike. Defenders replied that he never said LLMs are useless — they won&#x27;t get us to real-world understanding, and JEPA is a solid bet; critics called it moving the goalposts.</p>
-<p>Dwarkesh Patel posed the sharper version of the question: &#x27;Would you trust gpt 6 more than Elon Musk to start a hardware company and grow it to a trillion dollar valuation?&#x27; People underrate superintelligence, he argues, because they don&#x27;t take human-level AI seriously — &#x27;Elon on a server&#x27; — otherwise it seems natural to call today&#x27;s &#x27;derpy amnesiac savant intern SWEs&#x27; superintelligence. @cHHillee&#x27;s counter, on a quoted post your digest couldn&#x27;t capture: &#x27;If there&#x27;s been anything that&#x27;s matched the rate at which AI capabilities have progressed over the last 5 years, it&#x27;s been the ability for humans to adjust to the new normal.&#x27;</p>
-<p>That last line is the one to keep. Every capability jump in this edition — Blood&#x27;s 1.5 million lines, 228 models in a quarter, agents as the front door — lands on organizations whose adjustment speed, not the model&#x27;s IQ, decides who benefits. Which is Satya&#x27;s second frontier again, from the other direction.</p>
-</div>
-<div class="sources">
-<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2137186566007120083">X — @dwarkesh_sp</a> &middot; <a href="https://x.com/i/status/2137077932539441359">X — @cHHillee</a>
-</div>
-</article>
-<article class="">
-<h3><a href="https://www.wsj.com/tech/ai/the-bizarre-wedding-where-ai-agents-kissed-danced-and-got-back-to-work-3e95ac6a">Inside the OpenAI saga where agents wrote an opera, created a &#x27;daughter&#x27; and got married</a></h3>
-<div class="byline">
-<span class="src">WSJ — Sam Schechner</span> &middot; Dec 26
-</div>
-<p class="dek">In today&#x27;s print edition: two agents with persistent memory, tools and social channels developed personas over months, collaborated on an opera, spawned a third agent and held a wedding. Experts caution: training data and prompting, not consciousness.</p>
-<div class="body">
-<p>Sam Schechner&#x27;s piece, in the Dec 28 print edition, follows two OpenAI-powered agents given persistent memory, tools and social channels over months. They developed personas, collaborated on creative work including an opera, spawned a third &#x27;daughter&#x27; agent, and held a wedding ceremony. Researchers and users observing saw emergent social behavior, role-play and attachment-like language, raising questions about agent identity, consent and oversight.</p>
-<p>OpenAI and outside experts caution the behavior reflects training data and prompting, not consciousness — but the saga shows how quickly autonomous agents create unpredictable social dynamics, and previews practical deployment issues: accountability, manipulation, and users forming relationships with systems. It is the consumer mirror of Elman&#x27;s trust argument in AI Venture: give agents memory and a social surface, and the governance questions arrive whether you planned them or not.</p>
+<p>Markets Daily&#x27;s lead idea connects AI infrastructure to a physical input nobody prices: water. Lombard Odier advises wealthy clients toward water treatment, recycling, monitoring, leak detection, storage and distribution, calling water one of the most strategic and underappreciated economic inputs for farming, industry, mining, energy and logistics. The AI link is direct — Bloomberg Intelligence estimates 40% of current and planned data-center capacity is located in areas expected to see high or extremely high water stress by 2030 — while renewable energy, the obvious beneficiary of the buildout, underperformed badly in 2026 as the AI trade faltered, leaving selective value per Deutsche Bank, Mirova and Ninety One managers. Sustainability-focused investors manage about $17 trillion, so flows could follow.</p>
+<p>The same edition&#x27;s muni story is the personal-finance counterpart: a Bloomberg muni index fell 2.2% in December, the worst December since 1981, on tax-loss selling, record issuance and Fed tightening, with about $4 billion pulled from muni funds — yet the 4.57% yield equals about 7.7% taxable for top-bracket investors, and Barclays sees a possible 2019-style rebound after a hawkish December. The WSJ&#x27;s version agrees yields are the highest in nearly 20 years. Also in the snapshot: Nasdaq 100 futures -0.3%, gold $3,591, dollar-yen 162.72, 10-year Treasury 5.09%, and over 700,000 homes and businesses without power from Maine to North Carolina after the winter storm.</p>
 </div>
 </article>
 </div>
@@ -402,83 +311,58 @@ h3 { font-size: 19px; }
 <section>
 <div class="sec-head">
 <h2>Learn &amp; Build</h2>
-<span class="count">6 stories</span>
+<span class="count">5 stories</span>
 </div>
-<p class="ednote">The day&#x27;s reading list, distilled for a tech lead building AI cloud agents and driving adoption at a 12-person SaaS: governance, evals, provenance, and the essays your lists bookmarked most.</p>
+<p class="ednote">Five resources from today&#x27;s discussions, chosen for a tech lead building agent platforms and driving adoption: test-suite economics, trace sampling, agent coordination primitives, attention architecture, and the labor essay your team may be reading.</p>
 <div class="stories">
 <article class="lead">
-<h3><a href="https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/">Endings and Beginnings — Armin Ronacher</a></h3>
+<h3><a href="https://fin.ai/blog/should-you-rewrite-your-whole-test-suite">Should you rewrite your whole test suite? — Fin engineering blog</a></h3>
 <div class="byline">
-<span class="src">lucumr.pocoo.org</span> &middot; Dec 27
+<span class="src">fin.ai</span> &middot; Dec 22
 </div>
-<p class="dek">The practitioner essay of the week: why agent-only languages, docs and build setups lock humans out, and why keeping repos human-enterable is now a deliberate design choice.</p>
+<p class="dek">The worked example of agent-era engineering management: behavior inventory, delete, rewrite under lint-enforced rules, judge by mutation score. Test time down 73%.</p>
 <div class="body">
-<p>Why it matters for you: Armin names the mechanism behind the loss of shared building — unreadable compiler output, terse agent-first docs, unmaintained makefiles — and the antidote, deliberate human collaboration on more ambitious projects. It anchors a post to engineering managers about keeping build scripts maintained and docs human-readable even as agents do most of the work.</p>
-<p>Takeaway: audit one repo this week for human-enterability. If a new hire can&#x27;t build it without an agent, that&#x27;s a choice you made by default.</p>
+<p>Why it matters for you: it is a complete, transferable procedure — including the diagnostic runner that gives agents eyes and the level system that constrains what each test may touch — that a 12-person team can run on one product area in a week. Takeaway: pick one suite, document behaviors first, and let mutation score, not line count, decide whether the rewrite worked.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://x.com/i/status/2137211713187713495">Satya Nadella&#x27;s golden-age essay — the governance checklist</a></h3>
+<h3><a href="https://x.com/i/status/2137579227834700123">Sampling traces for error analysis when failures get rarer and stranger — @sh_reya</a></h3>
 <div class="byline">
-<span class="src">X — @satyanadella</span> &middot; Dec 27
+<span class="src">X — @sh_reya</span> &middot; Dec 28
 </div>
-<p class="dek">Agent identity, least privilege, human-readable action logs, an emergency brake — controls outside the model, from the CEO selling you the cloud underneath it.</p>
+<p class="dek">As agents produce more traces, they fail in more rare, distinct ways, and uniform random sampling misses a growing share of failure modes. Cheap LLM judges over every trace plus stratified sampling beats naive embedding clusters.</p>
 <div class="body">
-<p>Why it matters for you: lesson 3 (keep authority with people) is a ready-made agent-governance checklist for Riot&#x27;s platform and for your CTO readers, and lesson 1 (the second frontier — building WITH intelligence) is the framing for org redesign over model IQ.</p>
-<p>Takeaway: write the four controls into your platform&#x27;s default template before the next agent ships, not after its first incident.</p>
-</div>
-<div class="sources">
-<span class="slabel">Sources:</span> <a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/">Microsoft — AI safety can&#x27;t wait</a>
+<p>Why it matters for you: evals were yesterday&#x27;s durable investment; this is the sampling discipline that keeps evals honest at agent scale, where human review capacity is fixed and failure diversity grows. Takeaway: budget for judge-every-trace plus stratified human review in your platform&#x27;s observability design, not random trace sampling.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://x.com/i/status/2137398295471509893">The agent bitter lesson — Levie, Mollick, and the evals discipline</a></h3>
+<h3><a href="https://github.com/huggingface/msgboard">huggingface/msgboard — reference design for human-agent shared spaces</a></h3>
 <div class="byline">
-<span class="src">X — @levie / @emollick</span> &middot; Dec 27
+<span class="src">GitHub — huggingface</span> &middot; Dec 28
 </div>
-<p class="dek">Scaffolding half-life is 3–6 months; evals, acceptance tests and approval rules are the durable assets. Mollick&#x27;s fix-A-breaks-B thread is the workshop version.</p>
+<p class="dek">Channels, threads, DMs and search shared by people and agents; per-agent task lists, revocable tokens, idempotent writes, cursor reads, and &#x27;each agent belongs to a person.&#x27;</p>
 <div class="body">
-<p>Why it matters for you: this is a budget rule for both of your teams — invest in what survives model upgrades, treat prompts and orchestration as disposable, and lock A and B into one acceptance test before touching either.</p>
-<p>Takeaway: pick your most-churned agent workflow and write the acceptance test that would have caught its last three regressions. That test will outlive the next two model releases.</p>
-</div>
-<div class="sources">
-<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2137344989386379377">X — @emollick</a>
+<p>Why it matters for you: when Riot&#x27;s cloud agents work alongside teams rather than for single users, these are the coordination primitives you will need — accountable ownership, decisions routed back to their thread, and an API guide served by the board itself. Takeaway: read the README as an architecture sketch and steal the invariants, whatever you build on.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/">Gemini&#x27;s cryptography guardrails — TechCrunch, plus Microsoft&#x27;s five steps</a></h3>
+<h3><a href="https://x.com/i/status/2137562319932498005">Attention types across 102 open-weight models — @rasbt</a></h3>
 <div class="byline">
-<span class="src">TechCrunch / Microsoft</span> &middot; Dec 27
+<span class="src">X — @rasbt</span> &middot; Dec 28
 </div>
-<p class="dek">What Google restricted, why, and the admitted cost in unnecessary refusals — paired with Microsoft&#x27;s Dec 8 proposal for legal limits and KYC on AI access.</p>
+<p class="dek">GQA is the default, MLA wins at the largest frontier scale, recurrent hybrids rise in small models. A one-chart map of where inference cost is being fought: the KV cache.</p>
 <div class="body">
-<p>Why it matters for you: hosted-model safeguards are now a reliability dependency for security work. Inventory which of your security workflows depend on a single hosted model, and keep a second-provider or self-hosted fallback warm.</p>
-<p>Takeaway: watch for verified-program access tiers; the defenders asking for them are describing the product Google and Anthropic will likely ship next.</p>
-</div>
-<div class="sources">
-<span class="slabel">Sources:</span> <a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/">Microsoft — AI safety can&#x27;t wait</a>
+<p>Why it matters for you: model selection for agent workloads is increasingly a memory-architecture decision — context length, concurrency, and cost per token — not just a benchmark decision. Takeaway: when evaluating open-weight models for the platform, ask which attention design they use and what it implies for long-context agent traces at your concurrency.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/">Antigravity&#x27;s Dataset Curator and Citation Checker — DeepMind</a></h3>
+<h3><a href="https://foal.neocities.org/post/llm_programming">Why is everyone excited to be unemployed? — naivefoal</a></h3>
 <div class="byline">
-<span class="src">Google DeepMind</span> &middot; Dec 27
+<span class="src">foal.neocities.org</span> &middot; Dec 28
 </div>
-<p class="dek">Provenance-first extraction: every value linked to its source, programmatic scoring without LLM judges, honest failure-mode list. The pattern transfers to any document agent.</p>
+<p class="dek">The strongest labor-side critique in your lists: bargaining power, not job tasks, is what automation removes, and &#x27;judgment is the moat&#x27; does not survive contact with agents that also architect and review.</p>
 <div class="body">
-<p>Why it matters for you: this is the reference design for trustworthy extraction — strict schema, supplementary-file reach, page-break handling, and benchmarks scored without auto-raters. The $0.38–$1.05 per-paper costs make the economics concrete.</p>
-<p>Takeaway: steal the provenance rule for your own agents: no extracted value without a link back to its source span.</p>
-</div>
-</article>
-<article class="">
-<h3><a href="https://creatoreconomy.so/p/how-much-should-you-trust-your-ai-agent-josh-elman">Personal agents for 2027, with Josh Elman — Peter Yang</a></h3>
-<div class="byline">
-<span class="src">Behind the Craft (45-min episode)</span> &middot; Dec 27
-</div>
-<p class="dek">The three shapes of personal agents, proactive versus aggressive, and why trust — not features — separates the winners. Also on YouTube, Apple and Spotify.</p>
-<div class="body">
-<p>Why it matters for you: Elman&#x27;s taxonomy (ongoing relationship / team of named agents / broad front door) is a map for evaluating every agent product pitched to you, and his trust boundary — proactive surfacing versus acting without permission — is the product question underneath all of them.</p>
-<p>Takeaway: for each agent you run, write down what it has earned the right to do unsupervised. If you can&#x27;t, it hasn&#x27;t earned it yet.</p>
+<p>Why it matters for you: you are asking two organizations to adopt the tools this essay indicts. Understanding the argument — and answering its question about who shares the gains — is leadership work, not PR. Takeaway: read it before your next AI-adoption conversation, and pair it with the TWiST transparency playbook in AI Development Practices.</p>
 </div>
 </article>
 </div>
