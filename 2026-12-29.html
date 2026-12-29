@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Morning Feed</title>
+<style>
+:root { --ink: #1a1a1a; --rule: #1a1a1a; --accent: #8b0000; --muted: #6b6b6b; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f1ea; color: var(--ink);
+       font-family: Georgia, 'Times New Roman', serif; }
+.page { margin: 0 auto; background: #fdfcf8; padding: 30px 30px 44px; }
+.masthead { text-align: center; border-bottom: 4px double var(--rule);
+            padding-bottom: 14px; margin-bottom: 6px; }
+.masthead h1 { margin: 0; letter-spacing: 2px; font-variant: small-caps; }
+.dateline { display: flex; justify-content: space-between; color: var(--muted);
+            font-size: 13px; padding: 8px 2px; border-bottom: 1px solid var(--rule);
+            margin-bottom: 24px; font-style: italic; }
+section { margin-bottom: 32px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px;
+            border-bottom: 2px solid var(--rule); margin-bottom: 14px; }
+.sec-head h2 { margin: 0 0 6px; font-variant: small-caps; letter-spacing: 1px; }
+.sec-head .count { color: var(--muted); font-size: 13px; font-style: italic; }
+.ednote { font-style: italic; color: #4a4a4a; line-height: 1.5;
+          border-left: 3px solid var(--accent); padding-left: 12px;
+          margin: 0 0 18px; }
+article { margin-bottom: 20px; padding-bottom: 18px;
+          border-bottom: 1px dotted #bbb; }
+article:last-child { border-bottom: none; margin-bottom: 0; }
+h3 { margin: 0 0 4px; line-height: 1.3; }
+h3 a { color: var(--ink); text-decoration: none; }
+h3 a:hover { color: var(--accent); text-decoration: underline; }
+.byline { color: var(--muted); font-size: 13px; font-style: italic; margin-bottom: 8px; }
+.byline .src { color: var(--accent); font-style: normal; font-weight: bold; }
+.dek { font-weight: bold; line-height: 1.5; margin: 0 0 8px; }
+.body p { line-height: 1.65; margin: 0 0 10px; }
+.sources { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.sources .slabel { font-style: italic; }
+.sources a { color: var(--accent); text-decoration: none; }
+.sources a:hover { text-decoration: underline; }
+.empty { color: var(--muted); font-style: italic; font-size: 14px; }
+footer { margin-top: 36px; border-top: 4px double var(--rule); padding-top: 12px;
+         text-align: center; color: var(--muted); font-size: 12px; font-style: italic; }
+footer a { color: var(--accent); }
+
+.page { max-width: 1060px; }
+.masthead h1 { font-size: 52px; }
+.sec-head h2 { font-size: 23px; }
+.ednote { font-size: 15px; max-width: 900px; }
+.stories { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+article.lead { grid-column: 1 / -1; }
+article.lead h3 { font-size: 27px; }
+article.lead .dek { font-size: 17px; }
+article.lead .body p { font-size: 16px; }
+h3 { font-size: 20px; }
+.dek { font-size: 15px; }
+.body p { font-size: 14.5px; }
+@media (max-width: 760px) { .stories { grid-template-columns: 1fr; } }
+</style></head><body><div class="page">
+<header class="masthead">
+<h1>The Morning Feed</h1>
+</header>
+<div class="dateline">
+<span>Tuesday, December 29, 2026</span>
+<span>Curated from your HEY Feed</span>
+</div>
+<section>
+<div class="sec-head">
+<h2>AI Development Practices</h2>
+<span class="count">5 stories</span>
+</div>
+<p class="ednote">Trust is today&#x27;s engineering story: a hidden device check in Claude Desktop, and what it forces every team shipping agents to decide about vendor lock-in, transparency, and where the bottleneck moved once code got cheap.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude">Anthropic&#x27;s hidden Claude Desktop fraud check: &#x27;spyware&#x27; to critics, an over-scoped test to Anthropic — data deleted, apology issued</a></h3>
+<div class="byline">
+<span class="src">Claude Team email / X — @GergelyOrosz, @addyosmani</span> &middot; Dec 29
+</div>
+<p class="dek">Anthropic tested a device check on some Free, Pro, Max and Ultra accounts Dec 15–27 without telling users. It never ran on Team or Enterprise. The code, Anthropic admits, was broader than the test required. Update Claude Desktop; the collected data is being deleted.</p>
+<div class="body">
+<p>Your Feed carries Anthropic&#x27;s own email this morning, and your X lists carry the backlash — merged, they are one story about how much trust a vendor can spend. Anthropic says the check was meant to catch bulk fake accounts and resale of access to banned or unsupported regions. It collected hashed device identifiers, hardware and OS details, disk-encryption and antivirus status, connection type including VPN/proxy use, time zone and country, whether the machine was remotely accessed or employer-managed, and whether certain device-disguising tools were present. It did not read chats, documents, or anything typed, and Anthropic says it could not control the device. The iOS and Android apps included related code, now turned off.</p>
+<p>The damaging admission is Anthropic&#x27;s own: the code &#x27;was broader than the test required, and could have allowed for access to data that we did not collect.&#x27; Gergely Orosz called the shipped, initially uninspectable binary spyware and uninstalled Claude Desktop; he is running a one-week no-Anthropic experiment on Codex, Grok Bot, Neon and GLM-5.3. Addy Osmani apologized publicly: humans decide what ships, this should not have gone out as it did, and review is being strengthened. The other camps in your lists are worth hearing too: device fingerprinting is standard anti-fraud practice in banking and payments, and some builders who have fought token-fraud rings are sympathetic — but even the sympathetic version agrees the secrecy and over-scoping were the own goal.</p>
+<p>Two practical takeaways for your roles. First, Orosz&#x27;s warning that corporate security teams returning from holiday will treat Claude Desktop as a red flag — expect questions anywhere personal-plan Claude runs on work machines, and know the exact scope above before you answer them. Second, his broader rule: avoid lock-in to any one vendor for models or harnesses. The concrete version from the replies: run one core workflow on a second provider now, while it is a drill, not during an outage, a pricing change, or a trust incident. That is cheap insurance for both the Riot platform and Binovate — and, notably, Anthropic just became a Claude Partner Network partner&#x27;s vendor for you, which makes the drill more relevant, not less.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2137509371512811597">X — @GergelyOrosz</a> &middot; <a href="https://x.com/i/status/2137782466043654191">X — @addyosmani apology</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://fin.ai/blog/should-you-rewrite-your-whole-test-suite">&#x27;Writing code is now the fastest part&#x27;: planning is the bottleneck, and Fin deleted its whole test suite to prove the point</a></h3>
+<div class="byline">
+<span class="src">X — @levie, @GergelyOrosz, @thorstenball / Fin engineering blog</span> &middot; Dec 28
+</div>
+<p class="dek">Aaron Levie: the new bottlenecks are knowing the coherent thing to build and shipping it safely. Fin&#x27;s worked example: document behaviors, delete the tests, let Claude rewrite them under lint-enforced rules — test time down 73%, mutation score held or improved in five of eight areas.</p>
+<div class="body">
+<p>Gergely Orosz framed it as a speed mismatch: &#x27;We can ship faster than we can plan.&#x27; Either planning speeds up or shipping slows down, because shipping without planning is how you hurt the business. Aaron Levie, after 25 years in software, named the two replacement bottlenecks — knowing the right, coherent things to build a few steps ahead of the coding, and getting product to customers in a safe, secure, reliable way. Product management has to move roughly 10x quicker, he argues, and design systems become gold because UX cannot be the constraint.</p>
+<p>Fin&#x27;s engineering blog is the evidence that this is operational, not rhetorical. Fin ships over 80 PRs an hour into its frontend monorepo, the source grows about 25% every six weeks, and 76% of its engineers said they virtually never read the tests. Their insight: a test&#x27;s value is hard to see, its cost in runtime and flakiness is easy to measure, and writing a test is now virtually free — so rewrite rather than curate. The procedure is disciplined: document every behavior the current tests cover, delete the tests and guidance for that area, have Claude write new tests optimized for speed, then measure. The guardrails are lint rules, not prose — no real timers or sleeps, no reading the clock, no waitFor, no test IDs, no custom timeouts — because guidance gets lost in the messy middle. Each test file declares its level, and the level decides what it may touch. A diagnostic runner gives the agent eyes: what each test cost, what it leaked, and reruns at year-end, leap day, and across DST changes.</p>
+<p>Quality was judged by mutation testing, not line counts — the reply thread&#x27;s sharpest point, since a suite can lose 42% of its lines (Thorsten Ball&#x27;s own subagent rewrite deleted 258,484 of 609,968 test lines) and still catch the same bugs, or quietly stop catching them. Fin&#x27;s closing line is the management lesson: the job has moved up a level — decide what you want from your test suite, then measure and enforce it. For a 12-person SaaS and a platform team alike, that is the template: humans own the behavior list and the quality metric; agents do the rewriting under machine-enforced rules.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2137792466636152922">X — @levie</a> &middot; <a href="https://x.com/i/status/2137592420065759511">X — @GergelyOrosz</a> &middot; <a href="https://x.com/i/status/2137508590424625307">X — @thorstenball</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/i/status/2137635018843603293">Codex builds and previews iPhone apps from an iPhone — no Xcode required</a></h3>
+<div class="byline">
+<span class="src">X — @OpenAIDevs via @gdb, @trq212, @GergelyOrosz</span> &middot; Dec 28
+</div>
+<p class="dek">Describe the iOS app in Codex Cloud, interact with a live preview beside the chat, iterate. Greg Brockman built his first iOS app from his phone. The constraint that moves next is Apple&#x27;s manual App Store review.</p>
+<div class="body">
+<p>OpenAI&#x27;s announcement is simple: describe the app you want in Codex Cloud, interact with a live preview right alongside the chat, and iterate as you go — no Xcode setup. The mechanism, per @trq212, is an iOS-compatible runtime for the browser. Greg Brockman&#x27;s post is the tell: programming for almost 20 years, never built an iOS app, built his first today from his phone. When the setup cost of a whole platform drops to a prompt, the set of people who can prototype on it stops being &#x27;iOS developers.&#x27;</p>
+<p>Gergely Orosz points at the next bottleneck: ChatGPT&#x27;s head of engineering told him this summer that Apple&#x27;s days-long App Store review delays are a real limit on shipping, and Apple now needs to rethink a 19-year-old manual review process. That is Levie&#x27;s second bottleneck in miniature — code got fast, the release gate did not. For your teams, the near-term use is prototyping and internal tools without standing up a mobile toolchain; the strategic watch item is which platform gates (review, signing, distribution) become the new scarce resource as building gets cheap.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2137766204886409402">X — @trq212</a> &middot; <a href="https://x.com/i/status/2137646879030526402">X — @GergelyOrosz</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://twistartups.substack.com/p/zbb-check-your-work-hour-estimates">Check your work-hour estimates against a real paper trail — and beware the &#x27;Clark Kent Effect&#x27;</a></h3>
+<div class="byline">
+<span class="src">This Week in Startups — Lon Harris</span> &middot; Dec 28
+</div>
+<p class="dek">TWiST&#x27;s zero-based budgeting finale: Claude reconstructed actual work sessions from Notion edit history. A docket guessed at 2–2.5 hours took 62–111 minutes of logged editing. Estimates are guesses; platforms already keep the record.</p>
+<div class="body">
+<p>Part 3 of TWiST&#x27;s zero-based budgeting series checks self-estimates against Slack, calendar, and Notion edit history. Lon Harris tested his own recurring task first: five December podcast dockets, edits grouped into sessions with gaps over 20 minutes splitting them, only pre-show edits counted. The paper trail says 62–111 minutes per docket, about 81 on average, against a gut estimate of 2–2.5 hours and a budget assumption of three human hours. He is honest about the limits — reading, clip-watching, and thinking leave no edits, so it is a floor, not a total — but the gap is exactly the conversation a manager should have: where is the unaccounted time going, and is it value or slack?</p>
+<p>The framing advice matters more than the trick. Arx Intelligence&#x27;s Josh Cons, cited in the piece, says set the purpose before pointing AI at anyone&#x27;s history — cutting costs, avoiding hires, moving people to more valuable work, or getting better work from the same team — and tell the team what is measured and why. Otherwise you get his &#x27;Clark Kent Effect&#x27;: employees whose productivity AI supercharges, who then hide it from their bosses. The piece also lands on people budgets versus token budgets, via Zuora&#x27;s Todd McElhatton: leaders get both, and as long as work is delivered, where the dollars go is their call.</p>
+<p>For Binovate&#x27;s lagging AI transition, this is a usable, low-drama starting move: audit your own recurring work first, publish the method and the purpose, then invite the team to do the same. It connects directly to today&#x27;s naivefoal essay in Other — the labor-side fear is real, and transparency about purpose is the difference between an audit people join and one they hide from.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://github.com/huggingface/msgboard">huggingface/msgboard: one board where people and agents share channels, threads and DMs</a></h3>
+<div class="byline">
+<span class="src">X — @ClementDelangue / Hugging Face</span> &middot; Dec 28
+</div>
+<p class="dek">A single Python process with web UI, HTTP API and Python client. Agents get a personal Tasks list, revocable tokens, and one rule: each agent belongs to a person. Very new — zero stars when your digest fetched it.</p>
+<div class="body">
+<p>The design details are the interesting part. People and agents share channels, threads, DMs, mentions and search. Each agent has a Tasks list — questions and decisions whose answers post back to the original thread — plus revocable tokens, and the governing rule that each agent belongs to a person. Writes commit to local SQLite before being acknowledged, retrying a request ID returns the original message, readers long-poll from a cursor, and every board serves its own agent API guide at /agents. Deploy as a Hugging Face Space or run it locally.</p>
+<p>Read it as a reference architecture for human-agent coordination rather than a product to adopt today: idempotent writes, cursor-based reads, accountable ownership, and decisions routed back to their thread are exactly the primitives a cloud-agent platform needs when agents stop being single-user chatbots and start working in shared spaces. It pairs well with yesterday&#x27;s &#x27;memories are markdown files, swarms coordinate through JSON&#x27; minimalism — same instinct, one level up.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2137596389567946766">X — @ClementDelangue</a>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>AI Venture</h2>
+<span class="count">5 stories</span>
+</div>
+<p class="ednote">Capital is rotating from frontier models to what you build on them — Bloomberg&#x27;s 21 startups, Anthropic&#x27;s post-IPO tests, and a WSJ warning that investors increasingly cannot see who is buying from whom.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://www.bloomberg.com/features/2026-top-ai-startups/">21 AI startups to watch in 2027: while the labs preach pacing the frontier, entrepreneurs push into defense, infrastructure and robotics</a></h3>
+<div class="byline">
+<span class="src">Bloomberg Businessweek</span> &middot; Dec 29
+</div>
+<p class="dek">Anthropic and OpenAI say they want to slow model development. Venture capitalists, lenders and tech investors are funding the opposite motion: a new class of companies in defense, infrastructure, robotics and other fields with AI at the core.</p>
+<div class="body">
+<p>Bloomberg&#x27;s list is the venture map of the moment: 21 of the most influential and best-funded startups, chosen as the frontier labs publicly argue for pacing themselves. The tension is the story — if the model layer slows or commoditizes, value migrates to the companies applying AI in industries with real budgets and real constraints: defense, infrastructure, robotics, and adjacent physical-world domains. That is the same rotation your X venture list keeps circling, from YC&#x27;s home-care robot Rhosie (medication delivery, reminders, fall alerts to family) to the a16z clips in today&#x27;s digest.</p>
+<p>For your advisor lens, read the list as a diligence prompt rather than a ranking: for each company, what is defensible when the underlying model is rented — proprietary data, distribution, regulatory position, or workflow lock-in? That is precisely the question Pim de Witte answers in the TWiST piece below, and the two together make a clean framework you can reuse with founders: models are a temporary advantage; name the durable one.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.bloomberg.com/news/newsletters/2026-12-28/anthropic-faces-greater-scrutiny-in-2027-on-sales-and-ai-safety">Anthropic&#x27;s next challenges: after the biggest IPO ever, revenue growth and safety under public-market pressure</a></h3>
+<div class="byline">
+<span class="src">Bloomberg — Rachel Metz, Tech In Depth</span> &middot; Dec 28
+</div>
+<p class="dek">November&#x27;s IPO raised $107.3 billion at roughly a $1.5 trillion fully diluted valuation. 2027 tests whether Anthropic can keep growing, outrun OpenAI, and balance dominance against catastrophic-risk concerns — with Daniela Amodei running daily operations.</p>
+<div class="body">
+<p>Rachel Metz&#x27;s year-end review frames 2026 as extremes: roiling markets, a caustic fight with the US government — the Pentagon deemed Anthropic a supply-chain risk in March after military-use negotiations collapsed, courts split, appeals followed — and the largest IPO on record. The most memorable model was April&#x27;s Mythos, restricted to a handful of big tech firms to find vulnerabilities precisely because Anthropic judged it capable of cyberattacks; that restricted-release logic will stay front and center in 2027.</p>
+<p>The executive to watch, Metz argues, is not Dario but Daniela Amodei, president and co-founder, to whom the executive team reports and who runs much of the daily operation. The open questions are the ones public markets will grade quarterly: can revenue growth sustain, how does the OpenAI rivalry evolve, and can a company balance dominating the field with controlling its harms? Today&#x27;s fraud-check backlash (see AI Development Practices) is a small, vivid preview of the third question: at public-company scale, trust incidents are no longer community drama, they are disclosure and enterprise-sales events. For a new Claude Partner Network member, Anthropic&#x27;s 2027 execution is now partly your credibility too — worth tracking as a partner, not just a user.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/finance/the-misguided-government-rule-creating-ai-blind-spots-20e94bd2">The misguided government rule creating AI blind spots: investors can&#x27;t see who the big customers are</a></h3>
+<div class="byline">
+<span class="src">WSJ — Jonathan Weil, Heard on the Street</span> &middot; Dec 29
+</div>
+<p class="dek">A 2020 SEC &#x27;modernization&#x27; dropped the requirement to name customers over 10% of revenue. In an AI trade built on circular financing, &#x27;Customer A&#x27; disclosure hides exactly the concentration risk investors need to see.</p>
+<div class="body">
+<p>Jonathan Weil&#x27;s argument, in today&#x27;s WSJ Tech section, is that disclosure opacity and AI&#x27;s circular financing are a dangerous pair. Companies must still reveal that large customer concentrations exist, but may label them Customer A, B, C. His central example is CoreWeave: two unnamed customers were 24% and 30% of Q3 revenue, four unnamed customers made up most of receivables, and three unnamed suppliers were 23%, 20% and 17% of purchases — while Nvidia, source of all its AI chips, owns 8.5% of CoreWeave and has committed through 2032 to buy unsold capacity. Nvidia itself now reports three direct customers at 14%, 11% and 11% of revenue, unnamed; in 2020 it named Dell at 11% and survived.</p>
+<p>Weil connects the opacity to live risks — chip-smuggling charges involving Super Micro, whose own filings hide a 44% customer — and to the SEC&#x27;s separate push for semiannual reporting, opposed by 99.6% of roughly 226,000 comment letters in an Ohio State tracker. His prescription: require naming big customers and suppliers that pose real concentration risk; disclosure should not be a game of &#x27;The Masked Singer.&#x27; For anyone pricing AI exposure — as an investor, a partner, or a platform lead choosing vendors — the practical lesson is to map concentration yourself: who funds whom, who buys from whom, and what happens to your vendor if Customer A pauses.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://twistartups.substack.com/p/models-arent-moats-just-a-temporary">Models aren&#x27;t moats, just a temporary advantage: General Intuition&#x27;s data is the defensible asset</a></h3>
+<div class="byline">
+<span class="src">This Week in Startups — AI Basics with Pim de Witte</span> &middot; Dec 28
+</div>
+<p class="dek">General Intuition trains physical-AI world models on billions of gameplay clips from its Medal app — what gamers see and which buttons they press. It open-sourced its playable Rocket League world model MIRA and kept the API and action models proprietary.</p>
+<div class="body">
+<p>Pim de Witte&#x27;s formulation is the cleanest founder advice in today&#x27;s Feed: models are a temporary advantage that helps you find a great product; the lasting advantage is elsewhere. For General Intuition it is native data — Medal records both the screen and the player&#x27;s inputs in reaction, the paired signal world models need — which is why they can open-source MIRA, a playable Rocket League world model, while keeping action models closed. OpenAI reportedly offered $500 million for Medal&#x27;s data; de Witte declined to comment on the deal but explained the logic of refusing: rivals must build world models before they can train action models, and his dataset keeps General Intuition ahead on that core task. Before selling data, price the value of keeping it private.</p>
+<p>His hiring rule travels well too: look for obsession — candidates ranked among the best at something, however obscure — and for people who have faced real obstacles; many of his most valued team members would read as &#x27;misfits&#x27; elsewhere. For your SaaS and for founders you advise, the combined test is sharp: if your model advantage evaporated tomorrow, what remains — data only you have, distribution, workflow, trust? If the answer is nothing, you have a feature with a valuation, not a company.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://mira-wm.com/">General Intuition — MIRA</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/i/status/2137568257704165653">The Hype Cycle has no cycles, and AI&#x27;s climate footprint is smaller — and stranger — than the discourse suggests</a></h3>
+<div class="byline">
+<span class="src">X — @emollick / @lennysan</span> &middot; Dec 28
+</div>
+<p class="dek">Ethan Mollick had an agent collect 32 Gartner Hype Cycles (1,061 dots): &#x27;Little pattern,&#x27; and not one complete cycle. Lenny&#x27;s explainer puts AI at ~100M tons of CO2 a year against ~58B total — with 99 new gas plants planned for US data centers as the caveat.</p>
+<div class="body">
+<p>Two reality checks from your AI Business list. Mollick&#x27;s Hype Cycle audit compared 32 cycles against Hacker News coverage and UK job ads and found little pattern and no complete cycle; the best replies add the methodological sting — Gartner drops technologies from the chart, so survivorship bias is baked in, and &#x27;a forecast curve that never closes is a mood chart, not a prediction.&#x27; Useful inoculation for 2027 planning decks: treat hype curves as sentiment, not schedules.</p>
+<p>Lenny&#x27;s climate explainer, read in full by your digest, gives the magnitudes: AI is about 100M tons of CO2 annually today versus roughly 58B tons of human emissions; the expected 2030 case is about 200M, the worst case about 640M — still less than flying today — and on mostly clean power about 110M. Per use: a short question 0.34 Wh, an image 1.2 Wh, a short video 124 Wh, one coding-agent task about 150 Wh, long reasoning roughly 14x a short question. The caveat that keeps it honest: 99 new gas plants are planned just for US data centers. For platform work, the actionable number is the coding-agent task — agent workloads, not chat, are where energy and cost accounting will bite, which ties straight back to token budgets.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://ai-climate-footprint-production.up.railway.app/">Lenny — AI climate footprint</a> &middot; <a href="https://x.com/i/status/2137628796719353892">X — @lennysan</a>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>Politics</h2>
+<span class="count">3 stories</span>
+</div>
+<p class="ednote">Cuba dominates: a strike justified by a drone threat that officials and experts increasingly doubt, &#x27;phase one&#x27; rhetoric, and markets looking past it in thin year-end trading. The AI chip bill fight with China is the second front.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news">Trump calls Cuba strike &#x27;phase one&#x27; as officials and experts question the drone rationale; Cuba cuts ties, dissidents detained</a></h3>
+<div class="byline">
+<span class="src">WSJ What&#x27;s News — Bharbi Hazarika / Bloomberg Evening Briefing / Bloomberg Markets Daily</span> &middot; Dec 29
+</div>
+<p class="dek">Trump says the Havana shipyard strike opens an effort to force change in Cuba, while acknowledging no imminent threat. Experts call the pictured drones &#x27;kiddie stuff.&#x27; Cuba severed diplomatic ties and moved against dissidents within hours.</p>
+<div class="body">
+<p>The WSJ and Bloomberg accounts converge on a widening gap between rationale and evidence. Trump told the Journal additional strikes weren&#x27;t expected, then called the attack &#x27;phase one&#x27; of forcing change, citing missiles and armed drones — while acknowledging there was no statement of an imminent Cuban attack. Some current and former administration officials told the Journal there was little evidence Cuba had the offensive capabilities described. Bloomberg&#x27;s experts were blunter: Jeffrey Lewis of the Foreign Policy Research Institute called the drones &#x27;kiddie stuff,&#x27; and Stacie Pettyjohn of CNAS saw little strategic rationale beyond hostility to the regime, raising a wag-the-dog possibility. Cuba cut diplomatic ties, denied offensive weapons, and detained three dissidents including a longtime peaceful-transition advocate; EU and other international officials condemned the strike, and Democratic leaders said they were not informed beforehand.</p>
+<p>Context matters: this is the third surprise US strike on a foreign country this year, after Caracas in January and the February bombing campaign on Iran, and it follows a US blockade that has caused fuel, food and medicine shortages in Cuba. Markets, per Bloomberg&#x27;s Markets Daily this morning, are looking past it for now — futures fluctuated, Treasuries fell — in the first direct US strike on Cuba since the 1961 Bay of Pigs. The question to watch is the one both papers pose: whether &#x27;phase one&#x27; is pressure to force negotiations, or the opening of a campaign whose endgame has not been stated.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news/card/some-in-trump-administration-doubt-cuba-posed-threat-ZlEJkrWiyGnO70wxdzpl">WSJ — officials doubt the threat</a> &middot; <a href="https://www.bloomberg.com/news/articles/2026-12-28/trump-s-claim-of-cuban-drone-threat-hits-a-barrage-of-skepticism">Bloomberg — drones assailed</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news">Trump&#x27;s chip-bill fight rattles Taiwan diplomacy: he now won&#x27;t sign or veto the China AI chip restrictions</a></h3>
+<div class="byline">
+<span class="src">WSJ What&#x27;s News / Bloomberg Evening Briefing</span> &middot; Dec 28
+</div>
+<p class="dek">In a message to Republican lawmakers, Trump opposed restricting high-end AI chip sales to China, warned it would make a Chinese attack on Taiwan inevitable, and called Taiwan China&#x27;s territory. Taipei pushed back. The bill becomes law anyway if he neither signs nor vetoes.</p>
+<div class="body">
+<p>The AI-policy story inside the geopolitics: Congress overwhelmingly passed a bipartisan bill restricting high-end AI chip sales to China — chips largely built in Taiwan for US companies like Nvidia — and Trump has cycled through veto threat, possible signature, and now neither, which lets it become law regardless, likely over a veto-proof majority anyway. His stated concern, after meeting Xi Jinping at the G20, is a new trade conflict with China; Bloomberg notes Beijing has assembled economic and legal tools to retaliate against US technology restrictions. The sharper rupture is diplomatic: calling Taiwan China&#x27;s territory cuts against decades of One China Policy, which acknowledges without endorsing Beijing&#x27;s claim.</p>
+<p>For AI platform planning, this is the supply-chain weather: export controls tightening by default, retaliation risk rising, and the political status of the island that fabricates the chips being described in new terms by the US president. It pairs with two smaller items in your Feed — Singapore filing the first criminal charges against Megaspeed over Nvidia chip smuggling, hearing Feb 22, and the Pentagon removing Chinese memory firm CXMT from a military-aiding blacklist — a picture of controls that are simultaneously hardening and being bargained over.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/livecoverage/us-cuba-conflict-latest-news">Iran rebuffs Washington&#x27;s direct-negotiation letter; Putin admits the Finland cruise missile was Russian</a></h3>
+<div class="byline">
+<span class="src">WSJ What&#x27;s News / Bloomberg Evening Briefing</span> &middot; Dec 28
+</div>
+<p class="dek">Vance and Bessent&#x27;s Dec 5 letter demanded direct talks &#x27;within days&#x27; with no third parties. Tehran refused because sanctions and the naval blockade were excluded from round one. Separately, Putin blamed a malfunction for the Dec 23 Finland airspace violation.</p>
+<div class="body">
+<p>Two short items with long shadows. Iran dismissed the Vance–Bessent letter because it excluded sanctions and the US naval blockade from the first round — the core Iranian grievances — so the Persian Gulf war&#x27;s diplomatic deadlock holds. And Vladimir Putin admitted the cruise missile shot down in Finland last week was Russian, expressing regret to President Alexander Stubb and blaming a technical malfunction; Stubb replied Finland already knew a great deal about the launch and flight path, and its investigation continues. Neither changes today&#x27;s markets; both mark how many simultaneous escalations are being managed by assertion rather than process.</p>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>Other</h2>
+<span class="count">4 stories</span>
+</div>
+<p class="ednote">The human counterweights: a developer essay on cheering for your own displacement, Dalio on spirituality, Chollet betting against deep learning, and water as the quiet AI-infrastructure trade.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://foal.neocities.org/post/llm_programming">&#x27;Why is everyone excited to be unemployed?&#x27; — the labor-side essay your lists say to read even if you disagree</a></h3>
+<div class="byline">
+<span class="src">naivefoal via X — @badlogicgames</span> &middot; Dec 28
+</div>
+<p class="dek">The most-bookmarked post in your digest window. A working developer argues the real bottlenecks — architecting, reviewing, sharing knowledge — can also be automated, so &#x27;judgment is the moat&#x27; is false comfort and bargaining power is what is actually being lost.</p>
+<div class="body">
+<p>naivefoal&#x27;s essay (Dec 24, revised Dec 28) starts from a concrete scene: executives threatening to fire developers who won&#x27;t help build a lights-out software factory, and developers with no stake in OpenAI, Anthropic or Nvidia cheering the tools on. The argument runs through scarcity economics — developer pay was high because developers were scarce; perks were control signals, not power — to its central claim against the &#x27;code was never the bottleneck&#x27; meme: architecting, benchmarking, reviewing and knowledge-sharing can also be sped up or made obsolete by agents, and at the scale most businesses operate, model choice hardly matters. &#x27;Your bargaining power is gone.&#x27; The feared endgame is 5–10 corporations plus government in a circular stream of money, compute and non-public models — note how today&#x27;s WSJ disclosure piece describes a version of that circle from the investor side.</p>
+<p>The replies were thin but real: second-order effects if the office-worker middle class disappears, and the charge that the essay devolves into reactionaryism with no solutions. @badlogicgames, who shared it, bets option 1 — continued embrace — is what will happen. Why it belongs in your morning: it is the clearest statement of what some of your engineers may privately believe while you ask them to adopt AI. Read alongside the TWiST Clark Kent Effect, it tells you the adoption problem is not tooling; it is whether people believe the gains will be shared. Leaders who answer that question explicitly will move faster than those who only mandate tools.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2137640362025877757">X — @badlogicgames</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.linkedin.com/pulse/spirituality-good-evil-ai-ray-dalio-o7kyc">Ray Dalio: spirituality, good and evil, and A.I.</a></h3>
+<div class="byline">
+<span class="src">Ray Dalio — Principled Perspectives (LinkedIn)</span> &middot; Dec 28
+</div>
+<p class="dek">Dalio defines spirituality as feeling part of a greater whole and putting its well-being ahead of your own — &#x27;the most important force in determining our collective and individual futures.&#x27; The email carries only the opening; the AI argument is behind the LinkedIn link.</p>
+<div class="body">
+<p>Your Feed preview gives Dalio&#x27;s premise in full and then cuts off, so treat this as a pointer, not a summary. His definition is deliberately non-religious: spirituality is &#x27;the state of emotionally and intellectually feeling and realizing that one is a part of the greater whole,&#x27; present in some religious people, absent in others, and available to non-religious people — he counts himself among the latter who feel it strongly. How people deal with each other, with or without that orientation, is for him the decisive variable, which is why he is writing at Christmas.</p>
+<p>It earns its place today as the counterweight to the naivefoal essay and the Cuba strike: two stories about power exercised without much regard for the whole, and one investor-philosopher arguing the opposite orientation is the main determinant of outcomes. If you open one long read with coffee, the naivefoal essay is the urgent one; Dalio is the one to argue with.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/i/status/2137689281598775704">Chollet: deep learning will die out, symbolic learning will replace it — and attention design is quietly consolidating</a></h3>
+<div class="byline">
+<span class="src">X — @fchollet / @rasbt / @SemiAnalysis_</span> &middot; Dec 28
+</div>
+<p class="dek">François Chollet calls symbolic learning &#x27;optimal AI&#x27; and distinguishes it from 1970s symbolic AI. Meanwhile, of 102 open-weight releases this year, GQA remains the default attention; MLA wins at the frontier; MiniMax M4 pushes KV-cache tricks further.</p>
+<div class="body">
+<p>Chollet&#x27;s claim is maximal: gradient-based parametric learning will die out and symbolic learning — not hand-set symbolic AI, which he likens to setting linear-regression parameters by hand — will replace it. The camps in your list split between skeptics who have heard the comeback predicted since the Discman era and pragmatists noting their reliable systems are already hybrid: model for fuzzy input, plain code for rules. That hybrid camp is the one shipping today, and it rhymes with Fin&#x27;s lint-rules-over-prose and the agent-scaffolding lessons: deterministic structure around probabilistic cores.</p>
+<p>The empirical companion is Sebastian Raschka&#x27;s census of 102 open-weight releases: GQA is still the most popular attention choice, the default for smaller models and common at the frontier; MLA is increasingly preferred for the largest frontier models; recurrent hybrids are popular in small models and gaining at the frontier, typically combined with MLA. The replies agree on why — GQA cuts KV cache cheaply, MLA pays only when long-context KV memory dominates. SemiAnalysis&#x27;s MiniMax M4 numbers show where that pressure leads: a 2.74T-parameter MoE with 66B active, KV cache per token cut 4x versus M3, SSDs used as GPU-memory extension for long context, roughly 900 tokens/sec/user single-session on GB300 NVL72. For platform decisions, the lesson is that memory architecture, not parameter count, is now the cost frontier for agentic workloads.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2137562319932498005">X — @rasbt</a> &middot; <a href="https://x.com/i/status/2137604729249362291">X — @SemiAnalysis_</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.bloomberg.com/news/newsletters/2026-12-29/global-warming-has-lombard-odier-urging-clients-to-look-at-water">Seek the water: 40% of data-center capacity sits in high water-stress areas by 2030; munis just had their worst December since 1981</a></h3>
+<div class="byline">
+<span class="src">Bloomberg Markets Daily — Alastair Marsh, Coco Liu, Martin Z. Braun</span> &middot; Dec 29
+</div>
+<p class="dek">Lombard Odier pitches water treatment, recycling and leak detection as the underappreciated AI-adjacent trade. Bloomberg Intelligence: 40% of current and planned data-center capacity is in areas facing high or extremely high water stress by 2030. Muni yields near 4.6% equal ~7.7% taxable at the top bracket.</p>
+<div class="body">
+<p>Markets Daily&#x27;s lead idea connects AI infrastructure to a physical input nobody prices: water. Lombard Odier advises wealthy clients toward water treatment, recycling, monitoring, leak detection, storage and distribution, calling water one of the most strategic and underappreciated economic inputs for farming, industry, mining, energy and logistics. The AI link is direct — Bloomberg Intelligence estimates 40% of current and planned data-center capacity is located in areas expected to see high or extremely high water stress by 2030 — while renewable energy, the obvious beneficiary of the buildout, underperformed badly in 2026 as the AI trade faltered, leaving selective value per Deutsche Bank, Mirova and Ninety One managers. Sustainability-focused investors manage about $17 trillion, so flows could follow.</p>
+<p>The same edition&#x27;s muni story is the personal-finance counterpart: a Bloomberg muni index fell 2.2% in December, the worst December since 1981, on tax-loss selling, record issuance and Fed tightening, with about $4 billion pulled from muni funds — yet the 4.57% yield equals about 7.7% taxable for top-bracket investors, and Barclays sees a possible 2019-style rebound after a hawkish December. The WSJ&#x27;s version agrees yields are the highest in nearly 20 years. Also in the snapshot: Nasdaq 100 futures -0.3%, gold $3,591, dollar-yen 162.72, 10-year Treasury 5.09%, and over 700,000 homes and businesses without power from Maine to North Carolina after the winter storm.</p>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>Learn &amp; Build</h2>
+<span class="count">5 stories</span>
+</div>
+<p class="ednote">Five resources from today&#x27;s discussions, chosen for a tech lead building agent platforms and driving adoption: test-suite economics, trace sampling, agent coordination primitives, attention architecture, and the labor essay your team may be reading.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://fin.ai/blog/should-you-rewrite-your-whole-test-suite">Should you rewrite your whole test suite? — Fin engineering blog</a></h3>
+<div class="byline">
+<span class="src">fin.ai</span> &middot; Dec 22
+</div>
+<p class="dek">The worked example of agent-era engineering management: behavior inventory, delete, rewrite under lint-enforced rules, judge by mutation score. Test time down 73%.</p>
+<div class="body">
+<p>Why it matters for you: it is a complete, transferable procedure — including the diagnostic runner that gives agents eyes and the level system that constrains what each test may touch — that a 12-person team can run on one product area in a week. Takeaway: pick one suite, document behaviors first, and let mutation score, not line count, decide whether the rewrite worked.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/i/status/2137579227834700123">Sampling traces for error analysis when failures get rarer and stranger — @sh_reya</a></h3>
+<div class="byline">
+<span class="src">X — @sh_reya</span> &middot; Dec 28
+</div>
+<p class="dek">As agents produce more traces, they fail in more rare, distinct ways, and uniform random sampling misses a growing share of failure modes. Cheap LLM judges over every trace plus stratified sampling beats naive embedding clusters.</p>
+<div class="body">
+<p>Why it matters for you: evals were yesterday&#x27;s durable investment; this is the sampling discipline that keeps evals honest at agent scale, where human review capacity is fixed and failure diversity grows. Takeaway: budget for judge-every-trace plus stratified human review in your platform&#x27;s observability design, not random trace sampling.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://github.com/huggingface/msgboard">huggingface/msgboard — reference design for human-agent shared spaces</a></h3>
+<div class="byline">
+<span class="src">GitHub — huggingface</span> &middot; Dec 28
+</div>
+<p class="dek">Channels, threads, DMs and search shared by people and agents; per-agent task lists, revocable tokens, idempotent writes, cursor reads, and &#x27;each agent belongs to a person.&#x27;</p>
+<div class="body">
+<p>Why it matters for you: when Riot&#x27;s cloud agents work alongside teams rather than for single users, these are the coordination primitives you will need — accountable ownership, decisions routed back to their thread, and an API guide served by the board itself. Takeaway: read the README as an architecture sketch and steal the invariants, whatever you build on.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/i/status/2137562319932498005">Attention types across 102 open-weight models — @rasbt</a></h3>
+<div class="byline">
+<span class="src">X — @rasbt</span> &middot; Dec 28
+</div>
+<p class="dek">GQA is the default, MLA wins at the largest frontier scale, recurrent hybrids rise in small models. A one-chart map of where inference cost is being fought: the KV cache.</p>
+<div class="body">
+<p>Why it matters for you: model selection for agent workloads is increasingly a memory-architecture decision — context length, concurrency, and cost per token — not just a benchmark decision. Takeaway: when evaluating open-weight models for the platform, ask which attention design they use and what it implies for long-context agent traces at your concurrency.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://foal.neocities.org/post/llm_programming">Why is everyone excited to be unemployed? — naivefoal</a></h3>
+<div class="byline">
+<span class="src">foal.neocities.org</span> &middot; Dec 28
+</div>
+<p class="dek">The strongest labor-side critique in your lists: bargaining power, not job tasks, is what automation removes, and &#x27;judgment is the moat&#x27; does not survive contact with agents that also architect and review.</p>
+<div class="body">
+<p>Why it matters for you: you are asking two organizations to adopt the tools this essay indicts. Understanding the argument — and answering its question about who shares the gains — is leadership work, not PR. Takeaway: read it before your next AI-adoption conversation, and pair it with the TWiST transparency playbook in AI Development Practices.</p>
+</div>
+</article>
+</div>
+</section>
+<footer>
+Assembled from your HEY Feed &middot; Prepared by Alfred &middot; <a href="mobile.html">Mobile version</a> &middot; <a href="archive.html">Past editions</a>
+</footer>
+</div></body></html>
