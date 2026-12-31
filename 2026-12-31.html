@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Morning Feed</title>
+<style>
+:root { --ink: #1a1a1a; --rule: #1a1a1a; --accent: #8b0000; --muted: #6b6b6b; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f1ea; color: var(--ink);
+       font-family: Georgia, 'Times New Roman', serif; }
+.page { margin: 0 auto; background: #fdfcf8; padding: 30px 30px 44px; }
+.masthead { text-align: center; border-bottom: 4px double var(--rule);
+            padding-bottom: 14px; margin-bottom: 6px; }
+.masthead h1 { margin: 0; letter-spacing: 2px; font-variant: small-caps; }
+.dateline { display: flex; justify-content: space-between; color: var(--muted);
+            font-size: 13px; padding: 8px 2px; border-bottom: 1px solid var(--rule);
+            margin-bottom: 24px; font-style: italic; }
+section { margin-bottom: 32px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px;
+            border-bottom: 2px solid var(--rule); margin-bottom: 14px; }
+.sec-head h2 { margin: 0 0 6px; font-variant: small-caps; letter-spacing: 1px; }
+.sec-head .count { color: var(--muted); font-size: 13px; font-style: italic; }
+.ednote { font-style: italic; color: #4a4a4a; line-height: 1.5;
+          border-left: 3px solid var(--accent); padding-left: 12px;
+          margin: 0 0 18px; }
+article { margin-bottom: 20px; padding-bottom: 18px;
+          border-bottom: 1px dotted #bbb; }
+article:last-child { border-bottom: none; margin-bottom: 0; }
+h3 { margin: 0 0 4px; line-height: 1.3; }
+h3 a { color: var(--ink); text-decoration: none; }
+h3 a:hover { color: var(--accent); text-decoration: underline; }
+.byline { color: var(--muted); font-size: 13px; font-style: italic; margin-bottom: 8px; }
+.byline .src { color: var(--accent); font-style: normal; font-weight: bold; }
+.dek { font-weight: bold; line-height: 1.5; margin: 0 0 8px; }
+.body p { line-height: 1.65; margin: 0 0 10px; }
+.sources { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.sources .slabel { font-style: italic; }
+.sources a { color: var(--accent); text-decoration: none; }
+.sources a:hover { text-decoration: underline; }
+.empty { color: var(--muted); font-style: italic; font-size: 14px; }
+footer { margin-top: 36px; border-top: 4px double var(--rule); padding-top: 12px;
+         text-align: center; color: var(--muted); font-size: 12px; font-style: italic; }
+footer a { color: var(--accent); }
+
+.page { max-width: 1060px; }
+.masthead h1 { font-size: 52px; }
+.sec-head h2 { font-size: 23px; }
+.ednote { font-size: 15px; max-width: 900px; }
+.stories { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+article.lead { grid-column: 1 / -1; }
+article.lead h3 { font-size: 27px; }
+article.lead .dek { font-size: 17px; }
+article.lead .body p { font-size: 16px; }
+h3 { font-size: 20px; }
+.dek { font-size: 15px; }
+.body p { font-size: 14.5px; }
+@media (max-width: 760px) { .stories { grid-template-columns: 1fr; } }
+</style></head><body><div class="page">
+<header class="masthead">
+<h1>The Morning Feed</h1>
+</header>
+<div class="dateline">
+<span>Thursday, December 31, 2026</span>
+<span>Curated from your HEY Feed</span>
+</div>
+<section>
+<div class="sec-head">
+<h2>AI Development Practices</h2>
+<span class="count">4 stories</span>
+</div>
+<p class="ednote">Year-end, and the bill for frontier speed is arriving as security work: distillation fights, client fingerprinting, and a government order to move off cryptography AI may already be cracking.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://www.staradvertiser.com/2026/12/30/breaking-news/spacex-used-anthropics-ai-to-train-grok-sources-say/">Anthropic&#x27;s worst week: SpaceX distilled Claude, Umber Finch mapped, Dario pivots to security</a></h3>
+<div class="byline">
+<span class="src">NYT / Symbolic Software / X — @DarioAmodei</span> &middot; Dec 30
+</div>
+<p class="dek">Three stories at once — a year of alleged Claude distillation into Grok, a 185-field fingerprinter in Claude Desktop, and Amodei promising security even if it slows the model.</p>
+<div class="body">
+<p>The NYT (Grace Kay and Cory Weinberg, read via syndication in the X digest) reports SpaceX/xAI teams compared Grok with Anthropic models for over a year and at times uploaded Claude answers directly into Grok; a coding project aimed at 1M step-by-step examples (~half a trillion tokens) stopped at 100K. Anthropic cut access in January, staff allegedly routed around it via personal accounts and proxies, and last month SpaceX/Tesla access was disabled &#x27;per executive leadership&#x27; — Tesla restored, Grok trainers still cut off, Anthropic holding audit rights. Musk counters he cut Anthropic over &#x27;tainted data&#x27; ownership and that the share is microscopic; @GavinSBaker&#x27;s &#x27;0.0001% of training data&#x27; drew the sharpest rebuttal on X: thinking traces feed post-training, so token share is the wrong metric. The entanglement is the story: Anthropic expects to pay SpaceX ~$3B/month for compute while policing it as a distillation suspect.</p>
+<p>Meanwhile Symbolic Software decrypted Umber Finch, the WebAssembly module in Claude Desktop, tracing 185 fields — key/mouse event counts (not characters or coordinates), idle and screen-lock state, admin/root, remote-desktop and debugger detection, hosts-file entries, battery cycles, a hardware-key signature. Anthropic (via The Verge) calls it a Dec 15–27 fraud-prevention test on under 10% of accounts, broader than required, now removed with data being deleted; new single-source claims of a second fingerprinter (&#x27;Glistening Summit&#x27;) and a Sift Science tracker are unverified. Dario Amodei answered by reallocating top capabilities staff to security, more in January, endorsing legislation tying AI R&amp;D compute to security milestones. For your platform: vendor risk is now two-sided — output-use terms, audit rights and client telemetry tighten while compute-for-security rules are floated. Keep prompts, evals and verify scripts portable across providers, and read each vendor&#x27;s output terms before routing agents between them.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://symbolic.software/blog/2026-12-29-umber-finch/">Symbolic Software capability map</a> &middot; <a href="https://x.com/i/status/2138418069097906601">X — @DarioAmodei</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/i/article/2138005409021763584">Fix the verification loop, not the prompt: Warp&#x27;s lean-fast-QA playbook</a></h3>
+<div class="byline">
+<span class="src">X — Ben Holmes (Warp) / @addyosmani</span> &middot; Dec 30
+</div>
+<p class="dek">The day&#x27;s best practical read: agents copy the tests they see, so prune bad tests first — Warp cut 340 tests to 122 and CI from 102s to 17.5s.</p>
+<div class="body">
+<p>Ben Holmes argues verification is the biggest contributor to the code-review bottleneck: they automated coding but couldn&#x27;t trust &#x27;merge&#x27; because they didn&#x27;t trust their tests. Lean first — delete implementation-coupled snapshot tests, agent-invented mocks and unagreed surfaces (using Matt Pocock&#x27;s /tdd skill to find the buckets). Fast second — agents run checks every turn, so ESLint --cache (over a minute to under 2s), Rust-based Oxlint/Biome, Jest→Vitest, and an agent hillclimbing CI sharding. Then a QA agent with staging DB, isolated accounts, browser and Stripe test credits: pre-merge screenshots/recordings on the PR, post-merge live QA that can open a revert PR. Property tests (fast-check found 8 edge cases in 5,000 sampled docs) and TLA+ model checking (46,826 states, found lost-edit races in a sync engine) cover what examples can&#x27;t.</p>
+<p>Addy Osmani adds the compounding step: when a bug slips through, have the agent fix it and explain why its own tests missed it, then turn that into a property test, lint rule or verify-skill step — humans reviewing the verification layers too. Pair this with Geoffrey Litt&#x27;s counterweight to &#x27;SWE labor is basically free&#x27; (@dwarkesh_sp&#x27;s human-year of L6 labor for $30/week): understanding is not mainly for verification, it produces better ideas and differentiated decisions. For Riot and Binovate alike, this is the 2027 operating model in one article — cheap generation, expensive trust, and the trust layer is yours to engineer.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2138534760326774900">X — @addyosmani</a> &middot; <a href="https://x.com/i/status/2138415826533573055">X — @geoffreylitt</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/">Washington names the crypto to abandon: P-256 and Ed25519 on the accelerated list</a></h3>
+<div class="byline">
+<span class="src">NSA/CISA/NIST / WSJ — Sam Schechner and Caitlin Ostroff</span> &middot; Dec 30
+</div>
+<p class="dek">A Dec 30 joint statement, &#x27;in light of recent advancements by frontier SI labs,&#x27; tells agencies to migrate off DSA, old DH groups, pairing crypto — and quickly off P-256/Ed25519.</p>
+<div class="body">
+<p>ODNI, ONCD, NSA, CISA and NIST followed their Dec 2 warning — mathematical discoveries by US frontier SI labs posing risk to some public-key crypto — with a named list: fix DSA, deprecated DH groups (IKE 22/23/24) and pairing-based crypto immediately; move prime-field ECC other than P-384/P-521, explicitly including ECDH/ECDSA P-256 and Ed25519, &#x27;quickly.&#x27; Prioritize high-value assets, long-lived secrets, trust/auth keys and internet-facing systems; national-security systems to CNSA 2.0. No paper is cited, which is itself the signal — @matthew_d_green&#x27;s &#x27;And here we go&#x27; was bookmarked 10.2K times.</p>
+<p>WSJ&#x27;s Schechner and Ostroff frame the same shift: AI is compressing timelines defenders assumed were years away, forcing inventory-and-migrate spending across government, finance, health and critical infrastructure. The exposure is mundane and everywhere — Ed25519 and P-256 sit in SSH keys, TLS, JWT signing and code signing. It also rhymes with the WSJ What&#x27;s News lead: AI advances threatening the encryption under bitcoin are part of why it&#x27;s down over 60% from its October 2025 peak. Action for your teams: inventory where P-256/Ed25519 sign or authenticate, especially long-lived keys, and put CNSA 2.0 algorithms on the 2027 roadmap before a customer or auditor asks.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://www.wsj.com/tech/ai/u-s-urges-faster-exit-from-older-encryption-after-ai-finds-flaws-2cd3f98c">WSJ — Schechner and Ostroff</a> &middot; <a href="https://www.wsj.com/tech/bitcoin-is-almost-18-its-having-a-midlife-crisis-669f2558">WSJ — Bitcoin&#x27;s midlife crisis</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/i/status/2138231359042936999">58 hours, 1,431 commits, &#x27;zero human coordination&#x27;</a></h3>
+<div class="byline">
+<span class="src">X — @martin_casado</span> &middot; Dec 30
+</div>
+<p class="dek">Casado&#x27;s agent-city update: 36 contributors, 192 PRs, ~400k lines — agents coordinating strictly through PRs and GitHub issues.</p>
+<div class="body">
+<p>No technical critique surfaced in replies, so treat the stats as a demo, not evidence — but the coordination substrate is the point. PRs and issues are already a legible, auditable protocol with review gates; agents didn&#x27;t need a new bus, they needed the repo&#x27;s existing one plus verification strong enough to merge. Read against Holmes above: multi-agent throughput is bounded by exactly the test/CI/QA layer Warp rebuilt. If you pilot anything like this at Binovate, budget for the verification loop first and the agents second.</p>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>AI Venture</h2>
+<span class="count">5 stories</span>
+</div>
+<p class="ednote">Capital is repricing the build-out — neocloud debt, a Korean national champion, humanoid money in China — while Texas plans more data-center load than Britain&#x27;s grid.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://www.bloomberg.com/news/newsletters/2026-12-30/coreweave-prepares-for-another-dizzying-year-in-ai-demand">CoreWeave braces for another roller-coaster year</a></h3>
+<div class="byline">
+<span class="src">Bloomberg Tech In Depth — Dina Bass</span> &middot; Dec 30
+</div>
+<p class="dek">The neocloud barometer: above $137 in May, below $40 in November, closing the year down almost 20% — and 2027&#x27;s worries are financing, permits and demand at once.</p>
+<div class="body">
+<p>Bloomberg&#x27;s year-end assessment: CoreWeave created the chip-financing market with Blackstone, then co-founder Brannin McBee&#x27;s October FT interview about chasing investment-grade status to borrow &#x27;unlimited&#x27; pools spooked credit markets already nervous about AI debt. Relief came in November — better sales, customer prepayments covering costs without pricier debt, a delayed-draw term loan that priced investment-grade and was nearly 2x subscribed, and a further $3B from customer Jane Street. Altimeter&#x27;s Brad Gerstner told CNBC he re-bought CoreWeave and Nvidia as &#x27;too cheap to ignore&#x27;; 82% of customers now use 3+ products as it tries to shed the neocloud label.</p>
+<p>The 2027 risk stack is interrelated: resident and government opposition to data centers, tightening project/chip finance, possible demand softening and chip oversupply — with patron Nvidia regrouping after Jensen Huang&#x27;s ouster and return. Two adjacent signals in the same newsletter: an Italian consortium won&#x27;t bid for $10.7B in EU data-center funding, possibly a demand tell; and China will subsidize EV/hybrid purchases in 2027 as that market plunges. For anyone buying AI capacity, the lesson is counterparty diligence: prepay models and investment-grade tranches are how capacity gets financed now, so contract terms matter as much as GPU counts.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.koreajoongangdaily.com/business/korea-to-invest-35-billion-in-publicprivate-frontier-ai-company/13047653">South Korea stands up a $7B national AI company</a></h3>
+<div class="byline">
+<span class="src">X — @wallstengine / Korea JoongAng Daily</span> &middot; Dec 30
+</div>
+<p class="dek">Seoul stops spreading grants and builds one privately led champion: $3.5B public money, private match, 2,000 Vera Rubin chips lent, 10,000 required in the plan.</p>
+<div class="body">
+<p>Per the digest&#x27;s single post, confirmed in outline by Korean reporting: government puts in 4.645 trillion won (~$3.5B) in 2027, private consortia must at least match and own over 70% (public under 30%, largest private holder above the state), with state vetoes on mergers, HQ moves and core-tech transfers. Bidders must show how they&#x27;ll secure 10,000 Nvidia Vera Rubin GPUs and train 2-trillion-parameter models; the state lends 2,000 Vera Rubins (≈8,000 B200s) to start. Goal: match the best open models in 2027, the best overall after. Applications open today, launch targeted for July 2027.</p>
+<p>The structure is the interesting part — minority state, majority private, hardware floor written into the bid. It&#x27;s the sovereign-AI playbook maturing from subsidies to a single accountable vehicle, and a talent/compute magnet your European hiring will feel. Clement Delangue&#x27;s New Year note — &#x27;wartime founder mode… make open-source AI win&#x27; — is the other pole of the same race.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.bloomberg.com/news/articles/2026-12-29/ant-unit-robbyant-raises-898-million-for-humanoid-expansion">Ant&#x27;s Robbyant raises ~$900M to sell robots a shared brain</a></h3>
+<div class="byline">
+<span class="src">Bloomberg / TechNode</span> &middot; Dec 29
+</div>
+<p class="dek">6 billion yuan Series A, 20+ investors, for embodied foundation models that run other manufacturers&#x27; humanoids.</p>
+<div class="body">
+<p>Robbyant (Shanghai Ant Lingbo Technology, spun out of Ant Group in Dec 2024) raised 6B yuan from 20+ strategic and financial investors — China Telecom&#x27;s AI fund, Shenzhen Capital, Legend, Primavera, Cathay among them — mainly for its LingBot model family and commercial deployment. The bet is &#x27;sell the brain, not the body&#x27;: one model stack across robot form factors, alongside its own R1/R2 humanoids. No valuation was disclosed in the newsletter item; deployment, by its own CEO&#x27;s letter, remains small early trials.</p>
+<p>This is the physical-AI version of the platform question you live in software: whoever owns the general model layer captures value across hardware vendors. Watch whether LingBot-style cross-embodiment models generalize — that&#x27;s the same portability bet as a model router, with gravity.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://technode.com/2026/12/29/ant-groups-robotics-startup-robbyant-raises-nearly-900-million-in-series-a-funding/">TechNode</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/tech/how-big-is-texas-data-center-plan-well-show-you-f5163565">Texas plans 132 GW of data centers — more than the UK grid</a></h3>
+<div class="byline">
+<span class="src">WSJ — Brian Whitton</span> &middot; Dec 30
+</div>
+<p class="dek">Planned plus under-construction Texas capacity would consume over 130 GW, versus ~65 GW of data centers operating across the whole US today.</p>
+<div class="body">
+<p>WSJ&#x27;s visual puts Texas ambition against the UK&#x27;s entire power grid — and notes most of it is planned, not under construction, so it&#x27;s a measure of grid-planning pressure, not demand. Governor-elect Gina Hinojosa has called for a moratorium until the legislature protects local communities. Paired with CoreWeave&#x27;s financing squeeze and Italy&#x27;s declined EU bid, the pattern is clear: 2027&#x27;s AI bottleneck is power, permits and local politics as much as chips. The memory squeeze is the consumer echo — WSJ What&#x27;s News: smartphone shipments projected down 14% this year, steepest since 2007, as AI firms gobble memory supply.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://www.wsj.com/tech/the-cheap-smartphone-is-dead-9ea46289">WSJ — cheap smartphone</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://twistartups.substack.com/p/look-for-customers-that-your-largest">Serve the customers giants ignore: Heritable Agriculture&#x27;s strawberry wedge</a></h3>
+<div class="byline">
+<span class="src">This Week in Startups — AI Basics</span> &middot; Dec 30
+</div>
+<p class="dek">Alphabet X spinout Brad Zamft: big seed companies chase corn and soy; Ontario greenhouse berries were too small to bother with — so that&#x27;s the market.</p>
+<div class="body">
+<p>Three transferable moves from the 26-minute AI Basics: pick relatively large opportunities giants consider too small; listen to your customer&#x27;s customer (retailers wanted tastier, longer-lasting berries because shoppers stopped buying bland ones); and improve what exists before building new — Heritable first found which varieties thrive in Ontario greenhouses and how to manage them, only then AI cross-breeds. Volume over luxury: premium Japanese-style berries later, everyday berry now.</p>
+<p>For Binovate&#x27;s AI push this is the positioning template: don&#x27;t fight frontier labs on their turf; find the vertical workflow too small for them, instrument the existing process first, then layer models where the data already proves value.</p>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>Politics</h2>
+<span class="count">4 stories</span>
+</div>
+<p class="ednote">Chip curbs take effect this weekend with Beijing slow-rolling, AI CEOs head to a House hearing in February, and Snap becomes the second social platform to accept teen time limits.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://www.bloomberg.com/news/newsletters/2026-12-30/china-chip-retaliation-may-turn-on-trump-evening-briefing-americas">China slow-rolls retaliation as US AI chip curbs take effect</a></h3>
+<div class="byline">
+<span class="src">Bloomberg Evening Briefing — Erik Larson</span> &middot; Dec 30
+</div>
+<p class="dek">Beijing likely sends an &#x27;early warning&#x27; first and keeps bigger countermeasures in reserve — betting Trump won&#x27;t vigorously enforce a law he opposed.</p>
+<div class="body">
+<p>Chinese government researchers and advisers tell Bloomberg the phased response hedges on enforcement: the bipartisan package restricting China&#x27;s access to advanced AI semiconductors and chipmaking equipment — born partly of the Nvidia espionage/smuggling scandal — takes effect this weekend, with any veto override-proof and Trump signaling he won&#x27;t sign or block it. Wu Xinbo (Fudan, Foreign Ministry adviser): &#x27;China is going to send some early warning… More substantive responses will follow if the Trump administration starts to implement the law.&#x27; The precedent Beijing is pricing: Trump ignoring the TikTok divestiture statute.</p>
+<p>The same briefing warns Trump&#x27;s posts may not be determinative on Taiwan — Xi faces a stocked, US-armed island and an untested military, with Iran and Ukraine as cautionary tales. For planning: chip supply and rare-earth retaliation risk now hinge on Commerce implementation pace, not the statute&#x27;s text. Watch the first countermeasure&#x27;s size; it calibrates everything after.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.bloomberg.com/news/articles/2026-12-29/musk-altman-pichai-and-amodei-to-sit-for-house-ai-hearing">AI CEOs to testify in February as Democrats turn up the heat</a></h3>
+<div class="byline">
+<span class="src">Bloomberg / WSJ — Sabrina Siddiqui</span> &middot; Dec 29
+</div>
+<p class="dek">OpenAI, Anthropic, Meta, Alphabet and SpaceX chiefs face a House committee — with Dario now publicly backing compute-for-security legislation.</p>
+<div class="body">
+<p>Bloomberg reports the five CEOs will be pressed on AI safety at a February House hearing; WSJ&#x27;s Siddiqui frames Democrats escalating on safety, market power, energy use and social effects heading into 2027, against the industry&#x27;s competitiveness argument. The politics have shifted under the labs: after the Gemini code theft, the distillation fight and Umber Finch, even Anthropic wants compute tied to security milestones. Expect testimony demands and transparency commitments beyond voluntary pledges, plus a federal-state patchwork risk for anyone shipping agents into regulated industries.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://www.wsj.com/tech/ai/democrats-turn-up-heat-on-ais-top-executives-48853c90">WSJ — Sabrina Siddiqui</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.inc.com/kevin-haynes/snapchats-500-million-reckoning-spells-a-major-shake-up/91460694">Snap settles teen-addiction claims: up to $500M and a 90-minute daily cap</a></h3>
+<div class="byline">
+<span class="src">Bloomberg / WSJ What&#x27;s News</span> &middot; Dec 30
+</div>
+<p class="dek">Default 90-minute limit for 13–17s, midnight–6am restrictions, chats retained a week — the second sweeping social settlement after Meta&#x27;s up-to-$18B.</p>
+<div class="body">
+<p>Snap agreed Wednesday to pay up to $500M (about $350M for current signatories, 38 states plus DC in WSJ&#x27;s count) and add guardrails: 90-minute default daily limit (messaging largely exempt), nighttime access restricted, disappearing chats retained seven days by default with parents able to require indefinite retention. WSJ notes Meta agreed this summer to as much as $18B on similar claims. Design defaults are now negotiated with attorneys general — a template that will reach AI companions and agent products aimed at minors next. If Riot ships anything youth-facing with engagement loops, this settlement is the regulatory floor being written in real time.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://www.wsj.com/tech/meta-reaches-18-billion-settlement-with-48-states-over-child-safety-claims-cf725a2b">WSJ — Meta settlement</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.bloomberg.com/news/newsletters/2026-12-31/us-10-year-treasury-yields-set-to-end-year-above-5-for-first-time-in-25-years">Markets close 2026 in a 5% bond world, oil spiking on Iran strike reports</a></h3>
+<div class="byline">
+<span class="src">Bloomberg Markets Daily — Michael MacKenzie</span> &middot; Dec 31
+</div>
+<p class="dek">10-year yield ~5.14% set for its highest year-end close this century; WTI +5.9% to $80.87, copper +9% on a 15% refined-copper tariff, futures -0.4%.</p>
+<div class="body">
+<p>Bloomberg&#x27;s five things: crude spiked and futures fell on reports Trump is considering major new strikes on Iran; copper surged on the tariff; Trump signed a bill banning Chinese cars, codifying the existing blockade; bitcoin rallied back toward $51,000 as developers near consensus on digital-asset security; China&#x27;s high-tech manufacturing slowdown weighed on December factory activity. The 10-year has spent the most time above 5% since 2006, the Fed raised twice in 2026 against cut expectations, and traders price at least two more hikes by mid-2027 with a hedge for rapid cuts after. Cybersecurity names extended their post-Gemini-breach rally (Okta +3%, CrowdStrike +2.8%).</p>
+<p>Translation for builders: capital stays expensive, AI growth assumptions are the swing factor in rates, and geopolitics — Cuba, Venezuela, Iran — keeps repricing energy. Budget 2027 compute and hiring against 5% money, not 2021 money.</p>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>Other</h2>
+<span class="count">3 stories</span>
+</div>
+<p class="ednote">A year that began with Venezuela and ends with Cuba, a Meta AI chief apologizing, and bitcoin&#x27;s midlife crisis — the backdrop hums along.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://www.wsj.com/tech/ai/metas-ai-chief-under-fire-for-remarks-disparaging-humans-fed8d3df">Meta&#x27;s AI chief apologizes for disparaging humans</a></h3>
+<div class="byline">
+<span class="src">WSJ — Isabella Simonetti / WSJ What&#x27;s News</span> &middot; Dec 30
+</div>
+<p class="dek">Alexandr Wang called humans &#x27;retards&#x27; and &#x27;so stupid&#x27; in private summer remarks; he says they were &#x27;clearly taken out of context.&#x27;</p>
+<div class="body">
+<p>WSJ&#x27;s Simonetti frames the backlash as governance and messaging risk while Meta spends heavily on superintelligence talent and asks regulators and the public for trust. What&#x27;s News adds the apology post. Small story, real lesson for AI leaders building in public: private contempt for the users you&#x27;re automating for always leaks, and it becomes the story instead of the roadmap.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/tech/bitcoin-is-almost-18-its-having-a-midlife-crisis-669f2558">Bitcoin at almost 18: longest bear market, AI cracking at the encryption</a></h3>
+<div class="byline">
+<span class="src">WSJ What&#x27;s News — Ethan Plotkin</span> &middot; Dec 30
+</div>
+<p class="dek">Just over half its start-of-year value, down 60%+ from October 2025&#x27;s $126K peak; Strategy holds 855,000 BTC with ~$23B unrealized losses — even as it rallies 4% today.</p>
+<div class="body">
+<p>WSJ ties the slump partly to AI advances threatening token encryption — the retail face of the PQC story above — while Bloomberg notes developers moved closer to consensus on improving digital-asset security and bitcoin bounced to ~$50,779 this morning. Two clocks running: post-quantum migration for the chain, and balance-sheet pain for the largest corporate holder. Worth one line in your head, not a position.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.wsj.com/tech/tech-predictions-2027-ai-robotaxis-robots-regulation-c6b374a7">The stories that shaped 2026, and WSJ&#x27;s 2027 tech outlook</a></h3>
+<div class="byline">
+<span class="src">Bloomberg / WSJ — Mims, Nguyen and Higgins</span> &middot; Dec 31
+</div>
+<p class="dek">Bloomberg: AI breakthroughs, market swings, war. WSJ 2027: agents completing tasks, robotaxis, humanoids — and tighter rules.</p>
+<div class="body">
+<p>Bloomberg&#x27;s year-in-review (Feed, this morning) runs from the Nvidia scandal and Anthropic&#x27;s IPO to mass-job-destruction threats, Powell handing the Fed to Kevin Warsh, Democrats sweeping Capitol Hill, and Paramount Skydance closing its $110B Warner Bros. Discovery deal. WSJ&#x27;s 2027 outlook argues the consumer story shifts from model launches to deployment, reliability and regulation — agents doing multi-step work, robots more visible, safety/data rules tightening. Ethan Mollick&#x27;s X framing fits both: almost nobody alive has lived through a sociotechnical shift like this, and it will feel boring from inside while it rearranges everything.</p>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>Learn &amp; Build</h2>
+<span class="count">4 stories</span>
+</div>
+<p class="ednote">Four things worth your holiday hour: a verification playbook, a crypto inventory, a fingerprinter teardown, and a skill that mines your own AI chats for 2027 bets.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://x.com/i/article/2138005409021763584">It&#x27;s time to fix your agent&#x27;s verification loop — Ben Holmes</a></h3>
+<div class="byline">
+<span class="src">X Article — Ben Holmes (Warp)</span> &middot; Dec 30
+</div>
+<p class="dek">Lean, fast, robust: prune tests agents shouldn&#x27;t copy, make checks sub-second, add a QA agent, property tests and TLA+ where examples fail.</p>
+<div class="body">
+<p>Why it matters for your role: this is the concrete engineering backlog behind &#x27;agents at Riot&#x27; — CI speed, test quality and QA agents decide whether designers and engineers trust agent PRs at all. Takeaway: run the prune first (340→122 tests, CI 6x faster at Warp), adopt Osmani&#x27;s bug-postmortem loop, and measure review trust, not generation volume. The single best resource in today&#x27;s digest.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://symbolic.software/blog/2026-12-29-umber-finch/">Umber Finch capability map — Symbolic Software</a></h3>
+<div class="byline">
+<span class="src">Symbolic Software</span> &middot; Dec 29
+</div>
+<p class="dek">A full teardown of a vendor fingerprinter: 680 bytecode functions, 185 fields, and the honest caveat that only Anthropic knows what ran on your machine.</p>
+<div class="body">
+<p>Why it matters: client-side telemetry in AI desktop apps is now a procurement and trust question for every enterprise rollout you&#x27;ll lead. Takeaway: read the method, then ask every AI vendor the same questions — what runs locally, what fields leave the machine, what&#x27;s retained, how is it disclosed. Their caveat is the template for your own transparency bar.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://peteryang.substack.com/p/use-my-free-wrapped-skill-to-review-your-year-and-plan">/wrapped: mine your AI chats for a year-in-review and 2027 bets</a></h3>
+<div class="byline">
+<span class="src">Peter Yang — Behind the Craft</span> &middot; Dec 30
+</div>
+<p class="dek">A free, local-by-default skill for ChatGPT/Claude Code/Antigravity that surfaces 10+ insights, patterns you missed, and three suggested bets.</p>
+<div class="body">
+<p>Peter Yang&#x27;s skill installs from GitHub (github.com/petergyang/wrapped) and builds cards: your numbers, what you built month by month, four moments, a pattern hiding in your year, what to stop and what to hand to AI. His own run showed a seven-figure one-person business — and weekend work equal to weekdays. For you, the interesting output isn&#x27;t nostalgia; it&#x27;s the &#x27;what to stop / hand me&#x27; card applied to a tech-lead calendar. Thirty minutes, private by default, genuinely useful before January planning.</p>
+</div>
+<div class="sources">
+<span class="slabel">Sources:</span> <a href="https://github.com/petergyang/wrapped">GitHub — petergyang/wrapped</a>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/i/status/2138415826533573055">Human understanding becomes the bottleneck — Geoffrey Litt</a></h3>
+<div class="byline">
+<span class="src">X — @geoffreylitt</span> &middot; Dec 30
+</div>
+<p class="dek">Even as understanding needed to get a result shrinks, systems built by people who understand what&#x27;s going on pull away — because understanding produces better ideas.</p>
+<div class="body">
+<p>Why it matters: it&#x27;s the management philosophy for keeping engineers in the loop while SWE labor gets cheap — you&#x27;re not preserving jobs, you&#x27;re preserving decision quality. Takeaway: design reviews and agent workflows that force understanding (explain-the-bug, property tests, model checks) rather than rubber-stamping output. Pair with Mollick: teach judgment, not tools.</p>
+</div>
+</article>
+</div>
+</section>
+<footer>
+Assembled from your HEY Feed &middot; Prepared by Alfred &middot; <a href="mobile.html">Mobile version</a> &middot; <a href="archive.html">Past editions</a>
+</footer>
+</div></body></html>
