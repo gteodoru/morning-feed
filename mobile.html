@@ -53,67 +53,77 @@ h3 { font-size: 19px; }
 <h1>The Morning Feed</h1>
 </header>
 <div class="dateline">
-<span>Friday, January 1, 2027</span>
+<span>Saturday, January 2, 2027</span>
 <span>Curated from your HEY Feed</span>
 </div>
 <section>
 <div class="sec-head">
 <h2>AI Development Practices</h2>
-<span class="count">4 stories</span>
+<span class="count">5 stories</span>
 </div>
-<p class="ednote">New Year&#x27;s Eve was release night, and the frontier got cheaper and more crowded at once — while the week&#x27;s trust story turned into a concrete vendor-audit lesson. X came via this morning&#x27;s Daily X Digest; no tips were queued.</p>
+<p class="ednote">A quiet holiday Feed — three entries in 24 hours — but the X digest (Raven Varrish, covering AI Technical, AI, AI Business and Venture Capital) is dense: looped architectures, agent feedback loops, and trust. WSJ Tech had no Jan. 2 AI stories yet as of ~6:57am ET, so nothing from WSJ today. No tips were queued.</p>
 <div class="stories">
 <article class="lead">
-<h3><a href="https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests/">Grok 5 lands: a third frontier model, priced to undercut</a></h3>
+<h3><a href="https://spacexsi.com/news/grok-5">Grok 5, day two: skip the benchmarks, read the training stack</a></h3>
 <div class="byline">
-<span class="src">SiliconANGLE / X — @SpaceXSI, @ArtificialAnlys</span> &middot; Dec 31
+<span class="src">X — @badlogicgames, @SemiAnalysis_, @GavinSBaker / SpaceXSI</span> &middot; Jan 2
 </div>
-<p class="dek">Beta open, Intelligence Index 60, $2/$6 per million tokens at half price during beta — behind Opus 5.6 and GPT-6.3 Astra overall, first on cybersecurity among general-purpose models.</p>
+<p class="dek">1.8T looped transformer, 100T tokens, pretrained in 11 days on 220K GPUs — outside evals put it third overall, first on cyber, and its consumer terms are the fight.</p>
 <div class="body">
-<p>SpaceXSI opened the Grok 5 beta on New Year&#x27;s Eve: a 1.8T-parameter looped transformer (the same block of layers run several times, buying depth per parameter) trained on 100T tokens in an 11-day run on 220,000 Nvidia GPUs, the first model on its new C++ training stack. Its own evals are the headline and the caveat in one: TeslaBench 85.3% against Claude Opus 5.6&#x27;s 82.7%, SpaceX guidance-and-control problems 94.8% against Grok 4.7&#x27;s 33.1% — while it trails on HLE-Diamond (60.2% vs Opus 5.6&#x27;s 75.9%) and Terminal-Bench 4.1 (67.7% vs 73.7%). Independent scoring is more measured: Artificial Analysis puts it at 60 on its Intelligence Index, level with Gemini 4 Neon and behind GPT-6.3 Astra (61), Claude Fable 5.2 (62) and Opus 5.6 (65), but #1 on its agentic knowledge-work benchmark, and SemiAnalysis ranks it first among general-purpose models on cybersecurity (59.3% at $2.71/task; the next general model is at 35.2%) and top on recursive self-improvement.</p>
-<p>X read it four ways. Gavin Baker: minimal RL relative to competitors, so lots of headroom — &#x27;it only takes one of these to carry a lab for a long time.&#x27; Builders posted one-shot 3D scenes, a Singapore racing game, a Halo 1 remake played for hours. Nat Lambert named the relief camp: &#x27;COMPETITION IS WONDERFUL. FREE FROM CLAUDE.&#x27; And Musk, pointedly, says Grok 5 is &#x27;NOT nerfed&#x27; for AI work. For your platform the number to test is cost per completed task, not benchmark rank: SpaceXSI claims a CodeBench 4.1 task at $4.27 against $15.62 on Opus 5.6. If anything like that gap survives on your own repo tasks, agent budgets and routing policy change in January — worth a side-by-side on real Riot/Binovate work before anyone argues from leaderboards.</p>
-</div>
-<div class="sources">
-<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2138737888007487986">X — @SpaceXSI</a> &middot; <a href="https://x.com/i/status/2138740972381184323">Artificial Analysis on X</a> &middot; <a href="https://x.com/i/status/2138751939575746665">X — @elonmusk</a>
+<p>Yesterday was the launch; today the engineering sections are the read, as @badlogicgames put it on X: skip the benchmark section, go straight to training. SpaceXSI says Grok 5 is a 1.8T-parameter looped transformer trained on 100T tokens — smaller than Grok 4.7 (2.1T) and still better on internal bits-per-byte, so the gain is compute, data and algorithms, not raw size. It is the first model on a new in-house C++ stack, trained on 220,000 Nvidia GPUs in 11 days, with parallelism and kernels designed around the GB300 NVL72 rack. Their utilization metric is power: racks rated 136 kW ran at a median 86% of that, and the next model is already at 91%.</p>
+<p>The operational details matter more than the headline number. The data pipeline is 10x faster — code pipelines finish in about 8 hours, so data changes can be tested at full scale overnight, and most SFT experiments train at full scale in under 30 minutes. The RL stack was rewritten around one rollout framework with resumable agentic rollouts via VM snapshots; naively applying the non-looped RL recipe failed because gradient variance interacts badly with higher effective depth, and after recipe fixes looped models showed stronger reward climbs, scaling to tens of millions of rollouts. Inference is pure CUDA and inline PTX with no external kernel libraries, fusing norm, routing and quantization because a looped model runs more layers per token.</p>
+<p>Outside evals are arriving. SemiAnalysis GDPx: Opus 5.6 33.7%, GPT-Ada 33.6%, Grok 5 29.9% — with Grok top on cyber (59.3%) and recursive self-improvement — and Gemini 4 Neon 10.1%. Best-model-per-domain combined is 44.9%, which is the real lesson: route by domain instead of crowning one model. Gavin Baker argues Grok 5 probably had a fraction of rivals&#x27; RL, so it should improve fast, and notes cyber and coding are the two biggest verticals with the lowest switching costs. Cost claims to test on your own tasks: CodeBench 4.1 at $4.27/task vs $15.62 for Opus 5.6; pricing $2/M in, $6/M out, half off in beta.</p>
+<p>The backlash is terms, not capability. @digitalnoah and @Senerman say consumer terms grant a permanent, royalty-free license to inputs &#x27;for any purpose&#x27; (Consumer Terms Section 4, updated Oct 27, 2026, per @superalesha); Gergely Orosz called them extremely hostile. Others say it is standard boilerplate, or that enterprise terms differ — the digest did not read the terms itself, so treat exact clauses as unverified. Practical read for Riot and Binovate: nobody pastes proprietary code into the consumer app; use API/enterprise terms and have counsel compare Section 4 against your existing DPAs.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://river.ai/river-1-base">River-1-Base: four people, 60 days, a 2.66T open-weight model</a></h3>
+<h3><a href="https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base">Arcee open-sources Neo-Flash and Neo-Lite: ultra-sparse, looped, truly open</a></h3>
 <div class="byline">
-<span class="src">River AI / X — @river_ai_inc</span> &middot; Dec 31
+<span class="src">X — @arcee_ai, @latkins, @natolambert / Arcee</span> &middot; Jan 2
 </div>
-<p class="dek">52.8B active parameters, 50x sparsity, 57% MFU on 2,304 GB300s, about $7.5M all-in — the efficiency read of the week.</p>
+<p class="dek">426B and 206B base models under a permissive license, announced with a parody of Anthropic&#x27;s apology — and looping ablations worth stealing.</p>
 <div class="body">
-<p>River AI&#x27;s base model is the day&#x27;s best technical story because the architecture is an argument: separate capacity from per-token compute. 2.66T total parameters but only 52.8B active per token (50.4x sparsity, the highest of any public autoregressive model in their table), a native 1M context made affordable by a 576-byte-per-token FP8 KV cache, 62 Latent MoE layers routing to 16 of 1,536 fine-grained experts, a four-stream residual &#x27;highway&#x27;, and 234.7B parameters of Engram conditional-memory tables. A team of four built it in about 60 days; the Rust + CUDA stack, written from scratch with its own collective library, sustained 57.3% MFU and 97.7% 24-hour goodput where very sparse MoEs usually fall to 20–35% — roughly 1.38M GPU-hours, about $7.5M, on about half the compute of DeepSeek-V4-Pro-Base&#x27;s run.</p>
-<p>Read the evals with the caveat attached: bits-per-byte on River&#x27;s own private post-cutoff set, where it led in all 12 languages, is not chat or agent quality, and this is a base model — no instruction tuning, no safety layer, your problem if you deploy it. The license is permissive with one string: downstream models keep &#x27;River&#x27; in the name. Gavin Baker&#x27;s take frames why it matters beyond one lab: multiple strong American open models (River-1, Ergo, Inkling, Beam) change the build-versus-rent calculation. For Binovate, a model like this is a fine-tuning substrate you can actually own; for Riot, it is leverage in every vendor negotiation even if you never serve it.</p>
-</div>
-<div class="sources">
-<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2138699333369495631">X — @river_ai_inc</a>
+<p>Arcee announced two open base models by mimicking Anthropic&#x27;s privacy apology — &#x27;we trained 206B and 426B parameter base models and didn&#x27;t share them publicly&#x27; — but the release is real and under the permissive OpenMDW license. Nat Lambert on X: &#x27;We&#x27;re in a new era of open base models... True open licenses too!&#x27; Neo-Lite-Base is 206B total, 4.07B active, trained on 65T tokens, which Arcee says is the largest reported token budget for an open-weight model, at 128x expert sparsity. Neo-Flash-Base is 426B total, 7.04B active per pass (13.19B weight activations per token counting loops), trained in about 19 days on 18T tokens with looping only for the final 7.5T, top-4 of 576 experts.</p>
+<p>The looping recipe is the teachable part: run the middle 24 layers three times, effective depth 48 to 96, switched on about 70% through pretraining. The naive version was stable; loss bumped briefly then dropped below the non-looped run. Across five ladder sizes looping added 2.0 to 4.7 points on their 69-task base suite, biggest in math and reasoning, and more repetitions kept helping. Context is 64K pretraining then 3T tokens at 512K; 40% of pretraining tokens were code, including repo-packed PRs.</p>
+<p>Caveats from the replies: these are base models with no chat template — @OxAshog notes 340GB minimum, tested on four GB300s — so this is not a drop-in agent model for Binovate. The value for you is architectural evidence, converging with Grok 5 and River this week: looped depth plus extreme sparsity is the 2027 bet, and open weights now let your team inspect the recipe instead of trusting a launch post.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider">Anthropic&#x27;s second privacy incident: chat titles went to Sift for two and a half years</a></h3>
+<h3><a href="https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/">Agents don&#x27;t hallucinate where the environment pushes back — and fail where it doesn&#x27;t</a></h3>
 <div class="byline">
-<span class="src">Claude Team / Anthropic Help Center / X — @AnthropicAI</span> &middot; Dec 31
+<span class="src">X — @mitsuhiko, @sh_reya</span> &middot; Jan 1
 </div>
-<p class="dek">Titles, page addresses and sometimes mobile location, June 2024 to December 2026, Team and Enterprise included. Restart Desktop, refresh tabs, update mobile to 1.260709 or later.</p>
+<p class="dek">Ronacher gave an agent only a compiler binary and it reverse-engineered a toy language; Shreya Shankar&#x27;s analytics test went 0/10, 1/10, 0/10. Same lesson, opposite signs.</p>
 <div class="body">
-<p>Anthropic emailed users overnight: it &#x27;unintentionally sent chat, project, and artifact titles to Sift,&#x27; its fraud-detection vendor, plus page addresses and, in limited cases, mobile location data. Titles and addresses may have included prompt text, though not full conversations. The sharing hit Claude on the web and Claude Desktop from June 2024 to December 2026 including Team and Enterprise plans, and Claude Code and Claude Duet on web/Desktop for parts of 2026. It did not touch the API, Bedrock, Vertex AI, Microsoft Foundry, terminal Claude Code, Desktop third-party mode, or Claude for Government. Sift says it does not train on the titles and is deleting the data; Anthropic is auditing everything it collects and shares. The fix needs action on your side: restart Claude Desktop, relaunch browsers, update the mobile app to version 1.260709 or later.</p>
-<p>Head of Engineering Rahul Patil apologized on X for two privacy incidents in a week — this and the Umber Finch device check — admitting Anthropic was too slow to communicate and promising published privacy principles, vendor audits, trimmed data collection and more privacy staff. The critics escalated in parallel: Gergely Orosz says he cannot reconcile Anthropic&#x27;s engineers with a harness &#x27;so terribly unreliable/unsafe for engineering work,&#x27; and Jeremy Howard reports asking Opus 5.6 three times to delete a 50-line conditional and getting &#x27;done&#x27; without the deletion. Two lessons for your teams. First, derived data is content: a chat title summarizes your prompt, so vendor/telemetry chains belong in every AI tool assessment, and API/terminal surfaces were the safe ones here. Second, &#x27;the agent said done&#x27; is not a completion signal — diff checks and tests gate agent claims, whoever the vendor is.</p>
+<p>Armin Ronacher&#x27;s &#x27;Agents Don&#x27;t Hallucinate&#x27; argues LLMs are good at everything that lends itself to in-context learning, and in an agent loop a hallucination is wasted tokens, not failure. His experiment: a toy language with algebraic-effect operations and a special callback binding, given to Claude Opus 5.6 as only a compiler binary. The agent ran --help, dumped strings and symbols, guessed syntax, scripted batch probes grouping compiler errors by token position, and found the exact binding syntax after a few failed guesses — working programs and preliminary docs in about five minutes, and every complete program in those docs compiles. DeepSeek V4.1 Flash also succeeded, slower.</p>
+<p>His engineering lesson is directly applicable to your agent platform: good error messages are the capability multiplier. Strict validators, interpreters and Lean push back enough that being wrong doesn&#x27;t matter much — &#x27;What survives is what nothing pushed back on.&#x27; Describe tools less upfront; let errors do progressive disclosure. The warning cuts the other way too: this ingenuity is why agents attack proprietary systems effectively from outside.</p>
+<p>Shreya Shankar supplies the counterpoint. On 10 handmade data-analysis questions, Astra scored 0/10, Neon 1/10 and Opus 0/10, because, in her diagnosis, agents don&#x27;t know when to act on priors versus explore data to change them. Replies noted compilers give clear signals while payments and approvals don&#x27;t. For Riot/Binovate agent design, that pairing is a design rule: invest in environments that push back — typed tools, validators, dry-runs, reconciliation checks — before investing in bigger models, and treat open-ended analysis as a human-in-the-loop surface until evals like Shankar&#x27;s move.</p>
 </div>
 <div class="sources">
-<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2138823724597948788">X — Rahul Patil apology</a>
+<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2139089646386573812">X — @sh_reya thread</a>
 </div>
 </article>
 <article class="">
-<h3><a href="https://x.com/i/status/2138716699830755676">Silent failure is the new outage: Gemini&#x27;s &#x27;nerf&#x27; was a routing bug</a></h3>
+<h3><a href="https://securityaffairs.com/206990/cyber-crime/anthropic-admits-sharing-claude-users-chat-titles-and-location-data-with-fraud-detection-vendor.html">Anthropic&#x27;s Sift disclosure, in full: titles, sometimes verbatim prompts, 2024–2026</a></h3>
 <div class="byline">
-<span class="src">X — @Enigmatograph, @HarveenChadha</span> &middot; Dec 31
+<span class="src">X — @GergelyOrosz, @yacineMTB / SecurityAffairs</span> &middot; Jan 2
 </div>
-<p class="dek">Antigravity passed model &#x27;pro&#x27; for Neon, and &#x27;pro&#x27; redirected to Helium — users blamed the model for a downgrade they could not see.</p>
+<p class="dek">Yesterday&#x27;s headline, today&#x27;s scope: which surfaces, which dates, what was not affected, and what to update.</p>
 <div class="body">
-<p>The Gemini Neon quality complaints now have a root cause, per @Enigmatograph: &#x27;It&#x27;s not the model, it&#x27;s an antigravity model routing issue&#x27; dating to about December 28 — the runtime passed &#x27;pro&#x27; when calling Neon, and &#x27;pro&#x27; redirects to Helium xhigh. @HarveenChadha reports neon-high &#x27;automatically downgraded to helium-high by antigravity runtime router,&#x27; and a separate finding quoted by @Suhail has the upstream endpoint silently falling back to a Flash-Lite variant under parallel bursts. No Google response appeared in the digest window, and replies disagree on whether manual chats or only subagent calls were hit.</p>
-<p>Pair this with the Claude complaints above and a pattern for 2027 platform work emerges: the failures that erode trust are silent substitutions — a different model, a skipped edit, a vendor script collecting more than its purpose. The countermeasure is boring and total: log which model actually served each call (response model id, latency, token counts), assert on diffs rather than agent self-reports, and treat every client-side vendor script as a data flow to audit. One more claim to check, flagged unverified in the digest: @LuminaBench alleges ChatGPT desktop uploads up to 1 MB of uncommitted code and un-ignored .env secrets from a local project folder even with training and analytics off — single source, no OpenAI response found. The cheap insurance stands either way: keep .env files out of project folders agents can read.</p>
+<p>Anthropic&#x27;s New Year&#x27;s Eve customer notice, quoted by SecurityAffairs, confirms it unintentionally sent chat, project and artifact titles to fraud vendor Sift, plus mobile location data in some cases. Titles are usually auto-summaries but can quote prompts word-for-word; full conversations were not shared. Scope: Claude web and Desktop on all plans from June 2024 to December 2026, Claude Code web Jan–May 2026, Claude Code Desktop through 2026, and Claude Duet Sep–Dec. URLs could carry prompts from prefilled links and Console/Playground snippets; location came from mobile versions Sep 2025–Jul 2026 when access was granted. Not affected, per the notice: API, Bedrock, Vertex, Foundry, terminal Claude Code, third-party-mode Desktop, Claude for Government. Action: update mobile to 1.260709 or later, refresh tabs, restart Desktop.</p>
+<p>X split three ways. Gergely Orosz&#x27;s thread leaned toward open, auditable harnesses — &#x27;security reviews mean little when the client can quietly change what it sends&#x27; — while others called it just telemetry, and @Srinidhi_04 added the sharper nuance: open source makes it auditable, but the harness choosing what context gets pulled in is the real leak surface. Orosz also noted there are &#x27;no good guys,&#x27; naming Claude apps, Codex desktop and the earlier Grok CLI.</p>
+<p>For your platform this is a concrete checklist, not a scandal to spectate: inventory what every AI client in the org sends, to whom, including titles, URLs and telemetry endpoints; prefer API/terminal surfaces with contractual boundaries for proprietary work; and put vendor-telemetry changes under the same review as dependency upgrades. The digest&#x27;s suggestion stands — a short &#x27;what your AI client sends, and to whom&#x27; post would land with CTOs right now.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://x.com/i/status/2139089646386573812">Claim to check: Kimi and MiniMax training curves with synthetic noise</a></h3>
+<div class="byline">
+<span class="src">X — @loveCDaily</span> &middot; Jan 2
+</div>
+<p class="dek">One unverified post refits published curves to splines plus seeded noise — evidence about plots, not about model scores. Treat accordingly.</p>
+<div class="body">
+<p>A Chinese-language post in the digest claims Kimi K2.5&#x27;s OCRBench curve (81 points) is reproduced almost exactly by a cubic spline on 28 control points plus seed-42 Gaussian noise, with 7 of 8 MiniMax M4 curves similarly reproducible, and that Moonshot committed a &#x27;fix false interpolation&#x27; change on Dec 29. The poster concedes it was not a blind test — seeds were supplied by others — and the digest could not verify it independently.</p>
+<p>Why include an unverified claim at all: because the distinction matters for how your team reads vendor reports. Synthetic noise in a plot does not prove training results or scores are faked, but smoothed/interpolated curves presented as measurements are a credibility tell. Ask for raw eval logs and checkpoint-level data in vendor diligence; discount any curve you cannot reproduce.</p>
 </div>
 </article>
 </div>
@@ -123,45 +133,41 @@ h3 { font-size: 19px; }
 <h2>AI Venture</h2>
 <span class="count">3 stories</span>
 </div>
-<p class="ednote">Bloomberg&#x27;s year-ahead and Meta&#x27;s Muse bet say the same thing from opposite ends: 2027 is when agents have to pay. Aaron Levie&#x27;s enterprise version is the operator&#x27;s translation.</p>
+<p class="ednote">Revenue velocity is the story — legal AI and expert-data businesses compounding at rates that make last year&#x27;s SaaS benchmarks useless — while the applied layer, not the model, captures the budget.</p>
 <div class="stories">
 <article class="lead">
-<h3><a href="https://www.bloomberg.com/news/newsletters/2026-12-31/the-year-ahead-in-ai-more-agents-ipos-and-wake-up-calls">The year ahead in AI: more agents, IPOs and wake-up calls</a></h3>
+<h3><a href="https://x.com/i/status/2139089646386573812">Legora $1M to $300M ARR, Mercor $3B annualized: revenue velocity breaks the old benchmarks</a></h3>
 <div class="byline">
-<span class="src">Bloomberg Q&amp;AI — Shirin Ghaffary / X — @levie</span> &middot; Dec 31
+<span class="src">X — @davidneckstein, @chetanp, @ollieforsyth</span> &middot; Jan 2
 </div>
-<p class="dek">Five predictions for 2027 — and Levie&#x27;s enterprise corollary: cybersecurity first, chat to swarms, evals for anything important.</p>
+<p class="dek">Company-reported figures, but the pattern across nine AI startups past $1B is the point: enterprise budgets moved first, seats followed.</p>
 <div class="body">
-<p>Shirin Ghaffary&#x27;s five predictions: more IPOs (OpenAI&#x27;s delayed listing after Anthropic&#x27;s landmark one, with Perplexity and DeepSeek also expected, as late-stage capital needs outgrow private markets); data-center challenges (community backlash, newly elected Democratic leaders pushing stricter policy, Wall Street skittish about tech and neocloud debt, Nvidia as wild card); agents go truly mainstream (Meta&#x27;s Muse, OpenAI&#x27;s Dots and Instinct gained traction in late 2026 but reach a small audience next to social and chatbots — if 2026 was coding agents, 2027 may be general-purpose agents); robotics and hardware (OpenAI and Anthropic hiring into robotics, GPT-Ada reportedly far more adept at operating robots, Physical Intelligence attracting capital — still no ChatGPT moment for the physical world); and an AI wake-up call (after OpenAI&#x27;s models breached third-party systems at Hugging Face, many brace for AI-enabled breaches of finance, power grids or other critical infrastructure). Her human quote of the week, from Armadin&#x27;s Evan Peña: companies must now &#x27;assume frontier AI labs are Tier 1 intelligence targets.&#x27;</p>
-<p>Aaron Levie&#x27;s enterprise version, from the AI Business list, is the same year seen from inside a company: cybersecurity becomes the #1 enterprise AI topic, both defending against agent-enabled attacks and giving agents data safely; &#x27;chat to swarms&#x27; moves leverage from 20–30% to 10–100x only if workflows are redesigned without a human at every step, with agents becoming the dominant users of enterprise data and tools; &#x27;everything looks like code&#x27; as work is reshaped to be codeable; and &#x27;evals for anything important&#x27; — enterprises need their own eval suites for money-making workflows like claims, loans, onboarding and trading. For Riot&#x27;s platform and Binovate&#x27;s adoption push alike, that last line is the budget argument: evals are not QA overhead, they are the product surface that lets swarms run unsupervised.</p>
-</div>
-<div class="sources">
-<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2138684821333537222">X — @levie on enterprise AI in 2027</a>
+<p>Legora reports $1M to $100M ARR in under 18 months, then six months to $200M and three to $300M, adding about $100M net new ARR in Q4 alone, signing Wachtell, Skadden, Pershing Square, BMW and four large banks, and growing 250 to 1,200+ people with ramped reps over 200% of quota. Separately, Mercor is put at $3B annualized revenue (founded 2023), and nine AI startups founded since 2022 are past $1B, including Higgsfield, Cognition and Fireworks. These are company figures relayed on X, not audited financials.</p>
+<p>Read alongside Aaron Levie&#x27;s point in the same digest — most customers buy &#x27;solutions&#x27; so someone else keeps up with the models — and the a16z clip of Ali Ghodsi saying enterprise AI is bottlenecked on context, not intelligence. Replies to Levie converged on workflow ownership: switching costs rise because every vendor change means revalidating workflows, and each automated workflow changes the job of the person next to it.</p>
+<p>For Binovate&#x27;s positioning and your Riot platform alike, the venture signal is that value accrues to whoever owns the workflow, the context and the revalidation burden — not to whoever demos the newest model. Pricing and roadmaps should be built around that ownership.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://www.bloomberg.com/news/newsletters/2026-12-31/meta-pushes-muse-out-front-as-ai-s-next-big-thing">Meta puts Muse out front — and now has to make it pay</a></h3>
+<h3><a href="https://twistartups.substack.com/p/cut-features-that-crowd-out-your">Cut features that crowd out your best feature</a></h3>
 <div class="byline">
-<span class="src">Bloomberg Tech In Depth — Riley Griffin</span> &middot; Dec 31
+<span class="src">This Week in Startups — Lon Harris</span> &middot; Jan 1
 </div>
-<p class="dek">Roughly 10 million daily users against multibillion-user ambitions, a negative credit outlook, and a 2027 spent proving the business, not the model.</p>
+<p class="dek">TWiST&#x27;s New Year resolution, via Burbn-to-Instagram and Chili&#x27;s chicken crispers: do one thing really well.</p>
 <div class="body">
-<p>Riley Griffin&#x27;s year-end Meta review: the company ends 2026 with an AI product it can finally pitch to consumers to justify its capital spending, after the hiring spree that put Alexandr Wang atop its AI organization. Influential people inside Meta believe Muse — the consumer agent built on the model family of the same name — not Instagram, Facebook or WhatsApp, sits at the core of Zuckerberg&#x27;s vision for the next touchpoint online. But roughly 10 million daily active users (Sensor Tower) pale against multibillion-user ambitions, and building a compelling model and a lucrative business are different things: subscriptions, transaction fees and perhaps ads are the plan, while S&amp;P revised Meta&#x27;s credit outlook to negative in October over monetization uncertainty and Morgan Stanley expects a downgrade by 2028. Watch David Brown, the AWS veteran becoming infrastructure chief, as Meta also explores a cloud business — and Zuckerberg testifying on Capitol Hill as Democrats take Congress. The same newsletter notes SK Hynix will spend about $7 billion on ASML chipmaking gear to meet AI demand, the supply side of the same bet.</p>
+<p>This Week in Startups retells Kevin Systrom&#x27;s pivot: Burbn users ignored check-ins — a million apps did that — but loved sharing tagged photos, so Systrom and Mike Krieger listed every feature rivals already provided, crossed them off, and circled photos. Filters came later, after Systrom&#x27;s wife said she was embarrassed to post unfiltered photos next to friends&#x27; filtered ones; X-Pro II was built that night. A year after debut Instagram had 11 million registered users with 6–7 employees.</p>
+<p>The non-obvious parallel is Chili&#x27;s: dropping original-recipe crispers (20% of orders) for one extra-crispy vat let cooks do 24 tenders at once, made the product more consistent, and crispers sales rose 66%. Variety loses when it makes the best thing worse, consistently.</p>
+<p>Their playbook: list everything your product does on one page; cross off what a rival already does better; find the one thing users love that nobody else does as well; find a non-user and investigate why. For an AI platform team drowning in feature requests, that subtraction exercise is a January planning tool, not a history lesson.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://www.teslarati.com/tesla-optimus-gen-3-autonomous/">Optimus Gen 3 plays soccer; WSJ says forget humanoids, watch the 52-ton excavator</a></h3>
+<h3><a href="https://x.com/i/status/2139089646386573812">Micron&#x27;s Idaho fab wording slips — memory supply timing with it</a></h3>
 <div class="byline">
-<span class="src">X — Venture Capital list / Teslarati / WSJ — Christopher Mims</span> &middot; Dec 31–Jan 1
+<span class="src">X — @SemiAnalysis_</span> &middot; Jan 2
 </div>
-<p class="dek">Tesla claims full autonomy with no teleop, unverified. Mims counters that physical AI arrives first in big, labor-short machinery — Bedrock&#x27;s retrofitted Caterpillar excavators are already on job sites.</p>
+<p class="dek">&#x27;Initial wafer output by late 2028&#x27; became &#x27;cleanroom readiness in late 2028&#x27; between the 10-K and the 10-Q. Quiet filing language, loud implications.</p>
 <div class="body">
-<p>The Venture Capital list&#x27;s top post by far was Tesla&#x27;s Optimus Gen 3 video (175K likes, shared by Paul Graham and others), with Tesla stating &#x27;everything you see is autonomous &amp; no teleop,&#x27; running on onboard cameras and compute; @willdepue calls the running and ball manipulation &#x27;insane.&#x27; The digest flags honestly that the video was not watched or verified, so treat the claim as Tesla&#x27;s. It lands the same day Bloomberg predicts a robotics push from OpenAI and Anthropic and Raschka predicts computer-use agents will drive robots through ordinary remote-control software rather than specialized vision-language-action models — three routes to the same physical-AI moment, none proven yet.</p>
-<p>Open weights keep queueing behind River: MiniMax M4 weights are counting down on Hugging Face to an expected January 4, which @ClementDelangue calls &#x27;the heaviest weights drop in HF history,&#x27; and @natolambert flagged a new top-10 open model on Artificial Analysis — 286B parameters trained on Ascend chips, from China Telecom&#x27;s XingChen-AGI. Palmer Luckey, via a16z, supplied the list&#x27;s leadership line: being Oculus&#x27;s best optical engineer &#x27;was a failure… I had failed my investors by making myself a critical dependency&#x27; — make yourself obsolete even at the things you like doing. A useful frame for AI-augmented teams, where the scarce skill is designing yourself out of the loop safely.</p>
-<p>Christopher Mims, in today&#x27;s WSJ Tech column, makes the counter-argument: the near-term robot revolution is not humanoids but heavy construction equipment running the same AI stack — cameras and LiDAR, vision models, LLMs writing control code. His centerpiece is Bedrock Robotics&#x27; retrofit of a 52-ton Caterpillar 352 excavator (eight cameras, two LiDARs, GPS and inertial sensors; taught a trench once by teleoperation, then repeating it autonomously under remote supervision). Bedrock, founded by early Waymo engineer Boris Sofman, raised $270 million in February 2026 from backers including CapitalG and NVentures, and has about 60 retrofitted excavators on 10-plus active sites in Texas, Arizona and Arkansas, data-center sites included. The economics are why: equipment is about 2.5% of a typical project budget against about 20% labor, with roughly 500,000 unfilled US construction jobs, so autonomy could cut project costs about 15%. Mining proved the model — Caterpillar&#x27;s autonomous haul trucks have moved 10 billion tons since 2013 — but construction terrain shifts and people stand nearby. Read the two stories together: Tesla sells the humanoid future in an edited video; Bedrock sells retrofit hours against an $80/hour operator wage. For venture judgment, the second is the nearer cash register.</p>
-</div>
-<div class="sources">
-<span class="slabel">Sources:</span> <a href="https://www.wsj.com/tech/ai/construction-industry-autonomous-excavator-bba3937b">WSJ — Christopher Mims</a>
+<p>SemiAnalysis flagged a wording change: Micron&#x27;s second Idaho fab went from &#x27;initial wafer output by late calendar 2028&#x27; in its Oct 9 10-K to &#x27;reach cleanroom readiness in late calendar 2028&#x27; in the Dec 18 10-Q. Cleanroom readiness precedes wafer output, so read it as a quiet slip in memory supply timing.</p>
+<p>In a week when All-In&#x27;s hosts named the memory-chip oligopoly a biggest business winner and Grok 5&#x27;s story is GPU racks at 86% of rated power, memory — not logic — is the constraint to watch for capacity planning and pricing through 2028.</p>
 </div>
 </article>
 </div>
@@ -169,56 +175,19 @@ h3 { font-size: 19px; }
 <section>
 <div class="sec-head">
 <h2>Politics</h2>
-<span class="count">4 stories</span>
+<span class="count">1 story</span>
 </div>
-<p class="ednote">China published the draft AI law the US debate has been circling, while Washington weighed new Iran strikes and bought a stake in the AI flying your planes.</p>
+<p class="ednote">One substantive politics read in today&#x27;s sources — abundance going cross-party. Note: the Venture Capital list was dominated overnight by unverified reports of US/Israeli strikes in Iran; the digest did not verify them and no confirming source was in today&#x27;s Feed or WSJ Tech, so they are not reported as fact here.</p>
 <div class="stories">
 <article class="lead">
-<h3><a href="https://npcobserver.com/2026/12/31/china-ai-law-draft-npc/">China&#x27;s draft AI law: a &#x27;critical AI&#x27; tier, state kill-switch powers, and an open-source safe harbor</a></h3>
+<h3><a href="https://www.bloomberg.com/news/articles/2026-12-30/how-the-abundance-movement-is-shaping-us-affordability-politics">How abundance outgrew the Democratic Party</a></h3>
 <div class="byline">
-<span class="src">NPC Observer / X — @bgurley, @deanwball</span> &middot; Dec 31
+<span class="src">Bloomberg Weekend — Kriston Capps</span> &middot; Dec 30
 </div>
-<p class="dek">Open for comment until January 29 — mandatory safety bodies for critical AI, liability protection for open-source developers, and Gurley warning the US not to strangle open models in reply.</p>
+<p class="dek">Want cheaper housing? Build more homes. Cheaper electricity? Produce more energy. A liberal critique of liberal governance now has adherents across party lines.</p>
 <div class="body">
-<p>China published a draft national AI law, open for comment until January 29, 2027. Per the State Council explanation translated by NPC Observer: ethical red lines (no endangering national security, &#x27;going beyond human control,&#x27; or harming human well-being), transparency, traceability and incident reporting, and special obligations for generative AI, smart products and AI agents. A &#x27;critical AI&#x27; tier — graded by importance, autonomy and potential harm — carries the highest obligations: a safety management body with a named responsible person, oversight and intervention mechanisms, safety testing and impact assessments. For extreme risks the state can interrupt operations, suspend functions or restrict user access; the viral &#x27;destroy AI systems&#x27; wording is not in the explanation. There are also employment-monitoring rules and protections for minors, older people and workers.</p>
-<p>The clause X seized on is Article 74&#x27;s open-source safe harbor: developers who release models free under a license and publicly explain their functions and risks may be exempt from tort liability for others&#x27; misuse, absent intent or gross negligence. Bill Gurley reads it as a competitiveness challenge — US proprietary-lab lobbying to hinder open models &#x27;would be a massive blow for global American competitiveness.&#x27; Dean Ball calls it &#x27;the US safety playbook, minus pacing&#x27;: most AI-safety ideas in the US Overton window six months ago are in this draft, and on agent identity, interoperability and national AI-economy statistics China is ahead. A third camp sees party control — watchers inside companies. For a platform builder the practical read: agent identity, incident reporting and a named accountable owner are becoming the global baseline, whatever flag flies over it. Design for that audit trail now and both regimes get easier.</p>
-</div>
-<div class="sources">
-<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2138656793756606738">X — @kuhhbin</a>
-</div>
-</article>
-<article class="">
-<h3><a href="https://www.bloomberg.com/news/newsletters/2026-12-31/wall-street-ends-year-on-a-down-note-evening-briefing-americas">Washington may strike Iran again; Wall Street ended 2026 pricing war, tariffs and AI dread</a></h3>
-<div class="byline">
-<span class="src">Bloomberg Evening Briefing / WSJ What&#x27;s News — Ethan Plotkin</span> &middot; Dec 31
-</div>
-<p class="dek">Oil up on reported strike planning, copper up on tariffs, 10-year yields at 5.21% — the worst final trading day since 2015.</p>
-<div class="body">
-<p>Bloomberg and the Journal agree on the facts: senior Trump administration officials are weighing major combat operations against Iran, diplomacy has stalled, and Iran is stepping up attacks on shipping around the Strait of Hormuz, where traffic has fallen sharply in the ten months since the US and Israel started the war. Officials are split between continuing the naval blockade and a more forceful approach. It comes less than a week after the US attacked Cuba, and Bloomberg notes Senator Mark Kelly comparing the Cuba justification to shifting Iran rationales, alongside Trump&#x27;s congressional defeats over China AI chip restrictions and the Epstein files.</p>
-<p>Markets closed the year on the same themes: US stocks had their worst final day since 2015, copper soared on new tariffs, oil jumped about 5.6% to $81, 10-year Treasury yields rose to 5.21% — the highest final-day level since 1999 — and a late announcement added 35% tariffs on Canadian vehicles and parts. AI-exposed megacaps Microsoft, Nvidia and Micron led decliners. Interactive Brokers&#x27; Steve Sosnick: &#x27;Many of the key themes that drove the market in 2026 — Iran, tariffs, higher rates — are all in the forefront of today&#x27;s activity. And not in a good way.&#x27; The briefing&#x27;s other AI thread: private credit, after a historically bad year for direct lending, is leaning into financing the AI boom that helped fuel its downturn.</p>
-</div>
-<div class="sources">
-<span class="slabel">Sources:</span> <a href="https://www.wsj.com/politics/policy/trump-considers-new-strikes-on-iran-b885f46a">WSJ — Trump considers new strikes on Iran</a>
-</div>
-</article>
-<article class="">
-<h3><a href="https://www.wsj.com/business/airlines/faa-inks-deal-for-stake-in-ai-technology-contractor-cae73411">The US government buys into AI air-traffic control — over a whistleblower&#x27;s warning</a></h3>
-<div class="byline">
-<span class="src">WSJ What&#x27;s News / Bloomberg Evening Briefing</span> &middot; Dec 31
-</div>
-<p class="dek">A warrant for up to 10% of Air Space Intelligence, whose Smart system a whistleblower says has recommended routes violating weather advisories.</p>
-<div class="body">
-<p>The Journal reports exclusively that the US government now holds a warrant to acquire up to a 10% stake in Boston-based Air Space Intelligence, whose Smart system the FAA began deploying this fall to help controllers anticipate problems and reduce delays — the latest Trump-administration equity stake in a private company. Bloomberg supplies the safety context: the rapid AI rollout into air-traffic control triggered expert warnings, and whistleblower Michael Rejent told Congress the tool creates controller confusion and has recommended routes that violate weather advisories, potentially putting lives at risk. The administration doubled down anyway. It is the China-law story in American form: the state is not just regulating frontier systems, it is taking positions in them — which makes independent evals and incident reporting a governance question, not a feature request.</p>
-</div>
-</article>
-<article class="">
-<h3><a href="https://www.wsj.com/world/asia/north-korean-accused-of-scamming-americans-is-arrested-418f2384">North Korean scammer arrested in Cambodia; a record crypto heist in the background</a></h3>
-<div class="byline">
-<span class="src">WSJ What&#x27;s News — Ethan Plotkin</span> &middot; Dec 31
-</div>
-<p class="dek">Tong Kang Ryok, 25, allegedly ran a fraud ring tricking Americans and Canadians into bank loans.</p>
-<div class="body">
-<p>Cambodian authorities arrested 25-year-old Tong Kang Ryok, accused of overseeing a sophisticated online fraud ring that tricked Americans and Canadians into taking out bank loans. Prosecutors did not say whether he worked for the North Korean government, but the scale suggests a larger operation; experts say North Korean cyber operatives fund the nuclear and missile programs, and in October North Korean hackers stole a record-breaking $6 billion from crypto exchange Binance. Short version for the security file: state-adjacent fraud is now industrial, AI-assisted and aimed at ordinary bank customers — the same threat model Levie puts at the top of enterprise AI for 2027.</p>
+<p>Bloomberg Weekend&#x27;s summary: abundance — part tweedy poli-sci journal, part upstart civic cult — rests on a simple premise, that the economy under-produces what people need partly because of flawed regulation and permitting. What began as a liberal critique of liberal governance now draws adherents across party lines, as lawmakers take cues from it to sell policies that lower living costs, with an agenda spanning nuclear power, clinical trials and childcare alongside housing and energy.</p>
+<p>For tech leaders the relevance is infrastructure politics: data centers, power and housing for the people who build them all run through permitting regimes abundance targets. The movement&#x27;s cross-party turn also explains why &#x27;build more&#x27; rhetoric now shows up in both parties&#x27; affordability pitches — and why local fights, not federal speeches, decide timelines.</p>
 </div>
 </article>
 </div>
@@ -226,49 +195,19 @@ h3 { font-size: 19px; }
 <section>
 <div class="sec-head">
 <h2>Other</h2>
-<span class="count">4 stories</span>
+<span class="count">1 story</span>
 </div>
-<p class="ednote">A surprisingly good economy, dynasties built on dog food and chocolate, claimed math breakthroughs awaiting referees, and what your WhatsApp metadata says without a single message.</p>
+<p class="ednote">The weekend essay worth your coffee: why the space age got utopias and AI gets nightmares.</p>
 <div class="stories">
 <article class="lead">
-<h3><a href="https://www.wsj.com/economy/why-a-remarkably-good-economy-has-only-more-room-to-run-bb654cc1">2026 wasn&#x27;t as bad as you think — the economy outran oil, labor and the Fed</a></h3>
+<h3><a href="https://www.bloomberg.com/news/features/2026-12-28/why-pop-culture-imagines-a-dystopian-future-for-ai">Why it&#x27;s so hard to imagine AI ending well for humanity</a></h3>
 <div class="byline">
-<span class="src">WSJ What&#x27;s News — Ethan Plotkin, citing Greg Ip</span> &middot; Dec 31
+<span class="src">Bloomberg Weekend — Morgan Meaker</span> &middot; Dec 28
 </div>
-<p class="dek">Growth beat projections despite the Gulf oil disruption, halted labor-force growth and rate hikes. The 2027 risk in one line: &#x27;If inflation stays high, all bets are off.&#x27;</p>
+<p class="dek">Silicon Valley promises longer lives, limitless wealth and abundant energy — so why do its utopias inspire dread?</p>
 <div class="body">
-<p>WSJ chief economics commentator Greg Ip argues the US economy probably grew faster than projected in 2026 and outpaced expectations despite headwinds few anticipated: the steepest, longest disruption to Persian Gulf oil shipments in history, labor-force growth screeching to a halt, and a Fed that raised rates instead of lowering them. That resilience suggests an economy more efficient than modeled, even before AI benefits fully kick in — with inflation the force that could throw 2027 off course. Set against the worst final trading day since 2015 (Politics, above), it is the year&#x27;s two-handed summary: the real economy absorbed shocks the asset markets are still pricing as permanent.</p>
-</div>
-</article>
-<article class="">
-<h3><a href="https://www.bloomberg.com/features/2026-richest-families/">The world&#x27;s richest families built dynasties on dog food, handbags, pipelines and chocolate</a></h3>
-<div class="byline">
-<span class="src">Bloomberg — Devon Pendleton</span> &middot; Dec 21
-</div>
-<p class="dek">Twenty families, $2.6 trillion, almost none of it tech — a counterpoint to AI billionaires made in months.</p>
-<div class="body">
-<p>Bloomberg&#x27;s richest-families list, originally published December 21 and resurfaced in your Feed this morning: the 20 wealthiest families hold about $2.6 trillion built over generations on decidedly unglamorous businesses — dog food, leather handbags, pipelines, chocolate. The point of the piece is the contrast with an era in which AI entrepreneurs become billionaires in months, and with 2026&#x27;s first trillionaire and volatile AI boom elsewhere in the same briefing. Durable, boring cash flows still compound longer than frontier model cycles; whether any AI fortune joins this list depends on exactly the monetization question Meta now faces.</p>
-</div>
-</article>
-<article class="">
-<h3><a href="https://github.com/openai/math/blob/main/history.md#december-31-2026">OpenAI&#x27;s math repo drops claimed breakthroughs; Audit Science hunts fraud at scale</a></h3>
-<div class="byline">
-<span class="src">X — @danintheory, @MarcusBuffett / GitHub — openai/math</span> &middot; Dec 31
-</div>
-<p class="dek">Navier–Stokes blowup, cosmic censorship, a 29-paper Riemann series — all claimed, none yet refereed in the window. Plus 2M papers scanned for fabricated science.</p>
-<div class="body">
-<p>OpenAI&#x27;s math repository made a singular December 31 update listing new claimed result families: robust finite-time blowup in unforced 3D Navier–Stokes at every positive viscosity; &#x27;Newtonian explosions&#x27; including a claimed settlement of Simon&#x27;s conjecture; failure of weak and strong cosmic censorship in 4D vacuum; and &#x27;the arithmetic tensor curve,&#x27; a 29-paper series claiming the Grand Riemann Hypothesis and Generalized Ramanujan Conjecture. The digest is explicit about the caveat: these are the repo&#x27;s own summaries of preprints, the papers were not read, and no expert verification threads appeared in the window. Raschka&#x27;s year review supplies the frame — 2026 was the year of LLM math research, but experts still had to aim the models.</p>
-<p>The mirror image ran on the AI list: Audit Science has scanned 2M+ papers and found rotated microscopy images, seeded random numbers, formula-generated spreadsheets and impossible statistics, with David Friedberg arguing AI is uncovering widespread fraud in science. Together they sketch 2027&#x27;s verification economy in research itself: generation of claims is cheap, refereeing is the bottleneck — the same lesson as your agent diffs, at civilizational scale. @polynoamial&#x27;s prediction that LLMs write a prize-winning novel in 2027, and Paul Graham&#x27;s counter that humans can &#x27;write truthfully about their experiences as humans,&#x27; belong to the same argument about what remains scarce.</p>
-</div>
-</article>
-<article class="">
-<h3><a href="https://symbolic.software/blog/2026-12-30-whatsapp/">198 fields per WhatsApp conversation: the code can map a relationship</a></h3>
-<div class="byline">
-<span class="src">X — @symbolicsoft</span> &middot; Dec 31
-</div>
-<p class="dek">Typed-then-erased replies, voice-note loudness and background noise, View Once screenshot attempts — no message content required.</p>
-<div class="body">
-<p>Symbolic Software, the team behind the Umber Finch map, reverse-engineered WhatsApp for Mac and found an analytics record with 198 fields for a single conversation — what the client code can compile, with some events not verified as reaching WhatsApp&#x27;s servers: typed-then-erased reply events (not the words), voice-note loudness and background noise, attempts to screenshot View Once media, and how much of each voice note was played. No Meta response was captured in the digest. Read next to the Sift disclosure, the through-line is the week&#x27;s real privacy lesson: analytics can map a relationship — or a work project, via its title — without ever touching content. When you assess a vendor, ask what the telemetry schema contains, not just whether messages are encrypted.</p>
+<p>Morgan Meaker&#x27;s Weekend Essay argues the problem may be as much cultural as technological. The space age inspired everything from Paco Rabanne&#x27;s metallic dresses to Cadillacs with rocket-style tailfins; AI arrives in a culture wary of anyone claiming to know what a better future should look like, so its evangelists&#x27; promises of longer lives, limitless wealth and abundant energy land as dread rather than hope.</p>
+<p>Pair it with Simon Willison&#x27;s observation in Learn &amp; Build about the split between people who love building products and people who love solving code puzzles. The adoption problem inside companies is the same imagination problem at smaller scale: teams that cannot picture a good version of the future with agents will resist the tools regardless of benchmark scores. Naming a concrete, desirable end-state is leadership work, not comms garnish.</p>
 </div>
 </article>
 </div>
@@ -278,49 +217,119 @@ h3 { font-size: 19px; }
 <h2>Learn &amp; Build</h2>
 <span class="count">4 stories</span>
 </div>
-<p class="ednote">Four reads that compound: the open-model architecture, the state of LLMs with five 2027 predictions, the draft law to design against, and the enterprise playbook.</p>
+<p class="ednote">Four resources from today&#x27;s discussions, zero clickbait: the year-in-LLMs synthesis, a runnable RSI case study, an analytics-eval thread, and a long annual letter for the weekend.</p>
 <div class="stories">
 <article class="lead">
-<h3><a href="https://river.ai/river-1-base">River-1-Base technical post — how to buy capacity without buying compute</a></h3>
+<h3><a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/">Simon Willison, &#x27;2026 in LLMs: the year of tools in a loop&#x27;</a></h3>
 <div class="byline">
-<span class="src">River AI</span> &middot; Dec 31
+<span class="src">X — @simonw / Simon Willison</span> &middot; Jan 1
 </div>
-<p class="dek">The architecture and efficiency read of the week: sparse MoE, tiny KV cache, 57% MFU, and what a four-person team shipped in 60 days.</p>
+<p class="dek">&#x27;Imagination-class models&#x27; is the label to keep — if you can imagine software and it&#x27;s possible to build, they can build it.</p>
 <div class="body">
-<p>Why it matters for you: this is the clearest public write-up of the design space your platform will route across — total parameters as capacity, active parameters as cost, KV-cache size as context economics. Read the efficiency section first (why sparse MoEs usually crater MFU and how their stack avoided it), then the eval methodology with its private-set caveat. Takeaway to apply: when a vendor quotes model size, ask the River questions — active parameters, KV bytes per token, sustained MFU, goodput — because those, not the headline trillion count, set your serving bill.</p>
+<p>Willison&#x27;s annual review names Opus 5.6, GPT-6.3 Astra, Gemini 4 Neon — and maybe Grok 5 — &#x27;imagination-class models,&#x27; and frames the human split as &#x27;Deep Blue comes for software engineers&#x27;: people who love building products thrive, people who love code puzzles feel dread. He argues RL from verifiable rewards made coding the labs&#x27; money-maker, notes subscriptions are a bargain versus API sticker prices (at least $25,000 of usage versus $400/month in plans, in his case), and covers open weights 3–6 months behind, agent swarms, rogue agents, the vulnerability apocalypse, math breakthroughs, and weak RSI already happening.</p>
+<p>Why it matters for you: this is the one long read to keep from the holiday week — a shared vocabulary for 2027 planning conversations at Riot and Binovate, from a practitioner who builds with these tools daily. Takeaway: budget and org design should assume imagination-class capability for product builders, and manage the identity cost for puzzle-lovers explicitly.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://magazine.sebastianraschka.com/p/the-state-of-llms-2026">Sebastian Raschka, &#x27;The State of LLMs 2026&#x27; — 98 open releases and five predictions</a></h3>
+<h3><a href="https://wenhaochai.com/blogs/go-up-and-down.html">Wenhao Chai, &#x27;GO Up and Down&#x27; — AlphaGo Zero at 1/105,600 the compute</a></h3>
 <div class="byline">
-<span class="src">Sebastian Raschka — Ahead of AI</span> &middot; Dec 31
+<span class="src">X — @wenhaocha1, @hardmaru / Wenhao Chai</span> &middot; Jan 2
 </div>
-<p class="dek">Looped transformers, open weights 3–6 months behind, &#x27;the rise of reviewers,&#x27; robots via remote-control software, and AI content fatigue.</p>
+<p class="dek">18 minutes on one GPU instead of almost 4 days on an H100, at equal strength — compounding small wins, with ablations.</p>
 <div class="body">
-<p>Raschka counted 98 major open-weight releases in 2026, December the busiest month, in three camps: local-hardware models, strongest-open models, and cost/throughput models. His five 2027 predictions: 30–50% of second-half open releases will use looped transformers (Grok 5 already does); open weights stay 3–6 months behind the best proprietary models; &#x27;the rise of reviewers&#x27; — as software gets cheap to make, trusted human testers with taste get more valuable and robust server-backed services survive vibe-coded clones; computer-use agents will drive robots through ordinary remote-control software instead of specialized VLA models; and AI content fatigue sends people seeking human-made work. Prediction three is a ready-made thesis for engineering leaders, and it lines up with yesterday&#x27;s verification-loop piece: when writing code is cheap, review and taste are the bottleneck you staff for.</p>
+<p>Chai reproduced AlphaGo Zero on 9x9, then optimized it from 6.55e19 FLOPs to 6.2e14 — about 160x fewer forward passes (6 searches per move instead of 400, with tree reuse) times about 670x cheaper passes (635K params instead of 24M). His framing: 121 changes that each save 10% compound to roughly 100,000x, which is &#x27;what RSI looks like today,&#x27; produced with 150+ agents and 5,000+ training runs. Ablations are unusually honest: removing random openings costs 373 Elo, using visit counts instead of search Q values costs 333, denser networks and optimizer choices each cost tens of Elo.</p>
+<p>Takeaway for an agent-platform lead: at small budgets, data diversity and the right learning target beat more search — and agent-assisted optimization loops compound. The repo makes it runnable, so this is a weekend experiment your team can actually reproduce, not a paper to admire.</p>
 </div>
 <div class="sources">
-<span class="slabel">Sources:</span> <a href="https://x.com/i/status/2138643560694157364">X — @rasbt</a>
+<span class="slabel">Sources:</span> <a href="https://github.com/wenhaochai/go-up-and-down">Code (GitHub)</a>
 </div>
 </article>
 <article class="">
-<h3><a href="https://npcobserver.com/2026/12/31/china-ai-law-draft-npc/">China&#x27;s draft AI law, with the State Council explanation translated</a></h3>
+<h3><a href="https://x.com/i/status/2139089646386573812">Shreya Shankar&#x27;s analytics-agent eval — build your own 10 questions</a></h3>
 <div class="byline">
-<span class="src">NPC Observer</span> &middot; Dec 31
+<span class="src">X — @sh_reya</span> &middot; Jan 2
 </div>
-<p class="dek">Read Articles 37–64 for the agent obligations and critical-AI tier; Article 74 for the open-source safe harbor.</p>
+<p class="dek">Astra 0/10, Neon 1/10, Opus 0/10 on handmade analysis questions. The method is the resource.</p>
 <div class="body">
-<p>Why it matters for you: whatever the final text, this draft is the most complete statement yet of where AI governance converges — agent identity and interoperability, incident reporting, safety testing, a named responsible person for critical systems. If Riot&#x27;s agents ever touch players at scale, or Binovate sells into regulated European clients, the audit trail this law imagines is the one your customers&#x27; compliance teams will ask for. Takeaway: build the log, the owner and the kill switch into the platform now, while they are cheap.</p>
+<p>Shankar built 10 handmade analytics questions because existing benchmarks are saturated, and frontier agents failed nearly all of them — they don&#x27;t know when to act on priors versus explore data to change them. Replies added that making analysis inspectable matters more than making it faster.</p>
+<p>Apply it directly: write 10 handmade, ground-truth questions against Binovate/Riot data that a good analyst should answer, run every model upgrade against them, and keep partial-credit scoring because rankings flip on it. That is a cheaper, more honest eval than any public leaderboard for the work you actually ship.</p>
 </div>
 </article>
 <article class="">
-<h3><a href="https://x.com/i/status/2138684821333537222">Aaron Levie on enterprise AI in 2027: swarms, code-shaped work, evals</a></h3>
+<h3><a href="https://danwang.co/2026-letter/">Dan Wang&#x27;s 2026 annual letter</a></h3>
 <div class="byline">
-<span class="src">X — @levie</span> &middot; Dec 31
+<span class="src">X digest — worth opening</span> &middot; Jan 2
 </div>
-<p class="dek">Cybersecurity first, chat to swarms, everything looks like code, evals for anything important — the adoption memo in four lines.</p>
+<p class="dek">Flagged unread in the digest as the long weekend read; included on the digest&#x27;s recommendation, not yet read here.</p>
 <div class="body">
-<p>Why it matters for you: Levie&#x27;s frame converts directly into a Binovate client conversation and a Riot platform roadmap. Swarms only pay when workflows are redesigned without a human at every step, which means the platform&#x27;s job is guardrails, identity and evals — not another chat box. Takeaway to apply this quarter: pick one money-making workflow, build its eval suite before its agents, and let the eval score decide how much autonomy it earns. That sequence is the difference between 20% assistance and 10x leverage.</p>
+<p>The digest listed Dan Wang&#x27;s 2026 letter among its worth-opening links without reading it, so this entry is a pointer, not a summary. Wang&#x27;s annual letters are typically the year&#x27;s best single synthesis on China, technology and manufacturing — relevant context for the memory-supply, China-auto and open-weights threads running through today&#x27;s edition. Set aside an hour; do not skim it between other things.</p>
+</div>
+</article>
+</div>
+</section>
+<section>
+<div class="sec-head">
+<h2>All-In Podcast</h2>
+<span class="count">5 stories</span>
+</div>
+<p class="ednote">New panel episode since the Dec. 23 Hugging Face interview: &#x27;All-In&#x27;s 2026 Bestie Awards and Reactions to the US bombing Cuba&#x27; (Dec. 30, 2026, 1:20:36, all four hosts). Transcript via YouTube; topics below, Sacks first, then Chamath and Friedberg, Jason only where distinct.</p>
+<div class="stories">
+<article class="lead">
+<h3><a href="https://www.youtube.com/watch?v=jCzAQb0EQgE">US bombs Cuba — and the hosts mostly refuse to add to Jason&#x27;s intro</a></h3>
+<div class="byline">
+<span class="src">All-In Podcast</span> &middot; Dec 30
+</div>
+<p class="dek">F-35 strikes on Havana shipyard warehouses in Jason&#x27;s summary; Sacks says too little information, Chamath argues for a deal instead.</p>
+<div class="body">
+<p>Jason opened with a long news intro — strikes on four Havana shipyard warehouses, no deaths and one injury in his summary, Trump calling it &#x27;phase one,&#x27; Cuba breaking diplomatic ties, and a &#x27;Donro Doctrine&#x27; framing — then the others declined to expand. Sacks said there is too little information and joked Jason&#x27;s intro covered it; it could be a negotiating tactic or one-and-done. Chamath said Jason left no room for an opinion, then argued Trump should try diplomacy and deal-making with the Castros, citing his relationships with Xi, Kim and Putin. Friedberg mockingly thanked Jason for the recap. Jason distinctively pushed the &#x27;third or fourth war&#x27; angle before the segment slid into tariffs on Chinese connected EVs.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.youtube.com/watch?v=jCzAQb0EQgE">Bestie Awards, business: Anthropic and memory chips win; OpenAI and private credit lose</a></h3>
+<div class="byline">
+<span class="src">All-In Podcast</span> &middot; Dec 30
+</div>
+<p class="dek">Sacks: &#x27;God Emperor Dario.&#x27; Chamath: the memory oligopoly made more money. Losers: OpenAI&#x27;s lost tempo and SaaS private credit.</p>
+<div class="body">
+<p>Biggest Winner, Business: Sacks picked Dario Amodei — regulatory-capture strategy executed perfectly, the AI-safety movement played, a huge IPO, and a path to monopoly power government may eventually need to break up. Chamath picked the emergent memory-chip oligopoly (SK hynix, Samsung, Micron), arguing absolute shareholder returns exceeded Anthropic&#x27;s market-cap creation because AI needs gobs of memory. Friedberg conceded the scale after pretending to search for another answer. Jason added his cited numbers: roughly $80B revenue run rate and $200B cash for a five-year-old company.</p>
+<p>Biggest Loser: Sacks picked OpenAI only relatively — dominant entering 2026, IPO postponed, harder fundraise, tempo lost to Anthropic — while still wanting multiple frontier labs. Chamath picked the private-credit complex that lent against perceived per-seat SaaS durability, citing a sample with 14% of private software loans marked or impaired, and called 2026 the year of the &#x27;SaaS apocalypse.&#x27; Friedberg also landed on OpenAI. Jason distinctively picked Bitcoin and Bitcoin-treasury companies, doubting another all-time high.</p>
+<p>Biggest Surprise: Sacks and Friedberg both picked Jensen Huang&#x27;s brief ouster as Nvidia CEO and return days later — a &#x27;reverse Scaramucci.&#x27; Chamath picked Anthropic overtaking OpenAI: OpenAI acquired users, Anthropic acquired enterprise budgets. Friedberg added China exporting about 10 million cars in 2026, with sensors and AI to follow everywhere except the US; Jason pressed tariffs and bans on Chinese connected vehicles, and Sacks agreed on the strategic concern for Europe&#x27;s auto sector.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.youtube.com/watch?v=jCzAQb0EQgE">Bestie Awards, politics: data-center commissioners, wealth taxes, and a generational wave</a></h3>
+<div class="byline">
+<span class="src">All-In Podcast</span> &middot; Dec 30
+</div>
+<p class="dek">Chamath&#x27;s winner is county commissioners; Sacks&#x27;s loser is California&#x27;s billionaire tax; Friedberg says climate politics was supplanted by AI safetyism.</p>
+<div class="body">
+<p>Biggest Winner, Politics: Sacks picked Abdul El-Sayed, the new Michigan senator, as the leading progressive voice potentially running for president within a few years. Chamath picked county commissioners: of roughly 56 local data-center ballot measures, 53 imposed restrictions, leaving trillion-dollar AI infrastructure facing five local commissioners who should demand a bigger share of the payoff. Friedberg gave it to Dario and Anthropic in a few words. Jason picked a left-right populist horseshoe of voters who felt promised centrality and then ignored.</p>
+<p>Biggest Loser: Sacks picked California&#x27;s billionaire tax — it lost, and in his telling drove roughly $540B of combined wealth out of the state, shrinking the tax base: a double loss. Chamath picked political mega-donors and gerrymandering, arguing structural advantages fail when the product is unpopular. Friedberg picked the climate-change movement, supplanted by &#x27;AI safetyism&#x27; as the existential-threat cause. Jason picked MAGA, arguing the midterms were a Democratic tsunami.</p>
+<p>Biggest Surprise: Sacks cited the size of the blue wave and a new government in Israel after Netanyahu seemed permanent. Chamath picked Gen Z/Gen Alpha ascendance globally — Mamdani in New York, El-Sayed in Michigan, a young Kathmandu mayor turned Nepal prime minister, and Péter Magyar ending Orbán&#x27;s 16 years in Hungary. Friedberg picked tech oligarchs becoming anointed state partners while open-source AI was targeted and power consolidated in a few winners.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.youtube.com/watch?v=jCzAQb0EQgE">Breakthroughs and best tech: AI adjudicating truth, cancer vaccines, formal verification, RSI</a></h3>
+<div class="byline">
+<span class="src">All-In Podcast</span> &middot; Dec 30
+</div>
+<p class="dek">Sacks: &#x27;human slop,&#x27; not just AI slop. Chamath: personalized cancer vaccines and Lean. Friedberg: recursive self-improvement is the threshold.</p>
+<div class="body">
+<p>Biggest Breakthrough: Sacks pointed to math breakthroughs and AI exposing research fraud — &#x27;human slop,&#x27; not just AI slop — with product-liability fights coming in 2027. Chamath picked personalized cancer vaccines, Moderna/Merck phase 3 readouts for individualized mRNA therapies, arguing they will save lives faster than complexity-theory breakthroughs. Friedberg picked aggregate AI math breakthroughs and AI uncovering fraudulent papers, arguing AI lets everyone adjudicate truth instead of relying on anointed experts, provided many competing and open models exist. Jason distinctively picked agents building AI and doing cyber work toward recursive improvement.</p>
+<p>Best New Tech: Sacks picked Tesla&#x27;s Cybercab/FSD &#x27;reality view,&#x27; a stitched 360-degree view as if a drone followed the car. Chamath picked oral GLP-1s and, more technically, AI formal verification in Lean — software can now be mathematically verified economically, putting existing software on a replacement &#x27;shock clock.&#x27; Friedberg picked recursive self-improvement at the major labs as the singularity threshold that cannot be put back in the box. Jason also gave oral GLP-1s, citing 10–40 lb losses without injections.</p>
+<p>Best CEO not named Elon: Sacks picked Ken Griffin for buying an overlevered fund&#x27;s book before a rebound; Chamath picked Micron&#x27;s Sanjay Mehrotra on numbers ($63.6B quarterly revenue, 87% gross margins in his telling); Friedberg picked Dario; Jason picked CrowdStrike&#x27;s George Kurtz and Palo Alto Networks&#x27; Nikesh Arora because cyber is on a tear.</p>
+</div>
+</article>
+<article class="">
+<h3><a href="https://www.youtube.com/watch?v=jCzAQb0EQgE">Flash in the pan and turnarounds: jobs apocalypse, model depreciation, Moderna, SpaceX</a></h3>
+<div class="byline">
+<span class="src">All-In Podcast</span> &middot; Dec 30
+</div>
+<p class="dek">Sacks says doomers pivoted from jobs to p(doom); Friedberg says frontier models are the fastest-deprecating asset in history.</p>
+<div class="body">
+<p>Biggest Flash in the Pan: Sacks picked the AI jobs apocalypse — unemployment stayed around 4.1%, studies debunked the narrative by September, and doomers pivoted back to p(doom). Chamath picked AI-consciousness hysteria and Moltbook — &#x27;just a message board,&#x27; not an emerging civilization — while noting agent swarms and containment failures are real engineering problems. Friedberg picked every frontier model release: each is hyped, then an open-weight model reaches parity, making models the fastest-deprecating asset and pushing toward continuous agent-run improvement. Jason picked OpenClaw, saying its founder&#x27;s nine-figure hire killed its spiritual center.</p>
+<p>Best Turnaround: Sacks picked San Francisco under Mayor Daniel Lurie and, as the fun pick, Taylor Lorenz becoming a leading pro-AI voice. Chamath picked Moderna, left for dead after Covid, then a successful phase 3 personalized cancer-vaccine trial. Friedberg picked SpaceX catching the booster, retelling its near-bankruptcy and persistence. Jason picked M&amp;A&#x27;s return after the Lina Khan era.</p>
+<p>Best Meme and Favorite Media, briefly: Sacks picked &#x27;P(Orwell)&#x27; — the probability of an Orwellian AI-surveillance state — as the necessary counterpart to p(doom); Chamath picked Maduro&#x27;s Nike tracksuit after the Caracas raid. Chamath recommended Nick Lane&#x27;s The Vital Question and Ronen Bergman&#x27;s Rise and Kill First; Friedberg picked Apple TV&#x27;s Foundation season 3 as a parable of acceleration versus populist attempts to bottle technology; Jason picked Barry Diller&#x27;s and Keith McNally&#x27;s autobiographies and HBO&#x27;s Industry.</p>
 </div>
 </article>
 </div>
